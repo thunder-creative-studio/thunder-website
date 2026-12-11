@@ -66,6 +66,31 @@
 </div></footer>
 
 <a class="wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+<script>
+(function(){
+var m=document.getElementById("menu"),l=document.querySelector(".links");
+if(m&&l){
+  m.addEventListener("click",function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+  l.addEventListener("click",function(e){if(e.target.closest("a")){l.classList.remove("open");m.setAttribute("aria-expanded","false")}});
+}
+var h=document.getElementById("hero");
+if(h){
+  var b=document.getElementById("bolt"),s=b.firstElementChild,f=document.getElementById("flash"),
+      rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  h.addEventListener("pointermove",function(e){
+    var r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    h.style.setProperty("--mx",x+"px");h.style.setProperty("--my",y+"px");
+    if(!rm){b.style.setProperty("--bx",((x/r.width-.5)*-26)+"px");b.style.setProperty("--by",((y/r.height-.5)*-18)+"px")}
+  });
+  // a tap is the visitor's own action, so the strike plays even if the phone has animations reduced
+  h.addEventListener("click",function(e){
+    if(e.target.closest("a,button"))return;
+    if(s.animate)s.animate([{opacity:0,transform:"translateY(-60px) scale(.95)"},{opacity:1,offset:.3},{opacity:.35,offset:.45},{opacity:1,offset:.6},{opacity:1,transform:"none"}],{duration:800,easing:"cubic-bezier(.2,.9,.2,1)"});
+    if(f.animate)f.animate([{opacity:rm?.15:.5},{opacity:0}],{duration:450});
+  });
+}
+})();
+</script>
 <script src="app.js" defer></script>
 </body>
 </html>

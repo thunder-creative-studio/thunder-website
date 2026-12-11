@@ -22,7 +22,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:60px}
 .navr .btn{padding:9px 16px;font-size:.92rem}
 .menu{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer}
 .menu span{display:block;width:18px;height:2px;background:var(--text);box-shadow:0 -6px var(--text),0 6px var(--text)}
-@media(max-width:859px){.links.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px 18px}.links.open a{padding:10px 0;font-size:1.05rem}}
+@media(max-width:859px){.links.open{display:flex!important;z-index:25;flex-direction:column;gap:4px;position:absolute;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px 18px}.links.open a{padding:10px 0;font-size:1.05rem}}
 @media(min-width:860px){.menu{display:none}}
 .links{display:none;gap:28px}.links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}.links a:hover{color:var(--text)}
 @media(min-width:860px){.links{display:flex}}
