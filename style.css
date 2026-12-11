@@ -138,3 +138,6 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{color:v
 .wa{display:none;position:fixed;right:18px;bottom:18px;z-index:30;background:#25D366;color:#04210F;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 @media(min-width:620px){.work.h{grid-template-columns:repeat(3,1fr)}}
 .page-end{margin-top:26px}
+.badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--bolt);color:#04101F;font:800 .68rem var(--sans);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+[hidden]{display:none!important}
+figure img{cursor:zoom-in}
