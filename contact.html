@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a project | Thunder Creative Studio</title>
+<meta name="description" content="Tell us what you need. Thunder reviews every request and replies using the details you give.">
+<meta name="theme-color" content="#08162E">
+<meta property="og:title" content="Start a project | Thunder Creative Studio">
+<meta property="og:description" content="Tell us what you need. Thunder reviews every request and replies using the details you give.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="prog" id="prog"></div><div class="flash" id="flash"></div><div class="lb" id="lb"><img alt=""></div>
+<button class="up" id="up" aria-label="Back to top"><svg viewBox="0 0 200 320"><path d="M130 0 20 180h60L55 320 185 120h-65z"/></svg></button>
+
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a>
+  <div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="contact.html" class="on">Contact</a></div>
+  <div class="navr"><a class="btn" href="contact.html">Start a project</a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+</nav></div></header>
+
+<main id="top">
+<section id="order"><div class="wrap">
+  <p class="tag">Start a project</p>
+  <h2>Let's create something bold.</h2>
+  <p class="lead">Tell us what you need. Thunder will review the request and contact you using the details you provide.</p>
+  <form id="f">
+    <div class="two">
+      <label class="f">Your name<input type="text" name="Name" required autocomplete="name"></label>
+      <label class="f">Business or brand<input type="text" name="Brand"></label>
+      <label class="f">Email address<input type="email" name="Email" required autocomplete="email"></label>
+      <label class="f">Phone number <small>optional</small><input type="tel" name="Phone" autocomplete="tel"></label>
+    </div>
+    <label class="f">Select a service *
+      <select name="Service" id="svc" required><option value="">Choose a service</option><option>Graphic design</option><option>Presentation design</option><option>Website development</option></select>
+    </label>
+    <div id="extra"></div>
+    <div class="two">
+      <label class="f">Estimated budget<input type="text" name="Budget"></label>
+      <label class="f">Preferred deadline<input type="text" name="Deadline" placeholder="e.g. within 2 weeks"></label>
+    </div>
+    <label class="f">Project details <small>optional</small><textarea name="Details"></textarea></label>
+    <button class="btn" type="submit">Send project request</button>
+    <p class="note" id="msg">No commitment. We review the request first.</p>
+  </form>
+</div></section>
+<section id="about" class="alt"><div class="wrap about">
+  <div>
+    <p class="tag">About Thunder</p>
+    <h2>Small studio. Big ambition.</h2>
+    <p>Thunder Creative Studio combines graphic design, presentation design and website development to help businesses build a stronger visual presence.</p>
+    <p>Every project is built around the brand, audience and goal, not copied from a generic template.</p>
+      </div>
+  
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="index.html" style="font-size:1.5rem;color:var(--text)">THUNDER<small>CREATIVE STUDIO</small></a><p style="margin-top:12px">Cairo, Egypt<br>Graphic · Presentation · Web<br>© 2026 Thunder Creative Studio</p></div>
+    <div><h4>Contact</h4><a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a><a href="https://www.instagram.com/thunderr5342/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@thunder.creative" rel="noopener">TikTok</a></div>
+</div></footer>
+
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+<script src="app.js" defer></script>
+</body>
+</html>
