@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account | Thunder Creative Studio</title>
+<meta name="description" content="Sign in or create your Thunder Creative Studio customer account.">
+<meta name="theme-color" content="#071326">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%2348C2FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.auth-shell{max-width:540px;margin:0 auto}.auth-box{padding:clamp(22px,5vw,40px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#102541,#0A1B32);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+.auth-tabs{display:flex;gap:8px;padding:5px;background:#071629;border:1px solid var(--line);border-radius:999px;margin:26px 0}
+.auth-tabs button{flex:1;border:0;border-radius:999px;padding:11px;background:transparent;color:var(--muted);font:800 .9rem var(--sans);cursor:pointer}
+.auth-tabs button.active{background:var(--bolt);color:#04101F}
+.auth-form{display:grid;gap:16px}.auth-form label{display:grid;gap:7px;font-size:.92rem;font-weight:700}
+.auth-form input{width:100%;padding:14px 15px;border:1px solid #304A69;border-radius:12px;background:#0B1B30;color:var(--text);font:500 1rem var(--sans)}
+.auth-form input:focus{outline:2px solid var(--bolt);border-color:var(--bolt)}
+.auth-message{min-height:24px;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}.auth-message.error{color:#ff9b9b}.auth-message.success{color:#7ee0a4}
+.auth-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.text-button{border:0;background:none;color:var(--bolt);font:700 .9rem var(--sans);cursor:pointer;text-decoration:underline}
+.account-card{padding:24px;border:1px solid var(--line);border-radius:18px;background:#0B1B30;margin-top:18px}
+.account-email{overflow-wrap:anywhere;color:var(--bolt)}
+@media(max-width:859px){.links.open{top:68px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a>
+<div class="links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="contact.html">Contact</a><a class="on" href="account.html">Account</a></div>
+<div class="navr"><a class="btn" href="contact.html">Start a project</a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+</nav></div></header>
+<main><section><div class="wrap auth-shell">
+<p class="tag">Your Thunder account</p><h1 style="font-size:clamp(2.3rem,7vw,3.5rem);margin-bottom:14px">Your projects.<br><em style="color:var(--bolt);font-style:normal">All in one place.</em></h1>
+<p class="lead">Create an account to keep your project requests and updates together.</p>
+<div class="auth-box" id="authBox">
+<div id="signedOut">
+<div class="auth-tabs" role="tablist"><button type="button" id="loginTab" class="active" aria-selected="true">Sign in</button><button type="button" id="signupTab" aria-selected="false">Create account</button></div>
+<form class="auth-form" id="authForm">
+<div id="nameField" hidden><label>Your name<input id="fullName" type="text" autocomplete="name" maxlength="100"></label></div>
+<label>Email address<input id="email" type="email" autocomplete="email" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+<div id="confirmField" hidden><label>Confirm password<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"></label></div>
+<button class="btn" id="submitButton" type="submit">Sign in</button>
+<div class="auth-actions"><button class="text-button" id="forgotButton" type="button">Forgot password?</button><span class="note">Email verification may be required.</span></div>
+<p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div id="signedIn" hidden>
+<p class="tag">Signed in</p><h2 style="text-transform:none">Welcome back.</h2>
+<div class="account-card"><p class="note">Your account email</p><p class="account-email" id="accountEmail"></p><p class="note" id="accountName" style="margin-top:8px"></p></div>
+<p class="note" style="margin:18px 0">Your order history will appear here once the order system is ready.</p>
+<button class="btn ghost" id="signOutButton" type="button">Sign out</button>
+<p class="auth-message" id="signedInMessage" role="status"></p>
+</div>
+</div>
+</div></section></main>
+<footer><div class="wrap"><div><a class="logo" href="index.html" style="font-size:1.5rem;color:var(--text)">THUNDER<small>CREATIVE STUDIO</small></a><p style="margin-top:12px">Cairo, Egypt<br>Graphic · Presentation · Web<br>© 2026 Thunder Creative Studio</p></div><div><h4>Contact</h4><a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a><a href="https://www.instagram.com/thunderr5342/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@thunder.creative" rel="noopener">TikTok</a></div></div></footer>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const cfg=window.SITE_CONFIG||{};
+const message=(t,type="")=>{const el=$("#authMessage");el.textContent=t;el.className="auth-message "+type};
+let mode="login";
+function setMode(next){
+ mode=next;const signup=mode==="signup";
+ $("#loginTab").classList.toggle("active",!signup);$("#signupTab").classList.toggle("active",signup);
+ $("#loginTab").setAttribute("aria-selected",String(!signup));$("#signupTab").setAttribute("aria-selected",String(signup));
+ $("#nameField").hidden=!signup;$("#confirmField").hidden=!signup;$("#forgotButton").hidden=signup;
+ $("#fullName").required=signup;$("#confirmPassword").required=signup;
+ $("#password").autocomplete=signup?"new-password":"current-password";
+ $("#submitButton").textContent=signup?"Create account":"Sign in";message("");
+}
+$("#loginTab").onclick=()=>setMode("login");$("#signupTab").onclick=()=>setMode("signup");
+const menu=$("#menu"),links=document.querySelector(".links");
+menu.onclick=()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))};
+links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||!window.supabase){message("Account service is not configured. Please try again later.","error");$("#submitButton").disabled=true;return}
+const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+function showSession(user){
+ $("#signedOut").hidden=!!user;$("#signedIn").hidden=!user;
+ if(user){$("#accountEmail").textContent=user.email||"";$("#accountName").textContent=user.user_metadata?.full_name||""}
+}
+async function refresh(){const {data,error}=await sb.auth.getUser();if(error){showSession(null);return}showSession(data.user)}
+$("#authForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=$("#email").value.trim(),password=$("#password").value;
+ const button=$("#submitButton");button.disabled=true;message(mode==="signup"?"Creating your account...":"Signing in...");
+ try{
+  if(mode==="signup"){
+   if(password!==$("#confirmPassword").value){message("Passwords do not match.","error");return}
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#fullName").value.trim()},emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+   if(data.session){showSession(data.user);message("Account created successfully.","success")}
+   else message("Account created. Check your email to confirm your address, then sign in.","success");
+  }else{
+   const {data,error}=await sb.auth.signInWithPassword({email,password});
+   if(error)throw error;showSession(data.user);
+  }
+ }catch(err){message(err.message||"Something went wrong. Please try again.","error")}
+ finally{button.disabled=false}
+});
+$("#forgotButton").onclick=async()=>{
+ const email=$("#email").value.trim();if(!email){message("Enter your email address first.","error");return}
+ message("Sending password reset email...");
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ message(error?error.message:"If an account exists for this email, a password reset link will be sent.","success");
+};
+$("#signOutButton").onclick=async()=>{const {error}=await sb.auth.signOut();if(error){$("#signedInMessage").textContent=error.message;return}showSession(null);setMode("login")};
+sb.auth.onAuthStateChange((_event,session)=>showSession(session?.user||null));
+refresh();
+})();
+</script>
+</body></html>
