@@ -1,16 +1,7 @@
-// WhatsApp number with country code, digits only, e.g. "201012345678". Empty = email is used instead.
-const WA_NUMBER = "201090016298";
 const EMAIL = "thunderx.5342@gmail.com";
 
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-/* ---------- WhatsApp button ---------- */
-const wa = $("#wa");
-if (wa && WA_NUMBER) {
-  wa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi Thunder, I'd like to start a project.");
-  wa.style.display = "block";
-}
 
 /* ---------- scroll progress + back to top ---------- */
 const prog = $("#prog"), up = $("#up");
@@ -75,7 +66,7 @@ if (form) {
       ["Approx. number of pages", "t"],
       ["Main goal", "r", ["Get leads", "Showcase", "Sell", "Inform"]],
       ["Preferred style", "r", STYLE],
-      ["Features you may need", "c", ["Contact form", "Gallery", "WhatsApp", "Booking", "Menu / services", "Other"]],
+      ["Features you may need", "c", ["Contact form", "Gallery", "Customer account", "Booking", "Menu / services", "Other"]],
       ["Is your website content ready?", "r", ["Ready", "Partly ready", "Not ready"]],
       ["What do you already have?", "c", ["Logo", "Brand colors", "Images / content"]],
       ["Domain & hosting", "r", ["Have both", "Have one", "Need help"]]]
@@ -101,8 +92,7 @@ if (form) {
     const grouped = {};
     new FormData(form).forEach((v, k) => { if (v) (grouped[k] = grouped[k] || []).push(v); });
     const text = "New project request\n\n" + Object.entries(grouped).map(([k, v]) => k + ": " + v.join(", ")).join("\n");
-    $("#msg").textContent = WA_NUMBER ? "Opening WhatsApp with your request..." : "Opening your email app with your request...";
-    if (WA_NUMBER) window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
-    else location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Project request: " + (grouped.Service || [""])[0]) + "&body=" + encodeURIComponent(text);
+    $("#msg").textContent = "Opening your email app with your request...";
+    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Project request: " + (grouped.Service || [""])[0]) + "&body=" + encodeURIComponent(text);
   });
 }
