@@ -1,5 +1,3 @@
-const EMAIL = "thunderx.5342@gmail.com";
-
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -37,4 +35,4 @@ addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("
 /* ---------- FAQ: one open at a time ---------- */
 $$("details").forEach(d => d.addEventListener("toggle", () => {
   if (d.open) $$("details").forEach(o => { if (o !== d) o.open = false; });
-}));\n
+}));
