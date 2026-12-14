@@ -50,7 +50,9 @@
 <div id="signedIn" hidden>
 <p class="tag">Signed in</p><h2 style="text-transform:none">Welcome back.</h2>
 <div class="account-card"><p class="note">Your account email</p><p class="account-email" id="accountEmail"></p><p class="note" id="accountName" style="margin-top:8px"></p></div>
-<p class="note" style="margin:18px 0">Your order history will appear here once the order system is ready.</p>
+<p class="note" style="margin:18px 0">Your requests, quotes and project conversations are available in My Orders.</p>
+<div class="auth-actions" style="justify-content:flex-start;margin:18px 0"><a class="btn" href="my-orders.html">My Orders</a></div>
+<div id="adminLinks" hidden style="border-top:1px solid var(--line);padding-top:18px;margin-top:18px"><p class="tag">Administrator access</p><div class="auth-actions" style="justify-content:flex-start"><a class="btn" href="admin.html">Portfolio Admin</a><a class="btn ghost" href="admin-orders.html">Orders &amp; Services</a></div></div>
 <button class="btn ghost" id="signOutButton" type="button">Sign out</button>
 <p class="auth-message" id="signedInMessage" role="status"></p>
 </div>
@@ -79,9 +81,13 @@ menu.onclick=()=>{const open=links.classList.toggle("open");menu.setAttribute("a
 links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||!window.supabase){message("Account service is not configured. Please try again later.","error");$("#submitButton").disabled=true;return}
 const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-function showSession(user){
- $("#signedOut").hidden=!!user;$("#signedIn").hidden=!user;
- if(user){$("#accountEmail").textContent=user.email||"";$("#accountName").textContent=user.user_metadata?.full_name||""}
+async function showSession(user){
+ $("#signedOut").hidden=!!user;$("#signedIn").hidden=!user;$("#adminLinks").hidden=true;
+ if(user){
+  $("#accountEmail").textContent=user.email||"";$("#accountName").textContent=user.user_metadata?.full_name||"";
+  const {data,isAdminError}=await sb.rpc("is_admin");
+  if(data===true&&!isAdminError&&user.email?.toLowerCase()==="thunderx.5342@gmail.com")$("#adminLinks").hidden=false;
+ }
 }
 async function refresh(){const {data,error}=await sb.auth.getUser();if(error){showSession(null);return}showSession(data.user)}
 $("#authForm").addEventListener("submit",async e=>{
