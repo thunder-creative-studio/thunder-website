@@ -85,8 +85,8 @@ async function showSession(user){
  $("#signedOut").hidden=!!user;$("#signedIn").hidden=!user;$("#adminLinks").hidden=true;
  if(user){
   $("#accountEmail").textContent=user.email||"";$("#accountName").textContent=user.user_metadata?.full_name||"";
-  const {data,isAdminError}=await sb.rpc("is_admin");
-  if(data===true&&!isAdminError&&user.email?.toLowerCase()==="thunderx.5342@gmail.com")$("#adminLinks").hidden=false;
+  const {data,error}=await sb.rpc("is_admin");
+  if(data===true&&!error&&user.email?.toLowerCase()==="thunderx.5342@gmail.com")$("#adminLinks").hidden=false;
  }
 }
 async function refresh(){const {data,error}=await sb.auth.getUser();if(error){showSession(null);return}showSession(data.user)}
