@@ -28,7 +28,7 @@ async function loadOrders(){
  if(!orders.length){$("#orders").innerHTML='<p class="muted">You have no orders yet.</p>';return}
  $("#orders").innerHTML=orders.map(o=>{
   const payUrl=safeUrl(o.payment_url);
-  const paymentAction=payUrl?'<p><a class="btn" href="'+esc(payUrl)+'" target="_blank" rel="noopener">Pay online</a></p>':(o.status==="awaiting_payment"||o.status==="payment_pending")?'<p class="muted">Your quote is ready. The online payment link will appear here once checkout is set up.</p>':"";
+  const paymentAction=o.payment_status==="paid"?'<p class="muted">Payment received.</p>':payUrl&&(o.status==="awaiting_payment"||o.status==="payment_pending")?'<p><a class="btn" href="'+esc(payUrl)+'" target="_blank" rel="noopener">Pay online</a></p>':(o.status==="awaiting_payment"||o.status==="payment_pending")?'<p class="muted">Your quote is ready. The online payment link will appear here once checkout is set up.</p>':"";
   return '<article class="order"><h3>'+esc(o.title)+'</h3><p class="muted">'+esc(o.order_number)+' · '+(o.order_type==="custom"?"Custom request":"Ready-made")+'</p><p>'+esc(o.description)+'</p><p><span class="status">'+esc(o.status.replaceAll("_"," "))+'</span></p><p><b>Quote:</b> '+money(o.total_amount,o.currency)+'</p><p class="muted">Payment: '+esc(o.payment_status)+'</p>'+paymentAction+'<div class="conversation" id="conv-'+o.id+'"><p class="muted">Loading conversation…</p></div></article>';
  }).join("");
  for(const o of orders)await loadConversation(o)
