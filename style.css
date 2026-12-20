@@ -272,3 +272,10 @@ img,svg,video,iframe{max-width:100%}
 .footer-credit{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--muted)}.footer-credit a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.footer-credit a:hover{color:var(--bolt)}
 @media(max-width:420px){nav{gap:8px}.logo{font-size:1.12rem}.navr .btn{padding:8px 10px;font-size:.78rem}.menu{width:38px;height:38px}}
 @media(max-width:600px){.bolt svg{animation:none;filter:drop-shadow(0 0 12px rgba(45,180,255,.25))}.hero::after{filter:blur(45px)}}
+
+/* Keep surfaces distinct without stacked blue gradients or costly blur layers. */
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,19,38,.97)}
+.account-box,.box,.review-card,.account-confirm-card{background:var(--surface);border-color:var(--line)}
+.account-confirm-card{box-shadow:0 12px 34px rgba(0,0,0,.32)}
+.btn:active{transform:translateY(0)}
+@media(max-width:700px){.hero::before{opacity:.1}.hero::after{opacity:.3}.bolt::before{filter:blur(40px)}}
