@@ -159,3 +159,36 @@ figure img{cursor:zoom-in}
 .contact-order{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:30px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:rgba(15,35,71,.55)}
 .contact-order span{font-weight:700;color:var(--muted)}
 @media(min-width:700px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-card{min-height:250px}}
+
+/* Mobile layout hardening */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.wrap{width:100%;min-width:0}
+main,section,footer,.wrap,.card,.box,.item,form,fieldset{min-width:0}
+input,select,textarea,button{max-width:100%;min-width:0}
+img,svg,video,iframe{max-width:100%}
+@media(max-width:859px){
+ header .wrap{padding-inline:14px}
+ header nav{height:auto;min-height:64px;gap:10px;position:relative}
+ header .logo{font-size:clamp(1.05rem,5vw,1.35rem);flex:0 1 auto;white-space:nowrap}
+ header .navr{gap:7px;flex:0 0 auto}
+ header .navr .btn{padding:9px 10px;font-size:.78rem;white-space:nowrap}
+ header .menu{width:40px;height:40px;flex:0 0 40px}
+ .links.open{top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 70px);overflow-y:auto;box-shadow:0 16px 24px rgba(0,0,0,.28)}
+ section{padding:38px 0}
+ .row,.two,.contact-grid,.grid3,.steps,.about,.pres{min-width:0}
+ .btn{max-width:100%;white-space:normal;text-align:center}
+ footer .wrap{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:520px){
+ .wrap{padding-inline:16px}
+ h2{font-size:clamp(1.45rem,7vw,2rem);overflow-wrap:anywhere}
+ .lead,.lede{font-size:.94rem}
+ .box,.card,.account-box,.review-card{padding:16px}
+ .item{align-items:flex-start;flex-wrap:wrap}
+ .item .t{flex:1 1 100%;overflow-wrap:anywhere}
+ .item .btns{width:100%;justify-content:flex-start}
+ .contact-card{min-height:190px;padding:19px}
+ .contact-order{padding:17px}
+ form{gap:14px}
+ input[type=text],input[type=email],input[type=tel],input[type=number],input[type=password],select,textarea{font-size:16px}
+}
