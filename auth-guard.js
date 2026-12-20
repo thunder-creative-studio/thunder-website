@@ -7,6 +7,7 @@ if(parts.includes("admin")||["auth","account"].includes(page))return;
 let routed=false;
 async function check(){
  if(routed)return;
+ if(localStorage.getItem("thunderRecoveryPending")==="1"){routed=true;await sb.auth.signOut();localStorage.removeItem("thunderRecoveryPending");location.replace(window.Thunder.route("auth/"));return;}
  const {data:{session}}=await sb.auth.getSession();
  if(!session)return;
  const {data,error}=await sb.rpc("is_admin");
