@@ -7,7 +7,7 @@
 <title>Admin | Thunder Creative Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261220-clean6">
+<link rel="stylesheet" href="style.css?v=20261220-clean7">
 <style>
 .box{max-width:560px;margin:0 auto;background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:22px}
 .box label{display:block;margin-bottom:14px;font-weight:700;font-size:.92rem}
@@ -48,14 +48,33 @@
 <div id="denied" class="box" hidden><h2>No access</h2><p class="msg">This account is not an admin.</p><button class="btn ghost" id="out1" style="margin-top:14px">Sign out</button></div>
 
 <div id="panel" hidden>
-  <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Projects</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div>
+  <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Dashboard</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div>
   <div class="admin-tabs" role="tablist" aria-label="Admin sections">
-  <button class="btn" type="button" data-tab="projects-panel">Projects</button>
+  <button class="btn" type="button" data-tab="overview-panel">Overview</button>
+  <button class="btn ghost" type="button" data-tab="projects-panel">Projects</button>
   <button class="btn ghost" type="button" data-tab="services-panel">Services</button>
   <button class="btn ghost" type="button" data-tab="orders-panel">Orders</button>
   <button class="btn ghost" type="button" data-tab="reviews-panel">Reviews</button>
 </div>
-  <div id="projects-panel">
+  <div id="overview-panel">
+  <div class="dashboard-stats">
+    <article class="dashboard-stat"><span>Total orders</span><strong id="dash-orders">—</strong><small id="dash-order-note">All requests</small></article>
+    <article class="dashboard-stat"><span>Customers</span><strong id="dash-customers">—</strong><small>Registered profiles</small></article>
+    <article class="dashboard-stat"><span>Projects</span><strong id="dash-projects">—</strong><small id="dash-project-note">Portfolio items</small></article>
+    <article class="dashboard-stat"><span>Paid revenue</span><strong id="dash-revenue">—</strong><small>Confirmed payments only</small></article>
+  </div>
+  <div class="dashboard-columns">
+    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Analytics</p><h3>Order activity</h3></div><span class="dashboard-muted">Last 6 months</span></div><div id="dash-month-chart" class="dashboard-chart"></div></section>
+    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Overview</p><h3>Order status</h3></div></div><div id="dash-status-chart" class="dashboard-bars"></div></section>
+  </div>
+  <div class="dashboard-columns">
+    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Latest</p><h3>Recent orders</h3></div><button class="btn ghost sm" type="button" data-go-tab="orders-panel">View all</button></div><div id="dash-recent-orders" class="dashboard-list"></div></section>
+    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Portfolio</p><h3>Recent projects</h3></div><button class="btn ghost sm" type="button" data-go-tab="projects-panel">Manage</button></div><div id="dash-recent-projects" class="dashboard-list"></div></section>
+  </div>
+  <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Customer voice</p><h3>Latest reviews</h3></div><button class="btn ghost sm" type="button" data-go-tab="reviews-panel">Manage reviews</button></div><div id="dash-recent-reviews" class="dashboard-list"></div></section>
+  <p class="msg" id="dash-message" role="status"></p>
+</div>
+<div id="projects-panel" hidden>
   <form id="pf" class="box">
     <h3 id="ftitle">Add project</h3>
     <label>Name<input type="text" id="name" required maxlength="80"></label>
@@ -105,12 +124,13 @@
 
 </div></section></main>
 
-<script src="config.js?v=20261220-clean6"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="supabase-client.js?v=20261220-clean6" defer></script>
-<script src="site-utils.js?v=20261220-clean6" defer></script>
-<script src="admin-projects.js?v=20261220-clean6" defer></script>
-<script src="admin-extra.js?v=20261220-clean6" defer></script>
-<script src="admin-reviews.js?v=20261220-clean6" defer></script>
-<script src="site-ui.js?v=20261220-clean6" defer></script>
+<script src="config.js?v=20261220-clean7"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="supabase-client.js?v=20261220-clean7" defer></script>
+<script src="site-utils.js?v=20261220-clean7" defer></script>
+<script src="admin-dashboard.js?v=20261220-clean1" defer></script>
+<script src="admin-projects.js?v=20261220-clean7" defer></script>
+<script src="admin-extra.js?v=20261220-clean7" defer></script>
+<script src="admin-reviews.js?v=20261220-clean7" defer></script>
+<script src="site-ui.js?v=20261220-clean7" defer></script>
 </body>
 </html>
