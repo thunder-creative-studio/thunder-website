@@ -1,6 +1,7 @@
 (function(){
-const cfg=window.SITE_CONFIG||{},$=s=>document.querySelector(s);
-const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+const $=s=>document.querySelector(s);
+const sb=window.sb;
+if(!sb)return;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let user=null,orders=[];
 const note=(id,t,bad=false)=>{const el=$(id);el.textContent=t;el.className="msg"+(bad?" err":"")};
