@@ -4,7 +4,7 @@ const box=$("#reviews-section"),list=$("#public-reviews");
 if(!box||!list)return;
 const sb=window.sb;
 if(!sb)return;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = window.Thunder.escapeHtml;
 async function load(){
  try{
   const feature=await sb.from("site_features").select("enabled").eq("feature_key","reviews_visible").maybeSingle();
