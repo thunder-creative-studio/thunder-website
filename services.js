@@ -19,5 +19,5 @@ async function load(){
   select.dispatchEvent(new Event("change"));
  }
 }
-load();
+load().then(()=>dispatchEvent(new Event("services:rendered")));
 })();
