@@ -68,7 +68,7 @@
       const customers = customersResult.data || [];
       const revenue = (paidResult.data || []).reduce((sum, row) => sum + Number(row.total_amount || 0), 0);
       $("#dash-orders").textContent = orderCount.count ?? orders.length;
-      $("#dash-order-note").textContent = orders.filter(o => ["pending_review","quoted","awaiting_payment","payment_pending"].includes(o.status)).length + " awaiting action";
+      const attention = orders.filter(o => ["pending_review","quoted","awaiting_payment","payment_pending"].includes(o.status)).length;\n      $("#dash-order-note").textContent = attention + " awaiting action";\n      $("#dash-alert-count").textContent = attention + (attention===1?" order":" orders");
       $("#dash-customers").textContent = customerCount.count ?? "—";
       $("#dash-projects").textContent = projectCount.count ?? projects.length;
       $("#dash-project-note").textContent = (realCount.count ?? 0) + " real · " + Math.max(0, (projectCount.count || 0) - (realCount.count || 0)) + " concepts";
