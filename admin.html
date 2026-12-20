@@ -57,7 +57,7 @@
     <h3 id="ftitle">Add project</h3>
     <label>Name<input type="text" id="name" required maxlength="80"></label>
     <label>Short description (e.g. Restaurant campaign)<input type="text" id="info" maxlength="80"></label>
-    <label>Type<select id="type"><option value="design">Design</option><option value="web">Website</option></select></label>
+    <label>Project option / type<input type="text" id="type" list="project-types" value="design" required maxlength="60"><datalist id="project-types"><option value="design" label="Design"><option value="web" label="Website"></datalist></label>
     <label>Work category<input type="text" id="category" list="project-categories" maxlength="80" placeholder="e.g. Social media, Branding, E-commerce" required><datalist id="project-categories"><option value="Design"><option value="Website"></datalist></label>
     <label class="chk"><input type="checkbox" id="real" checked> Real project (shows first)</label>
     <label>Image <span id="imgnote" style="color:var(--muted);font-weight:500"></span><input type="file" id="file" accept="image/*"></label>
@@ -131,6 +131,8 @@
     rows = data;
     const cats = [...new Set(rows.map(p => (p.category || (p.type === "web" ? "Website" : "Design")).trim()).filter(Boolean))];
     $("#project-categories").innerHTML = cats.map(c => `<option value="${esc(c)}">`).join("");
+    const types = [...new Set(["design","web",...rows.map(p=>String(p.type||"").trim()).filter(Boolean)])];
+    $("#project-types").innerHTML = types.map(t => `<option value="${esc(t)}">`).join("");
     $("#list").innerHTML = rows.map(p => `<div class="item"><img src="${esc(p.image_url.replace(/ /g, "%20"))}" alt="">
       <div class="t"><b>${esc(p.name)}</b><small>${esc(p.info)} · ${esc(p.category || (p.type === "web" ? "Website" : "Design"))} · ${p.real ? "⚡ Real" : "Concept"}</small></div>
       <div class="btns"><button class="btn ghost sm" data-a="edit" data-id="${p.id}">Edit</button><button class="btn ghost sm danger" data-a="del" data-id="${p.id}">Delete</button></div></div>`).join("") || '<p class="msg">No projects yet.</p>';
