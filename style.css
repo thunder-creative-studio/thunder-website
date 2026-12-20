@@ -268,3 +268,7 @@ img,svg,video,iframe{max-width:100%}
 .review-public-meta{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
 @media(max-width:800px){.why-thunder .wrap{grid-template-columns:1fr;gap:26px}.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.why-thunder{padding:60px 0}.why-grid{grid-template-columns:1fr}.why-grid article{min-height:0;padding:18px}.reviews-heading{align-items:flex-start;flex-direction:column}.reviews-grid{grid-template-columns:1fr}.reviews-section{padding:60px 0}}
+
+.footer-credit{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--muted)}.footer-credit a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.footer-credit a:hover{color:var(--bolt)}
+@media(max-width:420px){nav{gap:8px}.logo{font-size:1.12rem}.navr .btn{padding:8px 10px;font-size:.78rem}.menu{width:38px;height:38px}}
+@media(max-width:600px){.bolt svg{animation:none;filter:drop-shadow(0 0 12px rgba(45,180,255,.25))}.hero::after{filter:blur(45px)}}
