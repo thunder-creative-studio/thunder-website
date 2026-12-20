@@ -76,7 +76,7 @@ async function reviewOrder(id){
  $("#order-heading").textContent=(o.order_number||"Order")+" · "+(o.title||"Project request");
  const fields=[["Customer",p.full_name],["Email",p.email],["Phone",p.phone],["Business / company",p.company]];
  $("#customer-fields").innerHTML=fields.map(([k,v])=>'<div class="review-field"><small>'+k+'</small><b>'+esc(v||"Not provided")+'</b></div>').join("");
- $("#description").textContent=o.description||"No project details provided.";
+ const excluded=new Set(["name","email","phone","brand","service","budget"]); const details=String(o.description||"").split("\n").filter(line=>{const i=line.indexOf(":");return i<0||!excluded.has(line.slice(0,i).trim().toLowerCase())}).join("\n").trim(); $("#description").textContent=details||"No additional project details provided.";
  $("#budget").textContent=o.customer_budget||"Not specified";$("#created").textContent=new Date(o.created_at).toLocaleString();
  $("#status").value=o.status;$("#total").value=o.total_amount??"";$("#review-msg").textContent="";
 }
