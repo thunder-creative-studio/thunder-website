@@ -23,12 +23,12 @@
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .prev{max-width:140px;border-radius:10px;margin:8px 0 14px}
 [hidden]{display:none!important}
-</style>
+ .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.admin-tabs button{min-width:100px}.item .t small{white-space:normal}.order-edit{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.order-edit select,.order-edit input{max-width:180px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text)}</style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Main">
   <a class="logo" href="index.html">THUNDER<small>ADMIN</small></a>
-  <div class="navr"><a class="btn ghost" href="index.html">View site</a></div>
+  <div class="navr"><span class="tag" style="margin:0">Private admin area</span></div>
 </nav></div></header>
 
 <main><section><div class="wrap">
@@ -58,7 +58,29 @@
     <div class="row"><button class="btn" type="submit" id="save">Save</button><button class="btn ghost" type="button" id="cancel" hidden>Cancel edit</button></div>
     <p class="msg" id="pmsg"></p>
   </form>
-  <div class="list" id="list"></div>
+  <div class="list" id="list"></div><div class="admin-tabs" role="tablist" aria-label="Admin sections">
+  <button class="btn" type="button" data-tab="projects-panel">Projects</button>
+  <button class="btn ghost" type="button" data-tab="services-panel">Services</button>
+  <button class="btn ghost" type="button" data-tab="orders-panel">Orders</button>
+</div>
+<div id="services-panel" hidden>
+  <form id="sf" class="box">
+    <h3 id="stitle">Add service</h3>
+    <label>Service name<input id="sname" type="text" required maxlength="100"></label>
+    <label>Description<input id="sdescription" type="text" maxlength="500"></label>
+    <label>Category<select id="scategory"><option value="design">Graphic design</option><option value="presentation">Presentation design</option><option value="web">Website development</option><option value="other">Other</option></select></label>
+    <label>Price (EGP)<input id="sprice" type="number" min="0" step="0.01" placeholder="Leave empty for quote-based"></label>
+    <label>Display order<input id="ssort" type="number" value="0"></label>
+    <label class="chk"><input id="sactive" type="checkbox" checked> Active (visible to customers)</label>
+    <div class="row"><button class="btn" type="submit" id="ssave">Save service</button><button class="btn ghost" type="button" id="scancel" hidden>Cancel edit</button></div>
+    <p class="msg" id="smsg"></p>
+  </form>
+  <div class="list" id="services-list"></div>
+</div>
+<div id="orders-panel" hidden>
+  <p class="msg">Customer project requests and their current status.</p>
+  <div class="list" id="orders-list"></div>
+</div>
 </div>
 
 </div></section></main>
@@ -172,5 +194,6 @@
   gate();
 })();
 </script>
+<script src="admin-extra.js" defer></script>
 </body>
 </html>
