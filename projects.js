@@ -74,15 +74,27 @@
     const controls = document.querySelector("#home-work-controls");
     if (!rows.length) { if (section) section.hidden = true; return; }
     if (section) section.hidden = false;
+    const pageSize = 3;
     let index = 0;
     const draw = () => {
-      box.innerHTML = card(rows[index]);
+      const visible = rows.slice(index, index + pageSize);
+      box.innerHTML = visible.map(card).join("");
       const count = document.querySelector("#home-work-count");
-      if (count) count.textContent = (index + 1) + " / " + rows.length;
-      if (controls) controls.hidden = rows.length < 2;
+      if (count) {
+        const first = index + 1;
+        const last = Math.min(index + visible.length, rows.length);
+        count.textContent = first + "–" + last + " / " + rows.length;
+      }
+      if (controls) controls.hidden = rows.length <= pageSize;
     };
-    document.querySelector("#home-work-prev")?.addEventListener("click", () => { index = (index - 1 + rows.length) % rows.length; draw(); });
-    document.querySelector("#home-work-next")?.addEventListener("click", () => { index = (index + 1) % rows.length; draw(); });
+    document.querySelector("#home-work-prev")?.addEventListener("click", () => {
+      index = (index - pageSize + rows.length) % rows.length;
+      draw();
+    });
+    document.querySelector("#home-work-next")?.addEventListener("click", () => {
+      index = (index + pageSize) % rows.length;
+      draw();
+    });
     bindCards(box);
     draw();
   }
