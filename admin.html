@@ -90,8 +90,8 @@
     <label>Image <span id="imgnote" style="color:var(--muted);font-weight:500"></span><input type="file" id="file" accept="image/*"></label>
     <img id="prev" class="prev" alt="" hidden>
     <div class="row"><button class="btn" type="submit" id="save">Save</button><button class="btn ghost" type="button" id="cancel" hidden>Cancel edit</button></div>
-    <p class="msg" id="pmsg"></p>
   </form></details>
+  <p class="msg" id="pmsg"></p>
   <div class="toolbar"><input id="project-search" type="search" placeholder="Search projects..."><select id="project-filter"><option value="all">All projects</option><option value="real">Real projects</option><option value="concept">Concepts</option></select></div><div class="list" id="list"></div></div>
 
 <div id="services-panel" hidden>
@@ -104,8 +104,8 @@
     <label>Display order<input id="ssort" type="number" value="0"></label>
     <label class="chk"><input id="sactive" type="checkbox" checked> Active (visible to customers)</label>
     <div class="row"><button class="btn" type="submit" id="ssave">Save service</button><button class="btn ghost" type="button" id="scancel" hidden>Cancel edit</button></div>
-    <p class="msg" id="smsg"></p>
   </form></details>
+  <p class="msg" id="smsg"></p>
   <div class="toolbar"><input id="service-search" type="search" placeholder="Search services..."><select id="service-filter"><option value="all">All services</option><option value="active">Active</option><option value="hidden">Hidden</option></select></div><div class="list" id="services-list"></div>
 </div>
 <div id="orders-panel" hidden>
@@ -125,8 +125,8 @@
     <label>Title<input id="admin-review-title" maxlength="100" required></label>
     <label>Review<textarea id="admin-review-body" minlength="10" maxlength="1200" required></textarea></label>
     <div class="row"><button class="btn" id="admin-review-save" type="submit">Add review</button><button class="btn ghost" id="admin-review-cancel" type="button" hidden>Cancel edit</button></div>
-    <p class="msg" id="admin-review-msg"></p>
   </form></details>
+  <p class="msg" id="admin-review-msg"></p>
 </div>
 <div id="customers-panel" hidden>
   <div class="panel-intro"><div><h3>Customers</h3><p class="msg">Your registered customers and their order history.</p></div><button class="btn ghost sm" id="customers-export" type="button">Export CSV</button></div>
