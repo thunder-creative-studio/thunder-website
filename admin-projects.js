@@ -5,7 +5,7 @@
   const sb = window.sb;
   if (!sb) { $("#nocfg").hidden = false; return; }
   const BUCKET = "project-images";
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = window.Thunder.escapeHtml;
   const say = (el, t, c) => { el.textContent = t; el.className = "msg" + (c ? " " + c : ""); };
   let editing = null, rows = [];
 
