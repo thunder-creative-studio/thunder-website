@@ -2,8 +2,8 @@
 const sb=window.sb;
 if(!sb)return;
 const parts=location.pathname.split("/").filter(Boolean);
-const page=(parts[parts.length-1]||"").toLowerCase().replace(/\\.html$/,"");
-if(["admin","auth","account"].includes(page))return;
+const page=(parts[parts.length-1]||"").toLowerCase().replace(/[.]html$/,"");
+if(parts.includes("admin")||["auth","account"].includes(page))return;
 let routed=false;
 async function check(){
  if(routed)return;
