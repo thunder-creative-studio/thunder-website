@@ -129,6 +129,8 @@
     const { data, error } = await sb.from("projects").select("*").order("real", { ascending: false }).order("sort").order("created_at", { ascending: false });
     if (error) return say($("#pmsg"), "Could not load projects.", "err");
     rows = data;
+    const cats = [...new Set(rows.map(p => (p.category || (p.type === "web" ? "Website" : "Design")).trim()).filter(Boolean))];
+    $("#project-categories").innerHTML = cats.map(c => `<option value="${esc(c)}">`).join("");
     $("#list").innerHTML = rows.map(p => `<div class="item"><img src="${esc(p.image_url.replace(/ /g, "%20"))}" alt="">
       <div class="t"><b>${esc(p.name)}</b><small>${esc(p.info)} · ${esc(p.category || (p.type === "web" ? "Website" : "Design"))} · ${p.real ? "⚡ Real" : "Concept"}</small></div>
       <div class="btns"><button class="btn ghost sm" data-a="edit" data-id="${p.id}">Edit</button><button class="btn ghost sm danger" data-a="del" data-id="${p.id}">Delete</button></div></div>`).join("") || '<p class="msg">No projects yet.</p>';
