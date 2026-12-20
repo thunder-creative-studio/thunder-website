@@ -7,7 +7,7 @@
 <title>Admin | Thunder Creative Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261220-clean8">
+<link rel="stylesheet" href="style.css?v=20261220-admin1">
 <style>
 .box{max-width:560px;margin:0 auto;background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:22px}
 .box label{display:block;margin-bottom:14px;font-weight:700;font-size:.92rem}
@@ -55,16 +55,19 @@
   <button class="btn ghost" type="button" data-tab="services-panel">Services</button>
   <button class="btn ghost" type="button" data-tab="orders-panel">Orders</button>
   <button class="btn ghost" type="button" data-tab="reviews-panel">Reviews</button>
+  <button class="btn ghost" type="button" data-tab="customers-panel">Customers</button>
+  <button class="btn ghost" type="button" data-tab="analytics-panel">Analytics</button>
+  <button class="btn ghost" type="button" data-tab="activity-panel">Activity</button>
 </div>
   <div id="overview-panel">
   <div class="dashboard-stats">
     <article class="dashboard-stat"><span>Total orders</span><strong id="dash-orders">—</strong><small id="dash-order-note">All requests</small></article>
-    <article class="dashboard-stat"><span>Customers</span><strong id="dash-customers">—</strong><small>Registered profiles</small></article>
+    <button type="button" class="dashboard-stat dashboard-stat-button" data-go-tab="customers-panel"><span>Customers</span><strong id="dash-customers">—</strong><small>Open customer list →</small></button>
     <article class="dashboard-stat"><span>Projects</span><strong id="dash-projects">—</strong><small id="dash-project-note">Portfolio items</small></article>
     <article class="dashboard-stat"><span>Paid revenue</span><strong id="dash-revenue">—</strong><small>Confirmed payments only</small></article>
   </div>
   <div class="dashboard-columns">
-    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Analytics</p><h3>Order activity</h3></div><span class="dashboard-muted">Last 6 months</span></div><div id="dash-month-chart" class="dashboard-chart"></div></section>
+    <section class="dashboard-card dashboard-card-click" role="button" tabindex="0" data-go-tab="analytics-panel"><div class="dashboard-card-head"><div><p class="tag">Analytics</p><h3>Order activity</h3></div><span class="dashboard-muted">Open reports →</span></div><div id="dash-month-chart" class="dashboard-chart"></div></section>
     <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Overview</p><h3>Order status</h3></div></div><div id="dash-status-chart" class="dashboard-bars"></div></section>
   </div>
   <div class="dashboard-columns">
@@ -105,12 +108,15 @@
 </div>
 <div id="orders-panel" hidden>
   <p class="msg">Customer project requests and their current status.</p>
-  <div id="orders-list-view"><div class="list" id="orders-list"></div></div><div id="order-detail-view" hidden><button class="btn ghost sm" type="button" id="back-orders">← Back to orders</button><div class="review-card" style="margin-top:16px"><h3 id="order-heading"></h3><div class="review-grid" id="customer-fields"></div><h3 style="margin-top:24px">Project request</h3><div class="review-description" id="description"></div><div class="review-grid" style="margin-top:14px"><div class="review-field"><small>Customer budget</small><b id="budget"></b></div><div class="review-field"><small>Created</small><b id="created"></b></div></div><form id="review-form" class="review-form"><div class="review-grid"><label>Status<select id="status"><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><label>Total amount (EGP)<input id="total" type="number" min="0" step="0.01" placeholder="Leave empty if not set"></label></div><div class="row" style="margin-top:18px"><button class="btn" type="submit" id="save-order">Save order</button><button class="btn ghost danger" type="button" id="delete-order">Delete order</button></div><p class="msg" id="review-msg" role="status"></p></form></div></div>
+  <div id="orders-list-view">
+  <div class="toolbar"><input id="order-search" type="search" placeholder="Search by order, customer or title..."><select id="order-status-filter"><option value="all">All statuses</option><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><button class="btn ghost sm" id="orders-export" type="button">Export CSV</button></div>
+  <div class="toolbar bulk-toolbar"><label class="chk"><input type="checkbox" id="orders-select-all"> Select all</label><select id="bulk-order-status"><option value="">Change selected status...</option><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><button class="btn sm" id="orders-bulk-apply" type="button">Apply</button><span id="orders-selected-count" class="dashboard-muted">0 selected</span></div>
+  <div class="list" id="orders-list"></div></div><div id="order-detail-view" hidden><button class="btn ghost sm" type="button" id="back-orders">← Back to orders</button><div class="review-card" style="margin-top:16px"><h3 id="order-heading"></h3><div class="review-grid" id="customer-fields"></div><h3 style="margin-top:24px">Project request</h3><div class="review-description" id="description"></div><div class="review-grid" style="margin-top:14px"><div class="review-field"><small>Customer budget</small><b id="budget"></b></div><div class="review-field"><small>Created</small><b id="created"></b></div></div><form id="review-form" class="review-form"><div class="review-grid"><label>Status<select id="status"><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><label>Total amount (EGP)<input id="total" type="number" min="0" step="0.01" placeholder="Leave empty if not set"></label></div><div class="row" style="margin-top:18px"><button class="btn" type="submit" id="save-order">Save order</button><button class="btn ghost danger" type="button" id="delete-order">Delete order</button></div><p class="msg" id="review-msg" role="status"></p></form></div></div>
 </div>
 <div id="reviews-panel" hidden>
   <div class="review-card"><div class="top"><div><h3>Reviews management</h3><p class="msg">Customer reviews publish immediately. You can manage any review here.</p></div><label class="chk"><input type="checkbox" id="reviews-visible"> Show Reviews section on website</label></div><p class="msg" id="reviews-setting-msg"></p></div>
   <div class="list" id="admin-reviews-list"><p class="msg">Loading reviews...</p></div>
-  <form class="box" id="admin-review-form" style="margin-top:20px">
+  <details id="review-editor" class="admin-collapsible"><summary>Add a review</summary><form class="box" id="admin-review-form" style="margin-top:20px">
     <h3 id="admin-review-heading">Add a review</h3>
     <label>Display name<input id="admin-review-name" maxlength="80" required></label>
     <label>Rating<select id="admin-review-rating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label>
@@ -124,13 +130,13 @@
 
 </div></section></main>
 
-<script src="config.js?v=20261220-clean8"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="supabase-client.js?v=20261220-clean8" defer></script>
-<script src="site-utils.js?v=20261220-clean8" defer></script>
+<script src="config.js?v=20261220-admin1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="supabase-client.js?v=20261220-admin1" defer></script>
+<script src="site-utils.js?v=20261220-admin1" defer></script>
 <script src="admin-dashboard.js?v=20261220-clean2" defer></script>
-<script src="admin-projects.js?v=20261220-clean8" defer></script>
-<script src="admin-extra.js?v=20261220-clean8" defer></script>
-<script src="admin-reviews.js?v=20261220-clean8" defer></script>
-<script src="site-ui.js?v=20261220-clean8" defer></script>
+<script src="admin-projects.js?v=20261220-admin1" defer></script>
+<script src="admin-extra.js?v=20261220-admin1" defer></script>
+<script src="admin-reviews.js?v=20261220-admin1">\n<script src="admin-workspace.js?v=20261220-admin1" defer></script>
+<script src="site-ui.js?v=20261220-admin1" defer></script>
 </body>
 </html>
