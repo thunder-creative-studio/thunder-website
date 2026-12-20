@@ -20,7 +20,7 @@
 
 <header><div class="wrap"><nav aria-label="Main">
   <a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a>
-  <div class="links"><a href="index.html">Home</a><a href="services.html" class="on">Services</a><a href="work.html">Work</a><a href="contact.html">Contact</a></div>
+  <div class="links"><a href="index.html">Home</a><a href="services.html" class="on">Services</a><a href="work.html">Work</a><a href="contact.html">Contact</a><a href="auth.html">Account</a></div>
   <div class="navr"><a class="btn" href="order.html">Start a project</a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><span></span></button></div>
 </nav></div></header>
 
@@ -72,7 +72,6 @@
     <div><h4>Contact</h4><a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a><a href="https://www.instagram.com/thunderr5342/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@thunder.creative" rel="noopener">TikTok</a></div>
 </div></footer>
 
-<a class="wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
 <script>
 (function(){
 var m=document.getElementById("menu"),l=document.querySelector(".links");
@@ -98,6 +97,9 @@ if(h){
 }
 })();
 </script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="auth-guard.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
