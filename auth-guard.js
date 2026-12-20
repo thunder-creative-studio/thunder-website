@@ -1,15 +1,16 @@
 (function(){
 const sb=window.sb;
 if(!sb)return;
-const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
-if(page==="admin.html"||page==="auth.html"||page==="account.html")return;
+const parts=location.pathname.split("/").filter(Boolean);
+const page=(parts[parts.length-1]||"").toLowerCase().replace(/\\.html$/,"");
+if(["admin","auth","account"].includes(page))return;
 let routed=false;
 async function check(){
  if(routed)return;
  const {data:{session}}=await sb.auth.getSession();
  if(!session)return;
  const {data,error}=await sb.rpc("is_admin");
- if(!error&&data===true){routed=true;location.replace("admin.html")}
+ if(!error&&data===true){routed=true;location.replace(window.Thunder.route("admin/"))}
 }
 check();
 sb.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")setTimeout(check,0)});
