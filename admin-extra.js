@@ -15,7 +15,7 @@ function showTab(id){
  window.dispatchEvent(new CustomEvent("admin:tab",{detail:{id}}));
 }
 tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-document.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.goTab)));
+document.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>{showTab(b.dataset.goTab);if(b.dataset.openEditor==="project")$("#project-editor").open=true;if(b.dataset.openEditor==="service")$("#service-editor").open=true;}));
 async function adminCheck(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session)return false
