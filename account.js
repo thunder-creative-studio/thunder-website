@@ -5,7 +5,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 let user=null,orders=[];
 const note=(id,t,bad=false)=>{const el=$(id);el.textContent=t;el.className="msg"+(bad?" err":"")};
 function profileForm(p){
- $("#full-name").value=p?.full_name||user.user_metadata?.full_name||"";
+ $("#full-name").value=p ? (p.full_name||"") : (user.user_metadata?.full_name||"");
  $("#phone").value=p?.phone||"";$("#address").value=p?.address||"";$("#city").value=p?.city||"";
  $("#postal-code").value=p?.postal_code||"";$("#company").value=p?.company||"";$("#email").value=user.email||"";
 }
