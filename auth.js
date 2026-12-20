@@ -1,7 +1,8 @@
 (function(){
 const cfg=window.SITE_CONFIG||{},$=s=>document.querySelector(s);
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY){$("#message").textContent="Account service is not configured.";return}
-const sb=supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+const sb=window.sb;
+if(!sb){$("#message").textContent="Account service is not configured.";return;}
 let mode="in",pendingEmail="",verificationType="signup",cooldown=60,cooldownTimer=null,isVerifying=false,verificationFlow=false,isResetFlow=location.hash.includes("type=recovery");
 const msg=(t,c="")=>{$("#message").textContent=t;$("#message").className="auth-msg "+c};
 const safeNext=()=>{const n=new URLSearchParams(location.search).get("next");return n&&/^([a-z0-9_-]+\.html)(\?.*)?$/i.test(n)&&!["admin.html","auth.html"].includes(n)?"./"+n:"./account.html"};
