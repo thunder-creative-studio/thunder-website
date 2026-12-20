@@ -1,5 +1,6 @@
 (function(){
-const cfg=window.SITE_CONFIG||{},$=s=>document.querySelector(s),sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+const $=s=>document.querySelector(s),sb=window.sb;
+if(!sb)return;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const id=new URLSearchParams(location.search).get("id");let order=null;
 function message(t,bad=false){$("#review-msg").textContent=t;$("#review-msg").style.color=bad?"#ff9a9a":"var(--muted)"}
