@@ -57,7 +57,8 @@
         sb.from("projects").select("id", { count: "exact", head: true }).eq("real", true),
         sb.from("reviews").select("id,display_name,title,rating,created_at").order("created_at", { ascending: false }).limit(4),
         sb.from("reviews").select("id", { count: "exact", head: true }),
-        sb.from("orders").select("total_amount").eq("payment_status", "paid")
+        sb.from("orders").select("total_amount").eq("payment_status", "paid"),
+        sb.from("customer_profiles").select("user_id,full_name,email,created_at").order("created_at", { ascending: false }).limit(4)
       ]);
       const failed = [ordersResult, orderCount, customerCount, projectsResult, projectCount, realCount, reviewsResult, reviewCount, paidResult, customersResult].find(r => r.error);
       if (failed) throw failed.error;
