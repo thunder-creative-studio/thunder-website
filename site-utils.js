@@ -30,7 +30,7 @@
       parts.pop();
     }
     const base = "/" + (parts.length ? parts.join("/") + "/" : "");
-    return base + String(path || "").replace(/^\\/+/, "");
+    return base + String(path || "").replace(/^[/]+/, "");
   }
 
   window.Thunder = Object.freeze({ escapeHtml, formatDate, formatStatus, route });
