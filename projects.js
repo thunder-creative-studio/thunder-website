@@ -2,7 +2,7 @@
 (function(){
  const sb=window.sb;
  if(!sb)return;
- const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = window.Thunder.escapeHtml;
  const card=p=>'<figure><div class="im"><img loading="lazy" src="'+esc(String(p.image_url||p.image||"").replace(/ /g,"%20"))+'" alt="'+esc(p.name)+' - '+esc(p.info||"")+'"></div><figcaption><b>'+esc(p.name)+(p.real?' <span class="badge">⚡ Real</span>':'')+'</b>'+esc(p.info||"")+' · '+(p.real?"Real project":"Concept")+'</figcaption></figure>';
  function fill(sel,list){const box=document.querySelector(sel);if(!box)return;const sec=box.closest("[data-section]");if(sec)sec.hidden=!list.length;box.innerHTML=list.map(card).join("")}
  function render(rows){
