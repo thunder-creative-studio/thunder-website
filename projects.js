@@ -1,6 +1,7 @@
 /* Projects are managed from the private admin panel. */
 (function(){
- const cfg=window.SITE_CONFIG||{};
+ const sb=window.sb;
+ if(!sb)return;
  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const card=p=>'<figure><div class="im"><img loading="lazy" src="'+esc(String(p.image_url||p.image||"").replace(/ /g,"%20"))+'" alt="'+esc(p.name)+' - '+esc(p.info||"")+'"></div><figcaption><b>'+esc(p.name)+(p.real?' <span class="badge">⚡ Real</span>':'')+'</b>'+esc(p.info||"")+' · '+(p.real?"Real project":"Concept")+'</figcaption></figure>';
  function fill(sel,list){const box=document.querySelector(sel);if(!box)return;const sec=box.closest("[data-section]");if(sec)sec.hidden=!list.length;box.innerHTML=list.map(card).join("")}
@@ -17,7 +18,8 @@
   dispatchEvent(new Event("projects:rendered"));
  }
  if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)return render([]);
- const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+ const sb=window.sb;
+ if(!sb)return;
  sb.from("projects").select("name,info,image_url,type,category,real,sort").order("real",{ascending:false}).order("sort").order("created_at",{ascending:false})
  .then(({data,error})=>render(error?[]:(data||[])));
 })();
