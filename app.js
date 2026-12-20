@@ -72,6 +72,7 @@ if (form) {
 
   const svc = $("#svc"), extra = $("#extra");
   const render = () => {
+    if (!svc.value) { extra.innerHTML = ""; return; }
     const questions = FIELDS[svc.value] || [
       ["What do you need?", "t"],
       ["Main goal", "r", ["Promote", "Inform", "Sell", "Build a brand", "Other"]],
