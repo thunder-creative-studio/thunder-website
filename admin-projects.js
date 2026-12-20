@@ -49,7 +49,7 @@ const esc = window.Thunder.escapeHtml;
     const b = e.target.closest("button"); if (!b) return;
     const p = rows.find(r => r.id === b.dataset.id); if (!p) return;
     if (b.dataset.a === "edit") {
-      editing = p; $("#ftitle").textContent = "Edit project";
+      editing = p; $("#project-editor").open = true; $("#ftitle").textContent = "Edit project";
       $("#name").value = p.name; $("#info").value = p.info; $("#type").value = p.type; $("#category").value = p.category || (p.type === "web" ? "Website" : "Design"); $("#real").checked = p.real;
       $("#imgnote").textContent = "(leave empty to keep the current image)";
       $("#prev").src = p.image_url.replace(/ /g, "%20"); $("#prev").hidden = false; $("#cancel").hidden = false;
@@ -57,7 +57,7 @@ const esc = window.Thunder.escapeHtml;
     } else if (b.dataset.a === "del") {
       if (!confirm("Delete \"" + p.name + "\"?")) return;
       const { error } = await sb.from("projects").delete().eq("id", p.id);
-      if (error) return say($("#pmsg"), "Delete failed.", "err");
+      if (error) return say($("#pmsg"), "Delete failed.", "err");\n      if (window.ThunderAdminLog) window.ThunderAdminLog("delete","project",p.id,p.name);
       const k = p.image_url.indexOf("/" + BUCKET + "/");
       if (k > -1) sb.storage.from(BUCKET).remove([decodeURIComponent(p.image_url.slice(k + BUCKET.length + 2))]);
       load();
