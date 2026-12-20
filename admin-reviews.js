@@ -1,7 +1,8 @@
 (function(){
 const $=s=>document.querySelector(s),cfg=window.SITE_CONFIG||{};
 if(!$("#reviews-panel")||!window.supabase||!cfg.SUPABASE_URL)return;
-const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+const sb=window.sb;
+ if(!sb)return;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let user=null,rows=[],editing=null,ready=false;
 function say(t){$("#admin-review-msg").textContent=t}
