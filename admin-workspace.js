@@ -69,8 +69,9 @@
 
   function dateDefaults() {
     const to=new Date(), from=new Date(); from.setDate(from.getDate()-29);
-    $("#analytics-to").value=to.toISOString().slice(0,10);
-    $("#analytics-from").value=from.toISOString().slice(0,10);
+    const localDate=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    $("#analytics-to").value=localDate(to);
+    $("#analytics-from").value=localDate(from);
   }
 
   async function loadAnalytics() {
