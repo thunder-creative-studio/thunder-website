@@ -6,7 +6,7 @@ const esc = window.Thunder.escapeHtml;
 let user=null,orders=[];
 const note=(id,t,bad=false)=>{const el=$(id);el.textContent=t;el.className="msg"+(bad?" err":"")};
 function profileForm(p){$("#full-name").value=p?(p.full_name||""):(user.user_metadata?.full_name||"");$("#phone").value=p?.phone||"";$("#company").value=p?.company||"";$("#email").value=user.email||""}
-async function start(){const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("auth.html?next=account.html");return}user=session.user;const {data:admin}=await sb.rpc("is_admin");if(admin===true){location.replace("admin.html");return}$("#account-email-label").textContent=user.email||"";const {data:p}=await sb.from("customer_profiles").select("*").eq("user_id",user.id).maybeSingle();profileForm(p);await loadOrders()}
+async function start(){const {data:{session}}=await sb.auth.getSession();if(!session){location.replace(window.Thunder.route("auth/?next=account%2F"));return}user=session.user;const {data:admin}=await sb.rpc("is_admin");if(admin===true){location.replace(window.Thunder.route("admin/"));return}$("#account-email-label").textContent=user.email||"";const {data:p}=await sb.from("customer_profiles").select("*").eq("user_id",user.id).maybeSingle();profileForm(p);await loadOrders()}
 $("#profile-form").addEventListener("submit",async e=>{e.preventDefault();const rec={user_id:user.id,email:user.email,full_name:$("#full-name").value.trim(),phone:$("#phone").value.trim(),company:$("#company").value.trim(),updated_at:new Date().toISOString()};const {error}=await sb.from("customer_profiles").upsert(rec,{onConflict:"user_id"});note("#profile-msg",error?"Could not save your information. Please try again.":"Your information has been saved.",!!error)});
 const resetDialog=$("#reset-confirm");
 $("#clear-profile").addEventListener("click",()=>resetDialog.classList.add("open"));
@@ -19,7 +19,7 @@ async function loadOrders(){
  const {data,error}=await sb.from("orders").select("id,order_number,title,description,customer_budget,status,total_amount,currency,created_at").eq("customer_id",user.id).order("created_at",{ascending:false});
  if(error){$("#orders-list").innerHTML='<p class="msg err">Could not load your orders.</p>';return}
  orders=data||[];
- $("#orders-list").innerHTML=orders.map(o=>'<button type="button" class="order-card order-row" data-open-order="'+esc(o.id)+'"><span><b>'+esc(o.title||"Project request")+'</b><small>'+esc(o.order_number)+' · '+new Date(o.created_at).toLocaleDateString()+'</small></span><span class="status">'+esc(o.status.replaceAll("_"," "))+' →</span></button>').join("")||'<p class="msg">You have no orders yet. <a href="order.html">Start a project</a>.</p>';
+ $("#orders-list").innerHTML=orders.map(o=>'<button type="button" class="order-card order-row" data-open-order="'+esc(o.id)+'"><span><b>'+esc(o.title||"Project request")+'</b><small>'+esc(o.order_number)+' · '+new Date(o.created_at).toLocaleDateString()+'</small></span><span class="status">'+esc(o.status.replaceAll("_"," "))+' →</span></button>').join("")||'<p class="msg">You have no orders yet. <a href="'+window.Thunder.route("order/")+'">Start a project</a>.</p>';
  showCustomerOrders();
 }
 function openCustomerOrder(id){
@@ -39,5 +39,5 @@ $("#customer-order-edit").addEventListener("click",async e=>{
  if(e.target.closest("#save-customer-order")){const button=$("#save-customer-order");button.disabled=true;const {error}=await sb.from("orders").update({title:$("#edit-order-title").value.trim(),description:$("#edit-order-description").value.trim(),customer_budget:$("#edit-order-budget").value.trim()||null}).eq("id",id).eq("status","pending_review");button.disabled=false;if(error){$("#customer-order-message").textContent="Could not update this order.";return}await loadOrders();openCustomerOrder(id)}
  if(e.target.closest("#delete-customer-order")){const current=orders.find(x=>x.id===id);if(!current||!confirm("Delete order "+current.order_number+"?"))return;const {error}=await sb.from("orders").delete().eq("id",id).eq("status","pending_review");if(error){$("#customer-order-message").textContent="This order can no longer be deleted.";return}await loadOrders()}
 });
-$("#sign-out").onclick=async()=>{await sb.auth.signOut();location.replace("index.html")};sb.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")location.replace("index.html")});start();
+$("#sign-out").onclick=async()=>{await sb.auth.signOut();location.replace(window.Thunder.route(""))};sb.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")location.replace(window.Thunder.route(""))});start();
 })();
