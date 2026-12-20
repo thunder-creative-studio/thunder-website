@@ -101,8 +101,11 @@ const esc = window.Thunder.escapeHtml;
         url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
       }
       const rec = { name: $("#name").value.trim(), info: $("#info").value.trim(), type: $("#type").value, category: $("#category").value.trim(), real: $("#real").checked, image_url: url };
+      const action = editing ? "update" : "create";
+      const entityId = editing ? editing.id : "new";
       const r = editing ? await sb.from("projects").update(rec).eq("id", editing.id) : await sb.from("projects").insert(rec);
       if (r.error) throw r.error;
+      if (window.ThunderAdminLog) window.ThunderAdminLog(action, "project", entityId, rec.name);
       reset(); say($("#pmsg"), "Saved ✓", "ok"); load();
     } catch (err) {
       say($("#pmsg"), "Failed to save. Are you signed in as admin?", "err");
