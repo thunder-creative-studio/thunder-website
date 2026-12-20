@@ -1,7 +1,8 @@
 (function(){
 const cfg=window.SITE_CONFIG||{};
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||!window.supabase)return;
-const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+const sb=window.sb;
+ if(!sb)return;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function load(){
  const {data,error}=await sb.from("services").select("id,name,description,category,price,currency,active,sort_order").eq("active",true).order("sort_order").order("name");
