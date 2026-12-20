@@ -7,7 +7,7 @@ let user=null,rows=[],editing=null,ready=false;
 function say(t){$("#admin-review-msg").textContent=t}
 function reset(){editing=null;$("#admin-review-form").reset();$("#admin-review-heading").textContent="Add a review";$("#admin-review-save").textContent="Add review";$("#admin-review-cancel").hidden=true}
 async function load(){
- const {data,error}=await sb.from("reviews").select("*").order("created_at",{ascending:false});
+ const {data,error}=await sb.from("reviews").select("id,display_name,rating,title,body,created_at,updated_at").order("created_at",{ascending:false});
  if(error){$("#admin-reviews-list").textContent="Could not load reviews.";return}
  rows=data||[];
  $("#admin-reviews-list").innerHTML=rows.map(r=>'<article class="review-public-card"><div class="review-stars">'+("★".repeat(r.rating))+("☆".repeat(5-r.rating))+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.body)+'</p><div class="review-public-meta"><b>'+esc(r.display_name)+'</b><span><button class="btn ghost sm" type="button" data-admin-edit="'+r.id+'">Edit</button> <button class="btn ghost sm danger" type="button" data-admin-delete="'+r.id+'">Delete</button></span></div></article>').join("")||'<p class="msg">No reviews have been submitted yet.</p>';
