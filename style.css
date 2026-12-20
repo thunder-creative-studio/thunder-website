@@ -151,7 +151,7 @@ figure img{cursor:zoom-in}
 .contact-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 16px 40px rgba(0,0,0,.2)}
 .contact-card:hover::after{transform:scale(1.4);opacity:.17}
 .contact-card.instagram{--accent:#E879A8}.contact-card.tiktok{--accent:#2DB4FF}.contact-card.email{--accent:#2DB4FF}
-.contact-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:1.8rem;font-weight:800;margin-bottom:22px}
+.contact-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:1.8rem;font-weight:800;margin-bottom:22px}.contact-icon svg{width:26px;height:26px;display:block}
 .contact-meta{color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.16em;margin-bottom:5px}
 .contact-card strong{font:900 1.55rem var(--serif);color:var(--text)}
 .contact-handle{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere;margin-top:3px}
