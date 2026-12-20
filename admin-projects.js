@@ -66,7 +66,7 @@ const esc = window.Thunder.escapeHtml;
   });
 
   function reset() {
-    editing = null; $("#pf").reset(); $("#real").checked = true; $("#ftitle").textContent = "Add project";
+    editing = null; $("#project-editor").open = false; $("#pf").reset(); $("#real").checked = true; $("#ftitle").textContent = "Add project";
     $("#imgnote").textContent = ""; $("#prev").hidden = true; $("#cancel").hidden = true;
   }
   $("#cancel").onclick = () => { reset(); say($("#pmsg"), ""); };
