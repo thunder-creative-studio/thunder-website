@@ -7,7 +7,7 @@ let user=null,editing=null,rows=[];
 const say=t=>$("#customer-review-msg").textContent=t;
 function reset(){editing=null;$("#customer-review-form").reset();$("#review-rating").value="5";$("#review-save").textContent="Publish review";$("#review-cancel").hidden=true}
 async function load(){
- const {data,error}=await sb.from("reviews").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
+ const {data,error}=await sb.from("reviews").select("id,display_name,rating,title,body,created_at,updated_at").eq("user_id",user.id).order("created_at",{ascending:false});
  if(error){$("#customer-reviews-list").textContent="Could not load your reviews.";return}
  rows=data||[];
  $("#customer-reviews-list").innerHTML=rows.map(r=>'<article class="review-public-card"><div class="review-stars">'+("★".repeat(r.rating))+("☆".repeat(5-r.rating))+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.body)+'</p><div class="review-public-meta"><time>'+new Date(r.created_at).toLocaleDateString()+'</time><span><button class="btn ghost sm" type="button" data-edit-review="'+r.id+'">Edit</button> <button class="btn ghost sm danger" type="button" data-delete-review="'+r.id+'">Delete</button></span></div></article>').join("")||'<p class="msg">You have not written any reviews yet.</p>';
