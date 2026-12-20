@@ -41,7 +41,7 @@ const esc = window.Thunder.escapeHtml;
     const types = [...new Set(["design","web",...rows.map(p=>String(p.type||"").trim()).filter(Boolean)])];
     $("#project-types").innerHTML = types.map(t => `<option value="${esc(t)}">`).join("");
     $("#list").innerHTML = rows.map(p => `<div class="item"><img src="${esc(p.image_url.replace(/ /g, "%20"))}" alt="">
-      <div class="t"><b>${esc(p.name)}</b><small>${esc(p.info)} · ${esc(p.category || (p.type === "web" ? "Website" : "Design"))} · ${p.real ? "⚡ Real" : "Concept"}</small></div>
+      <div class="t"><b>${esc(p.name)}</b><small>${esc(p.info)} · ${esc(p.category || (p.type === "web" ? "Website" : "Design"))} · ${p.real ? "⚡ Real" : "Concept"}${p.website_url ? " · Website link added" : ""}</small></div>
       <div class="btns"><button class="btn ghost sm" data-a="edit" data-id="${p.id}">Edit</button><button class="btn ghost sm danger" data-a="del" data-id="${p.id}">Delete</button></div></div>`).join("") || '<p class="msg">No projects yet.</p>';
   }
 
@@ -50,7 +50,7 @@ const esc = window.Thunder.escapeHtml;
     const p = rows.find(r => r.id === b.dataset.id); if (!p) return;
     if (b.dataset.a === "edit") {
       editing = p; $("#project-editor").open = true; $("#ftitle").textContent = "Edit project";
-      $("#name").value = p.name; $("#info").value = p.info; $("#type").value = p.type; $("#category").value = p.category || (p.type === "web" ? "Website" : "Design"); $("#real").checked = p.real;
+      $("#name").value = p.name; $("#info").value = p.info; $("#website-url").value = p.website_url || ""; $("#type").value = p.type; $("#category").value = p.category || (p.type === "web" ? "Website" : "Design"); $("#real").checked = p.real;
       $("#imgnote").textContent = "(leave empty to keep the current image)";
       $("#prev").src = p.image_url.replace(/ /g, "%20"); $("#prev").hidden = false; $("#cancel").hidden = false;
       scrollTo({ top: 0, behavior: "smooth" });
@@ -100,7 +100,7 @@ const esc = window.Thunder.escapeHtml;
         if (up.error) throw up.error;
         url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
       }
-      const rec = { name: $("#name").value.trim(), info: $("#info").value.trim(), type: $("#type").value, category: $("#category").value.trim(), real: $("#real").checked, image_url: url };
+      const rec = { name: $("#name").value.trim(), info: $("#info").value.trim(), type: $("#type").value, category: $("#category").value.trim(), website_url: $("#website-url").value.trim() || null, real: $("#real").checked, image_url: url };
       const action = editing ? "update" : "create";
       const entityId = editing ? editing.id : "new";
       const r = editing ? await sb.from("projects").update(rec).eq("id", editing.id) : await sb.from("projects").insert(rec);
