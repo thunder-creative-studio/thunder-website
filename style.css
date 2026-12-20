@@ -684,3 +684,35 @@ body.project-modal-open{overflow:hidden}
  .project-modal-copy{padding:19px}
  .project-modal-image{aspect-ratio:4/3}
 }
+
+/* Project request page: centered, balanced desktop form with clearer grouping. */
+#order{padding:clamp(52px,6vw,88px) 0}
+#order>.wrap{width:min(100% - 40px,980px);max-width:980px;margin-inline:auto}
+#order>.wrap>.tag,#order>.wrap>h2,#order>.wrap>.lead{text-align:center;margin-inline:auto}
+#order>.wrap>h2{max-width:18ch;font-size:clamp(2rem,4vw,3.1rem);margin-bottom:14px}
+#order>.wrap>.lead{max-width:62ch;margin-bottom:34px}
+#order form#f{width:100%;max-width:900px;margin:0 auto;padding:clamp(22px,3.2vw,42px);display:grid;gap:22px;background:linear-gradient(145deg,rgba(20,35,59,.96),rgba(13,27,49,.98));border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 70px rgba(0,0,0,.18)}
+#order form#f .two{gap:18px 22px}
+#order form#f>label.f{display:grid;gap:9px}
+#order form#f label.f{color:var(--text)}
+#order form#f input,#order form#f select,#order form#f textarea{min-height:50px;background:#09182e;border-color:#30445f}
+#order form#f textarea{min-height:150px}
+#order form#f input:hover,#order form#f select:hover,#order form#f textarea:hover{border-color:#52708f}
+#order form#f #extra{padding:20px;background:rgba(7,19,38,.55);border-color:#38516e}
+#order form#f button[type=submit]{justify-self:start;min-width:220px;min-height:50px}
+#order form#f .note{margin:0;align-self:center}
+@media(min-width:1100px){
+ #order form#f{grid-template-columns:1fr 1fr;column-gap:24px;row-gap:22px}
+ #order form#f>.two{grid-column:1/-1}
+ #order form#f>label.f,#order form#f>#extra{grid-column:1/-1}
+ #order form#f>button[type=submit]{grid-column:1}
+ #order form#f>#msg{grid-column:2;grid-row:auto}
+}
+@media(max-width:700px){
+ #order{padding:44px 0}
+ #order>.wrap{width:100%;padding-inline:18px}
+ #order form#f{padding:20px 16px;border-radius:16px;gap:17px}
+ #order form#f .two{grid-template-columns:1fr;gap:15px}
+ #order form#f button[type=submit]{width:100%}
+ #order form#f .note{text-align:center}
+}
