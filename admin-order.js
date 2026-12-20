@@ -1,7 +1,7 @@
 (function(){
 const $=s=>document.querySelector(s),sb=window.sb;
 if(!sb)return;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = window.Thunder.escapeHtml;
 const id=new URLSearchParams(location.search).get("id");let order=null;
 function message(t,bad=false){$("#review-msg").textContent=t;$("#review-msg").style.color=bad?"#ff9a9a":"var(--muted)"}
 async function gate(){const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("admin.html");return false}const {data,error}=await sb.rpc("is_admin");if(error||data!==true){location.replace("index.html");return false}return true}
