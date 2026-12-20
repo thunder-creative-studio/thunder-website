@@ -55,34 +55,15 @@ $("#services-list").addEventListener("click",async e=>{
   if(error){say($("#smsg"),"Could not delete this service.","err");return}loadServices();
  }
 });
-const statuses=["pending_review","quoted","awaiting_payment","payment_pending","paid","in_progress","completed","cancelled"];
 async function loadOrders(){
  $("#orders-list").innerHTML='<p class="msg">Loading orders...</p>';
- const {data,error}=await sb.from("orders").select("id,order_number,title,description,status,customer_budget,total_amount,created_at,customer_id").order("created_at",{ascending:false});
+ const {data,error}=await sb.from("orders").select("id,order_number,title,status,customer_budget,total_amount,created_at,customer_id").order("created_at",{ascending:false});
  if(error){$("#orders-list").innerHTML='<p class="msg err">Could not load orders.</p>';return}
  orders=data||[];
- const ids=[...new Set(orders.map(o=>o.customer_id).filter(Boolean))];
- let profiles=[];
+ const ids=[...new Set(orders.map(o=>o.customer_id).filter(Boolean))];let profiles=[];
  if(ids.length){const p=await sb.from("customer_profiles").select("user_id,email,full_name").in("user_id",ids);if(!p.error)profiles=p.data||[]}
  const byId=Object.fromEntries(profiles.map(p=>[p.user_id,p]));
- $("#orders-list").innerHTML=orders.map(o=>{
-  const p=byId[o.customer_id]||{};
-  return '<article class="item" style="align-items:flex-start"><div class="t"><b>'+esc(o.order_number)+' · '+esc(o.title)+'</b><small>'+esc(p.full_name||"Customer")+' · '+esc(p.email||"")+' · '+new Date(o.created_at).toLocaleString()+'</small><p style="white-space:pre-wrap;margin:8px 0;color:var(--muted)">'+esc(o.description)+'</p><small>Budget: '+esc(o.customer_budget||"Not specified")+' · Total: '+(o.total_amount==null?"Not set":esc(o.total_amount)+" EGP")+'</small><div class="order-edit"><select data-status="'+o.id+'">'+statuses.map(s=>'<option value="'+s+'" '+(s===o.status?"selected":"")+'>'+s.replaceAll("_"," ")+'</option>').join("")+'</select><input data-total="'+o.id+'" type="number" min="0" step="0.01" placeholder="Total EGP" value="'+(o.total_amount??"")+'"><button class="btn sm" data-saveorder="'+o.id+'">Update</button><button class="btn ghost sm danger" data-delorder="'+o.id+'">Delete</button></div></div></article>'
- }).join("")||'<p class="msg">No customer requests yet.</p>';
+ $("#orders-list").innerHTML=orders.map(o=>{const p=byId[o.customer_id]||{};return '<a class="item admin-order-row" target="_blank" rel="noopener" href="admin-order.html?id='+encodeURIComponent(o.id)+'"><div class="t"><b>'+esc(o.order_number)+' · '+esc(o.title||"Project request")+'</b><small>'+esc(p.full_name||"Customer")+' · '+esc(o.status.replaceAll("_"," "))+' · '+new Date(o.created_at).toLocaleDateString()+'</small></div><span class="btn ghost sm">Review order ↗</span></a>'}).join("")||'<p class="msg">No customer requests yet.</p>';
 }
-$("#orders-list").addEventListener("click",async e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.saveorder){
-  const id=b.dataset.saveorder,status=$('[data-status="'+id+'"]').value,raw=$('[data-total="'+id+'"]').value;
-  const {error}=await sb.from("orders").update({status,total_amount:raw===""?null:Number(raw)}).eq("id",id);
-  if(error){alert("Could not update this order. Check the amount and try again.");return}
-  loadOrders();
- }
- if(b.dataset.delorder){
-  const id=b.dataset.delorder,o=orders.find(x=>x.id===id);if(!o||!confirm("Delete order "+o.order_number+"?"))return;
-  const {error}=await sb.from("orders").delete().eq("id",id);
-  if(error){alert("Could not delete this order.");return}loadOrders();
- }
-});
 adminCheck().then(ok=>{if(ok)showTab("projects-panel")});
 })();
