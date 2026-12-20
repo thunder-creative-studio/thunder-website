@@ -22,7 +22,7 @@
   }
 
   function route(path) {
-    const knownRoutes = new Set(["account", "admin", "auth", "contact", "order", "services", "work"]);
+    const knownRoutes = new Set(["account", "admin", "auth", "contact", "order", "reviews", "services", "work"]);
     const parts = window.location.pathname.split("/").filter(Boolean);
     if (window.location.pathname.endsWith("/")) {
       if (parts.at(-2) === "admin" && parts.at(-1) === "order") {
