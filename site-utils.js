@@ -21,5 +21,17 @@
     return String(value ?? "").replaceAll("_", " ");
   }
 
-  window.Thunder = Object.freeze({ escapeHtml, formatDate, formatStatus });
+  function route(path) {
+    const knownRoutes = new Set(["account", "admin", "auth", "contact", "order", "services", "work"]);
+    const parts = window.location.pathname.split("/").filter(Boolean);
+    if (window.location.pathname.endsWith("/")) {
+      if (knownRoutes.has(parts[parts.length - 1])) parts.pop();
+    } else {
+      parts.pop();
+    }
+    const base = "/" + (parts.length ? parts.join("/") + "/" : "");
+    return base + String(path || "").replace(/^\\/+/, "");
+  }
+
+  window.Thunder = Object.freeze({ escapeHtml, formatDate, formatStatus, route });
 })();
