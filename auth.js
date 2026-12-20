@@ -28,7 +28,7 @@ $("#otp-cells").addEventListener("paste",e=>{const text=(e.clipboardData||window
 $("#resend").onclick=async()=>{if(cooldown>0||!pendingEmail)return;$("#resend").disabled=true;$("#resend-label").textContent="Sending code...";try{const result=verificationType==="recovery"?await sb.auth.resetPasswordForEmail(pendingEmail):await sb.auth.resend({type:"signup",email:pendingEmail});if(result.error)throw result.error;msg("A new code has been sent.","ok");startTimer(60)}catch(err){msg(err.message||"Couldn't resend the code.","err");startTimer(60)}};
 $("#back-to-signin").onclick=async()=>{verificationFlow=true;await sb.auth.signOut(); setTimeout(()=>{verificationFlow=false},1200);setMode("in");$("#email").value=pendingEmail;$("#password").value="";$("#heading").textContent="Email confirmed";msg("Your email is verified. You can now sign in.","ok");};
 $("#change-email").onclick=()=>{stopTimer();setMode("up");$("#email").value=pendingEmail};
-if(!isResetFlow)$("#tab-in").click();
+if(localStorage.getItem("thunderRecoveryPending")==="1")showResetPanel();else if(!isResetFlow)$("#tab-in").click();
 sb.auth.onAuthStateChange(event=>{if(event==="PASSWORD_RECOVERY"){localStorage.setItem("thunderRecoveryPending","1");showResetPanel();return}if(event==="SIGNED_OUT"){localStorage.removeItem("thunderRecoveryPending");if(!verificationFlow)location.replace(window.Thunder.route(""));return}if((event==="SIGNED_IN"||event==="TOKEN_REFRESHED")&&!isVerifying&&!isResetFlow&&$("#success-panel").hidden)setTimeout(route,0)});
 route();
 })();
