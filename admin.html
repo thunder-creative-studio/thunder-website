@@ -58,6 +58,7 @@
     <label>Name<input type="text" id="name" required maxlength="80"></label>
     <label>Short description (e.g. Restaurant campaign)<input type="text" id="info" maxlength="80"></label>
     <label>Type<select id="type"><option value="design">Design</option><option value="web">Website</option></select></label>
+    <label>Work category<input type="text" id="category" list="project-categories" maxlength="80" placeholder="e.g. Social media, Branding, E-commerce" required><datalist id="project-categories"><option value="Design"><option value="Website"></datalist></label>
     <label class="chk"><input type="checkbox" id="real" checked> Real project (shows first)</label>
     <label>Image <span id="imgnote" style="color:var(--muted);font-weight:500"></span><input type="file" id="file" accept="image/*"></label>
     <img id="prev" class="prev" alt="" hidden>
@@ -71,7 +72,7 @@
     <h3 id="stitle">Add service</h3>
     <label>Service name<input id="sname" type="text" required maxlength="100"></label>
     <label>Description<input id="sdescription" type="text" maxlength="500"></label>
-    <label>Category<select id="scategory"><option value="design">Graphic design</option><option value="presentation">Presentation design</option><option value="web">Website development</option><option value="other">Other</option></select></label>
+    <label>Category<input id="scategory" type="text" list="service-categories" maxlength="80" placeholder="e.g. Graphic design, Web, Branding" required><datalist id="service-categories"><option value="design"><option value="presentation"><option value="web"><option value="other"></datalist></label>
     <label>Price (EGP)<input id="sprice" type="number" min="0" step="0.01" placeholder="Leave empty for quote-based"></label>
     <label>Display order<input id="ssort" type="number" value="0"></label>
     <label class="chk"><input id="sactive" type="checkbox" checked> Active (visible to customers)</label>
@@ -105,9 +106,9 @@
 
   async function gate() {
     const { data: { session } } = await sb.auth.getSession();
-    if (!session) return show("login");
+    if (!session) { show("login"); return; }
     const { data, error } = await sb.rpc("is_admin");
-    if (error || data !== true) return show("denied");
+    if (error || data !== true) { location.replace("index.html"); return; }
     show("panel"); load();
   }
 
@@ -116,9 +117,12 @@
     say($("#lmsg"), "Signing in...");
     const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
     if (error) return say($("#lmsg"), "Wrong email or password.", "err");
-    say($("#lmsg"), ""); $("#pw").value = ""; gate();
+    say($("#lmsg"), ""); $("#pw").value = ""; await gate();
   });
-  const signOut = async () => { await sb.auth.signOut(); gate(); };
+  const signOut = async () => { await sb.auth.signOut(); location.replace("index.html"); };
+  sb.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") location.replace("index.html");
+  });
   $("#out1").onclick = signOut; $("#out2").onclick = signOut;
 
   async function load() {
@@ -126,7 +130,7 @@
     if (error) return say($("#pmsg"), "Could not load projects.", "err");
     rows = data;
     $("#list").innerHTML = rows.map(p => `<div class="item"><img src="${esc(p.image_url.replace(/ /g, "%20"))}" alt="">
-      <div class="t"><b>${esc(p.name)}</b><small>${esc(p.info)} · ${p.type === "web" ? "Website" : "Design"} · ${p.real ? "⚡ Real" : "Concept"}</small></div>
+      <div class="t"><b>${esc(p.name)}</b><small>${esc(p.info)} · ${esc(p.category || (p.type === "web" ? "Website" : "Design"))} · ${p.real ? "⚡ Real" : "Concept"}</small></div>
       <div class="btns"><button class="btn ghost sm" data-a="edit" data-id="${p.id}">Edit</button><button class="btn ghost sm danger" data-a="del" data-id="${p.id}">Delete</button></div></div>`).join("") || '<p class="msg">No projects yet.</p>';
   }
 
@@ -135,7 +139,7 @@
     const p = rows.find(r => r.id === b.dataset.id); if (!p) return;
     if (b.dataset.a === "edit") {
       editing = p; $("#ftitle").textContent = "Edit project";
-      $("#name").value = p.name; $("#info").value = p.info; $("#type").value = p.type; $("#real").checked = p.real;
+      $("#name").value = p.name; $("#info").value = p.info; $("#type").value = p.type; $("#category").value = p.category || (p.type === "web" ? "Website" : "Design"); $("#real").checked = p.real;
       $("#imgnote").textContent = "(leave empty to keep the current image)";
       $("#prev").src = p.image_url.replace(/ /g, "%20"); $("#prev").hidden = false; $("#cancel").hidden = false;
       scrollTo({ top: 0, behavior: "smooth" });
@@ -184,7 +188,7 @@
         if (up.error) throw up.error;
         url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
       }
-      const rec = { name: $("#name").value.trim(), info: $("#info").value.trim(), type: $("#type").value, real: $("#real").checked, image_url: url };
+      const rec = { name: $("#name").value.trim(), info: $("#info").value.trim(), type: $("#type").value, category: $("#category").value.trim(), real: $("#real").checked, image_url: url };
       const r = editing ? await sb.from("projects").update(rec).eq("id", editing.id) : await sb.from("projects").insert(rec);
       if (r.error) throw r.error;
       reset(); say($("#pmsg"), "Saved ✓", "ok"); load();
