@@ -55,7 +55,7 @@ const esc = window.Thunder.escapeHtml;
       $("#prev").src = p.image_url.replace(/ /g, "%20"); $("#prev").hidden = false; $("#cancel").hidden = false;
       scrollTo({ top: 0, behavior: "smooth" });
     } else if (b.dataset.a === "del") {
-      if (!confirm("Delete \"" + p.name + "\"?")) return;
+      if (!(await window.Thunder.adminConfirm("Delete " + p.name + " permanently?", { title: "Delete project", confirmText: "Delete" }))) return;
       const { error } = await sb.from("projects").delete().eq("id", p.id);
       if (error) return say($("#pmsg"), "Delete failed.", "err");
       if (window.ThunderAdminLog) window.ThunderAdminLog("delete","project",p.id,p.name);
