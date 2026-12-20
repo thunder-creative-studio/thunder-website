@@ -14,7 +14,9 @@
   window.ThunderAdminLog = async function(action, entityType, entityId, summary) {
     try {
       const {data:{session}} = await sb.auth.getSession();
-      if (!session || !isAdmin) return;
+      if (!session) return;
+      const {data:allowed} = await sb.rpc("is_admin");
+      if (allowed !== true) return;
       await sb.from("admin_activity").insert({
         actor_id: session.user.id,
         actor_email: session.user.email || "",
@@ -123,6 +125,19 @@
   }
 
   $("#customer-search").addEventListener("input",renderCustomers);
+  function filterList(container, term, mode) {
+    if(!container)return;
+    [...container.children].forEach(row=>{
+      const text=(row.textContent||"").toLowerCase();
+      const active=text.includes("active")&&!text.includes("inactive");
+      const typeOk=mode==="all"||(mode==="real"&&text.includes("real"))||(mode==="concept"&&text.includes("concept"))||(mode==="active"&&active)||(mode==="hidden"&&!active);
+      row.hidden=!(text.includes(term.toLowerCase())&&typeOk);
+    });
+  }
+  $("#project-search").addEventListener("input",()=>filterList($("#list"),$("#project-search").value,$("#project-filter").value));
+  $("#project-filter").addEventListener("change",()=>filterList($("#list"),$("#project-search").value,$("#project-filter").value));
+  $("#service-search").addEventListener("input",()=>filterList($("#services-list"),$("#service-search").value,$("#service-filter").value));
+  $("#service-filter").addEventListener("change",()=>filterList($("#services-list"),$("#service-search").value,$("#service-filter").value));
   $("#customers-export").addEventListener("click",exportCustomers);
   $("#analytics-apply").addEventListener("click",loadAnalytics);
   $("#analytics-reset").addEventListener("click",()=>{dateDefaults();loadAnalytics()});
