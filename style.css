@@ -799,3 +799,32 @@ body.project-modal-open{overflow:hidden}
 @media(max-width:460px){
   #recent-work-section .home-slider .work.h{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
 }
+
+
+/* Force the homepage portfolio into one full-width three-column row. */
+#recent-work-section .home-slider #home-work.work.h{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:none!important;
+  gap:12px!important;
+  margin:0!important;
+}
+#recent-work-section .home-slider #home-work.work.h>.project-card{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#recent-work-section .home-slider #home-work.work.h>.project-card .im img{
+  width:100%!important;
+  aspect-ratio:4/3!important;
+  object-fit:cover!important;
+}
+#recent-work-section>.wrap{
+  max-width:none!important;
+  width:100%!important;
+  padding-left:12px!important;
+  padding-right:12px!important;
+}
