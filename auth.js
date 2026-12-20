@@ -5,7 +5,7 @@ const sb=window.sb;
 if(!sb){$("#message").textContent="Account service is not configured.";return;}
 let mode="in",pendingEmail="",verificationType="signup",cooldown=60,cooldownTimer=null,isVerifying=false,verificationFlow=false,isResetFlow=location.hash.includes("type=recovery");
 const msg=(t,c="")=>{$("#message").textContent=t;$("#message").className="auth-msg "+c};
-const safeNext=()=>{const n=new URLSearchParams(location.search).get("next");return n&&/^([a-z0-9_-]+\.html)(\?.*)?$/i.test(n)&&!["admin.html","auth.html"].includes(n)?"./"+n:"./account.html"};
+const safeNext=()=>{const raw=new URLSearchParams(location.search).get("next")||"";const [path,...query]=raw.split("?");const allowed=new Set(["account/","order/"]);return allowed.has(path)?window.Thunder.route(path)+(query.length?"?"+query.join("?"):""):window.Thunder.route("account/")};
 function stopTimer(){if(cooldownTimer){clearInterval(cooldownTimer);cooldownTimer=null}}
 function startTimer(seconds=60){stopTimer();cooldown=seconds;$("#resend").disabled=true;const paint=()=>{$("#resend-label").textContent=cooldown>0?"Resend code in "+String(Math.floor(cooldown/60)).padStart(2,"0")+":"+String(cooldown%60).padStart(2,"0"):"Resend code";$("#resend").disabled=cooldown>0};paint();cooldownTimer=setInterval(()=>{cooldown=Math.max(0,cooldown-1);paint();if(!cooldown)stopTimer()},1000)}
 async function route(){if(isResetFlow)return;const {data:{session}}=await sb.auth.getSession();if(!session)return;const {data,error}=await sb.rpc("is_admin");if(!error&&data===true){location.replace(window.Thunder.route("admin/"));return}const next=new URLSearchParams(location.search).get("next");location.replace(next?safeNext():window.Thunder.route("account/"))}
