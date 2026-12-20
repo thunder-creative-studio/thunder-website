@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const sb=window.sb;
 if(!sb)return;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = window.Thunder.escapeHtml;
 const say=(el,t,kind)=>{el.textContent=t;el.className="msg"+(kind?" "+kind:"")};
 let services=[],editingService=null,orders=[],activeOrder=null;
 const tabs=[...document.querySelectorAll("[data-tab]")];
