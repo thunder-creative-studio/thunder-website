@@ -8,8 +8,8 @@ const safeNext=()=>{const n=new URLSearchParams(location.search).get("next");ret
 async function route(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){$("#auth-form").hidden=false;$("#signed-in").hidden=true;return}
- const {data,isAdminError}=await sb.rpc("is_admin");
- if(!isAdminError&&data===true){location.replace("admin.html");return}
+ const {data,error}=await sb.rpc("is_admin");
+ if(!error&&data===true){location.replace("admin.html");return}
  const next=new URLSearchParams(location.search).get("next");
  location.replace(next?safeNext():"account.html");
 }
