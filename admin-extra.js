@@ -11,7 +11,8 @@ function showTab(id){
  tabs.forEach(b=>b.className=b.dataset.tab===id?"btn":"btn ghost");
  if(id==="overview-panel")window.dispatchEvent(new Event("admin:dashboard"));
  if(id==="services-panel")loadServices();
- if(id==="orders-panel")loadOrders();\n window.dispatchEvent(new CustomEvent("admin:tab",{detail:{id}}));
+ if(id==="orders-panel")loadOrders();
+ window.dispatchEvent(new CustomEvent("admin:tab",{detail:{id}}));
 }
 tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 document.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.goTab)));
@@ -87,7 +88,9 @@ async function reviewOrder(id){
  $("#order-heading").textContent=(o.order_number||"Order")+" · "+(o.title||"Project request");
  const fields=[["Customer",p.full_name],["Email",p.email],["Phone",p.phone],["Business / company",p.company]];
  $("#customer-fields").innerHTML=fields.map(([k,v])=>'<div class="review-field"><small>'+k+'</small><b>'+esc(v||"Not provided")+'</b></div>').join("");
-  const excluded=new Set(["name","email","phone","brand","service","budget"]); const details=String(o.description||"").split("\n").filter(line=>{const i=line.indexOf(":");return i<0||!excluded.has(line.slice(0,i).trim().toLowerCase())}).join("\n").trim(); $("#description").textContent=details||"No additional project details provided.";
+  const excluded=new Set(["name","email","phone","brand","service","budget"]); const details=String(o.description||"").split("
+").filter(line=>{const i=line.indexOf(":");return i<0||!excluded.has(line.slice(0,i).trim().toLowerCase())}).join("
+").trim(); $("#description").textContent=details||"No additional project details provided.";
  $("#budget").textContent=o.customer_budget||"Not specified";$("#created").textContent=new Date(o.created_at).toLocaleString();
  $("#status").value=o.status;$("#total").value=o.total_amount??"";$("#review-msg").textContent="";
 }
@@ -96,7 +99,8 @@ $("#order-search").addEventListener("input",renderOrders);
 $("#order-status-filter").addEventListener("change",renderOrders);
 $("#orders-select-all").addEventListener("change",()=>{$("#orders-list").querySelectorAll(".order-select").forEach(x=>x.checked=$("#orders-select-all").checked);$("#orders-selected-count").textContent=$("#orders-list").querySelectorAll(".order-select:checked").length+" selected"});
 $("#orders-list").addEventListener("change",e=>{if(e.target.matches(".order-select"))$("#orders-selected-count").textContent=$("#orders-list").querySelectorAll(".order-select:checked").length+" selected"});
-$("#orders-export").addEventListener("click",()=>{const rows=orders.map(o=>({order_number:o.order_number,title:o.title,status:o.status,payment_status:o.payment_status,total_amount:o.total_amount,created_at:o.created_at,customer:(window._thunderOrderProfiles||{})[o.customer_id]?.full_name||""}));const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=[Object.keys(rows[0]||{}).map(q).join(","),...rows.map(r=>Object.values(r).map(q).join(","))].join("\r\n");const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="thunder-orders.csv";a.click();URL.revokeObjectURL(a.href);if(window.ThunderAdminLog)window.ThunderAdminLog("export","order",null,"Exported orders")});
+$("#orders-export").addEventListener("click",()=>{const rows=orders.map(o=>({order_number:o.order_number,title:o.title,status:o.status,payment_status:o.payment_status,total_amount:o.total_amount,created_at:o.created_at,customer:(window._thunderOrderProfiles||{})[o.customer_id]?.full_name||""}));const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=[Object.keys(rows[0]||{}).map(q).join(","),...rows.map(r=>Object.values(r).map(q).join(","))].join("\r
+");const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="thunder-orders.csv";a.click();URL.revokeObjectURL(a.href);if(window.ThunderAdminLog)window.ThunderAdminLog("export","order",null,"Exported orders")});
 $("#orders-bulk-apply").addEventListener("click",async()=>{const ids=[...$("#orders-list").querySelectorAll(".order-select:checked")].map(x=>x.value),status=$("#bulk-order-status").value;if(!ids.length||!status){alert("Select orders and a new status first.");return}if(!confirm("Update "+ids.length+" selected orders?"))return;const {error}=await sb.from("orders").update({status}).in("id",ids);if(error){alert("Could not update selected orders.");return}if(window.ThunderAdminLog)window.ThunderAdminLog("update","order",null,"Bulk updated "+ids.length+" orders to "+status);$("#bulk-order-status").value="";loadOrders()});
 $("#back-orders").addEventListener("click",showOrderList);
 $("#review-form").addEventListener("submit",async e=>{e.preventDefault();if(!activeOrder)return;$("#save-order").disabled=true;$("#review-msg").textContent="Saving...";const raw=$("#total").value;const {error}=await sb.from("orders").update({status:$("#status").value,total_amount:raw===""?null:Number(raw)}).eq("id",activeOrder.id);$("#save-order").disabled=false;if(error){$("#review-msg").textContent="Could not update order.";return}if(window.ThunderAdminLog)window.ThunderAdminLog("update","order",activeOrder.id,"Updated "+activeOrder.order_number+" status to "+$("#status").value);$("#review-msg").textContent="Order updated.";const id=activeOrder.id;await reviewOrder(id);loadOrders()});
