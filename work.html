@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261220-polish3">
+<link rel="stylesheet" href="style.css?v=20261220-clean1">
 </head>
 <body>
 <div class="prog" id="prog"></div><div class="flash" id="flash"></div><div class="lb" id="lb"><img alt=""></div>
@@ -36,35 +36,12 @@
     <div><h4>Contact</h4><a href="mailto:thunderx.5342@gmail.com">thunderx.5342@gmail.com</a><a href="https://www.instagram.com/thunderr5342/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@thunder.creative" rel="noopener">TikTok</a></div>
 </div></footer>
 
-<script>
-(function(){
-var m=document.getElementById("menu"),l=document.querySelector(".links");
-if(m&&l){
-  m.addEventListener("click",function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)});
-  l.addEventListener("click",function(e){if(e.target.closest("a")){l.classList.remove("open");m.setAttribute("aria-expanded","false")}});
-}
-var h=document.getElementById("hero");
-if(h){
-  var b=document.getElementById("bolt"),s=b.firstElementChild,f=document.getElementById("flash"),
-      rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  h.addEventListener("pointermove",function(e){
-    var r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    h.style.setProperty("--mx",x+"px");h.style.setProperty("--my",y+"px");
-    if(!rm){b.style.setProperty("--bx",((x/r.width-.5)*-26)+"px");b.style.setProperty("--by",((y/r.height-.5)*-18)+"px")}
-  });
-  // a tap is the visitor's own action, so the strike plays even if the phone has animations reduced
-  h.addEventListener("click",function(e){
-    if(e.target.closest("a,button"))return;
-    if(s.animate)s.animate([{opacity:0,transform:"translateY(-60px) scale(.95)"},{opacity:1,offset:.3},{opacity:.35,offset:.45},{opacity:1,offset:.6},{opacity:1,transform:"none"}],{duration:800,easing:"cubic-bezier(.2,.9,.2,1)"});
-    if(f.animate)f.animate([{opacity:rm?.15:.5},{opacity:0}],{duration:450});
-  });
-}
-})();
-</script>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="supabase-client.js?v=20261220a" defer></script>
-<script src="auth-guard.js" defer></script>
-<script src="projects.js" defer></script>
-<script src="app.js" defer></script>
+
+<script src="config.js?v=20261220-clean1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="supabase-client.js?v=20261220-clean1" defer></script>
+<script src="auth-guard.js?v=20261220-clean1" defer></script>
+<script src="projects.js?v=20261220-clean1" defer></script>
+<script src="app.js?v=20261220-clean1" defer></script>
+<script src="site-ui.js?v=20261220-clean1" defer></script>
 </body>
 </html>
