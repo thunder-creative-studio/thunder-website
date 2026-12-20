@@ -7,12 +7,12 @@ const say=(el,t,kind)=>{el.textContent=t;el.className="msg"+(kind?" "+kind:"")};
 let services=[],editingService=null,orders=[],activeOrder=null;
 const tabs=[...document.querySelectorAll("[data-tab]")];
 function showTab(id){
- ["projects-panel","services-panel","orders-panel","reviews-panel"].forEach(x=>$("#"+x).hidden=x!==id);
+ ["overview-panel","projects-panel","services-panel","orders-panel","reviews-panel"].forEach(x=>$("#"+x).hidden=x!==id);
  tabs.forEach(b=>b.className=b.dataset.tab===id?"btn":"btn ghost");
- if(id==="services-panel")loadServices();
+ if(id==="overview-panel")window.dispatchEvent(new Event("admin:dashboard"));\n if(id==="services-panel")loadServices();
  if(id==="orders-panel")loadOrders();
 }
-tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));\ndocument.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.goTab)));
 async function adminCheck(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session)return false
@@ -85,5 +85,5 @@ $("#back-orders").addEventListener("click",showOrderList);
 $("#review-form").addEventListener("submit",async e=>{e.preventDefault();if(!activeOrder)return;$("#save-order").disabled=true;$("#review-msg").textContent="Saving...";const raw=$("#total").value;const {error}=await sb.from("orders").update({status:$("#status").value,total_amount:raw===""?null:Number(raw)}).eq("id",activeOrder.id);$("#save-order").disabled=false;if(error){$("#review-msg").textContent="Could not update order.";return}$("#review-msg").textContent="Order updated.";const id=activeOrder.id;await reviewOrder(id);loadOrders()});
 $("#delete-order").addEventListener("click",async()=>{if(!activeOrder||!confirm("Permanently delete order "+activeOrder.order_number+"?"))return;const {error}=await sb.from("orders").delete().eq("id",activeOrder.id);if(error){$("#review-msg").textContent="Could not delete order.";return}showOrderList();loadOrders()});
 
-adminCheck().then(ok=>{if(ok)showTab("projects-panel")});
+adminCheck().then(ok=>{if(ok)showTab("overview-panel")});
 })();
