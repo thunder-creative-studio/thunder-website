@@ -59,5 +59,16 @@
   if (!sb) { render([]); return; }
   sb.from("projects").select("name,info,image_url,type,category,real,sort,created_at")
     .order("real", { ascending: false }).order("sort").order("created_at", { ascending: false })
-    .then(({ data, error }) => render(error ? [] : (data || [])));
+    .then(({ data, error }) => {
+      if (error) {
+        const empty = document.querySelector("#empty-work");
+        if (empty) empty.hidden = true;
+        const categories = document.querySelector("#work-categories");
+        if (categories) categories.innerHTML = '<section class="work-category"><div class="wrap"><p class="msg err">Could not load projects. Please refresh the page.</p></div></section>';
+        const home = document.querySelector("#home-work")?.closest("[data-section]");
+        if (home) home.hidden = true;
+        return;
+      }
+      render(data || []);
+    });
 })();
