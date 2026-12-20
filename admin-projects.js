@@ -15,7 +15,7 @@ const esc = window.Thunder.escapeHtml;
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { show("login"); return; }
     const { data, error } = await sb.rpc("is_admin");
-    if (error || data !== true) { location.replace("index.html"); return; }
+    if (error || data !== true) { location.replace(window.Thunder.route("")); return; }
     show("panel"); load();
   }
 
@@ -26,9 +26,9 @@ const esc = window.Thunder.escapeHtml;
     if (error) return say($("#lmsg"), "Wrong email or password.", "err");
     say($("#lmsg"), ""); $("#pw").value = ""; await gate();
   });
-  const signOut = async () => { await sb.auth.signOut(); location.replace("index.html"); };
+  const signOut = async () => { await sb.auth.signOut(); location.replace(window.Thunder.route("")); };
   sb.auth.onAuthStateChange((event) => {
-    if (event === "SIGNED_OUT") location.replace("index.html");
+    if (event === "SIGNED_OUT") location.replace(window.Thunder.route(""));
   });
   $("#out1").onclick = signOut; $("#out2").onclick = signOut;
 
