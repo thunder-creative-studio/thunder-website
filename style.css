@@ -716,3 +716,37 @@ body.project-modal-open{overflow:hidden}
  #order form#f button[type=submit]{width:100%}
  #order form#f .note{text-align:center}
 }
+
+
+/* Recent work: show three projects per desktop slide; arrows advance by a page. */
+.home-slider .work.h{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+}
+.home-slider .work.h .project-card{
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+.home-slider .work.h .project-card .im img{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+}
+.home-slider .slider-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:22px;
+}
+@media(max-width:900px){
+  .home-slider .work.h{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .home-slider .work.h{grid-template-columns:1fr;max-width:460px}
+}
