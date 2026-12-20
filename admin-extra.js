@@ -29,6 +29,8 @@ async function loadServices(){
  const {data,error}=await sb.from("services").select("*").order("sort_order").order("created_at");
  if(error){say($("#smsg"),"Could not load services.","err");return}
  services=data||[];
+ const cats=[...new Set(services.map(s=>String(s.category||"").trim()).filter(Boolean))];
+ $("#service-categories").innerHTML=cats.map(c=>"<option value=\""+esc(c)+"\">").join("");
  $("#services-list").innerHTML=services.map(s=>'<div class="item"><div class="t"><b>'+esc(s.name)+'</b><small>'+esc(s.category)+' · '+(s.price==null?"Quote-based":esc(s.price)+" EGP")+' · '+(s.active?"Active":"Hidden")+'</small><small>'+esc(s.description)+'</small></div><div class="btns"><button class="btn ghost sm" data-sedit="'+s.id+'">Edit</button><button class="btn ghost sm danger" data-sdel="'+s.id+'">Delete</button></div></div>').join("")||'<p class="msg">No services yet.</p>';
 }
 $("#sf").addEventListener("submit",async e=>{
