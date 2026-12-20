@@ -57,7 +57,8 @@ const esc = window.Thunder.escapeHtml;
     } else if (b.dataset.a === "del") {
       if (!confirm("Delete \"" + p.name + "\"?")) return;
       const { error } = await sb.from("projects").delete().eq("id", p.id);
-      if (error) return say($("#pmsg"), "Delete failed.", "err");\n      if (window.ThunderAdminLog) window.ThunderAdminLog("delete","project",p.id,p.name);
+      if (error) return say($("#pmsg"), "Delete failed.", "err");
+      if (window.ThunderAdminLog) window.ThunderAdminLog("delete","project",p.id,p.name);
       const k = p.image_url.indexOf("/" + BUCKET + "/");
       if (k > -1) sb.storage.from(BUCKET).remove([decodeURIComponent(p.image_url.slice(k + BUCKET.length + 2))]);
       load();
