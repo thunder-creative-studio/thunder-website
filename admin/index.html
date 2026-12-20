@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin | Thunder Creative Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=20261220-clean8">
+<link rel="stylesheet" href="../style.css?v=20261220-admin4">
 <style>
 .box{max-width:560px;margin:0 auto;background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:22px}
 .box label{display:block;margin-bottom:14px;font-weight:700;font-size:.92rem}
@@ -25,12 +24,13 @@
 .prev{max-width:140px;border-radius:10px;margin:8px 0 14px}
 [hidden]{display:none!important}
  .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.admin-tabs button{min-width:100px}.item .t small{white-space:normal}.order-edit{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.order-edit select,.order-edit input{max-width:180px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text)}
-.admin-order-row{text-decoration:none;min-height:64px;max-width:100%;overflow:hidden}.admin-order-row .t{flex:1 1 auto;min-width:0}.admin-order-row .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.admin-order-row .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admin-order-row .btn{flex:0 0 auto}.admin-order-row:hover{border-color:var(--bolt)}.admin-order-row .btn{white-space:nowrap}@media(max-width:600px){.top{align-items:flex-start}.top>div{min-width:0}.admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tabs button{min-width:0;padding:9px 5px;font-size:.82rem}.order-edit{display:grid;grid-template-columns:1fr}.order-edit select,.order-edit input{max-width:none;width:100%}.admin-order-row{padding:12px;gap:8px}.admin-order-row .btn{font-size:.72rem;padding:7px 8px}}\n.review-card{background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:20px}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-field{padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(5,14,30,.45);min-width:0}.review-field small{display:block;color:var(--muted);font-size:.76rem;text-transform:uppercase}.review-field b{display:block;overflow-wrap:anywhere}.review-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;padding:16px;background:rgba(5,14,30,.45);border:1px solid var(--line);border-radius:10px}.review-form{max-width:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.review-form label{display:grid;gap:7px} .box textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);color:var(--text);font:500 1rem var(--sans);min-height:110px}.review-form select,.review-form input{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font:inherit;width:100%}@media(max-width:600px){.review-grid{grid-template-columns:1fr}.review-card{padding:14px}}
+.admin-order-row{text-decoration:none;min-height:64px;max-width:100%;overflow:hidden}.admin-order-row .t{flex:1 1 auto;min-width:0}.admin-order-row .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.admin-order-row .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admin-order-row .btn{flex:0 0 auto}.admin-order-row:hover{border-color:var(--bolt)}.admin-order-row .btn{white-space:nowrap}@media(max-width:600px){.top{align-items:flex-start}.top>div{min-width:0}.admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tabs button{min-width:0;padding:9px 5px;font-size:.82rem}.order-edit{display:grid;grid-template-columns:1fr}.order-edit select,.order-edit input{max-width:none;width:100%}.admin-order-row{padding:12px;gap:8px}.admin-order-row .btn{font-size:.72rem;padding:7px 8px}}
+.review-card{background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:20px}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-field{padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(5,14,30,.45);min-width:0}.review-field small{display:block;color:var(--muted);font-size:.76rem;text-transform:uppercase}.review-field b{display:block;overflow-wrap:anywhere}.review-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;padding:16px;background:rgba(5,14,30,.45);border:1px solid var(--line);border-radius:10px}.review-form{max-width:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.review-form label{display:grid;gap:7px} .box textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);color:var(--text);font:500 1rem var(--sans);min-height:110px}.review-form select,.review-form input{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font:inherit;width:100%}@media(max-width:600px){.review-grid{grid-template-columns:1fr}.review-card{padding:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Main">
-  <a class="logo" href="../"">THUNDER<small>ADMIN</small></a>
+  <a class="logo" href="../">THUNDER<small>ADMIN</small></a>
   <div class="navr"><span class="tag" style="margin:0">Private admin area</span></div>
 </nav></div></header>
 
@@ -49,15 +49,38 @@
 <div id="denied" class="box" hidden><h2>No access</h2><p class="msg">This account is not an admin.</p><button class="btn ghost" id="out1" style="margin-top:14px">Sign out</button></div>
 
 <div id="panel" hidden>
-  <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Projects</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div>
+  <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Dashboard</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div>
   <div class="admin-tabs" role="tablist" aria-label="Admin sections">
-  <button class="btn" type="button" data-tab="projects-panel">Projects</button>
+  <button class="btn" type="button" data-tab="overview-panel">Overview</button>
+  <button class="btn ghost" type="button" data-tab="projects-panel">Projects</button>
   <button class="btn ghost" type="button" data-tab="services-panel">Services</button>
   <button class="btn ghost" type="button" data-tab="orders-panel">Orders</button>
   <button class="btn ghost" type="button" data-tab="reviews-panel">Reviews</button>
+  <button class="btn ghost" type="button" data-tab="customers-panel">Customers</button>
+  <button class="btn ghost" type="button" data-tab="analytics-panel">Analytics</button>
+  <button class="btn ghost" type="button" data-tab="activity-panel">Activity</button>
 </div>
-  <div id="projects-panel">
-  <form id="pf" class="box">
+  <div id="overview-panel">
+  <div class="admin-quick-actions"><button class="btn sm" type="button" data-go-tab="orders-panel">Review orders</button><button class="btn ghost sm" type="button" data-go-tab="projects-panel" data-open-editor="project">+ Project</button><button class="btn ghost sm" type="button" data-go-tab="services-panel" data-open-editor="service">+ Service</button><button class="btn ghost sm" type="button" data-go-tab="customers-panel">Customers</button></div><button class="admin-alert" type="button" data-go-tab="orders-panel"><span>Needs attention</span><b id="dash-alert-count">0 orders</b><small>Open orders waiting for action →</small></button>
+  <div class="dashboard-stats">
+    <article class="dashboard-stat"><span>Total orders</span><strong id="dash-orders">—</strong><small id="dash-order-note">All requests</small></article>
+    <button type="button" class="dashboard-stat dashboard-stat-button" data-go-tab="customers-panel"><span>Customers</span><strong id="dash-customers">—</strong><small>Open customer list →</small></button>
+    <article class="dashboard-stat"><span>Projects</span><strong id="dash-projects">—</strong><small id="dash-project-note">Portfolio items</small></article>
+    <article class="dashboard-stat"><span>Paid revenue</span><strong id="dash-revenue">—</strong><small>Confirmed payments only</small></article>
+  </div>
+  <div class="dashboard-columns">
+    <section class="dashboard-card dashboard-card-click" role="button" tabindex="0" data-go-tab="analytics-panel"><div class="dashboard-card-head"><div><p class="tag">Analytics</p><h3>Order activity</h3></div><span class="dashboard-muted">Open reports →</span></div><div id="dash-month-chart" class="dashboard-chart"></div></section>
+    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Overview</p><h3>Order status</h3></div></div><div id="dash-status-chart" class="dashboard-bars"></div></section>
+  </div>
+  <div class="dashboard-columns">
+    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Latest</p><h3>Recent orders</h3></div><button class="btn ghost sm" type="button" data-go-tab="orders-panel">View all</button></div><div id="dash-recent-orders" class="dashboard-list"></div></section>
+    <section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Portfolio</p><h3>Recent projects</h3></div><button class="btn ghost sm" type="button" data-go-tab="projects-panel">Manage</button></div><div id="dash-recent-projects" class="dashboard-list"></div></section>
+  </div>
+  <div class="dashboard-columns"><section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Customer voice</p><h3>Latest reviews</h3></div><button class="btn ghost sm" type="button" data-go-tab="reviews-panel">Manage</button></div><div id="dash-recent-reviews" class="dashboard-list"></div></section><section class="dashboard-card"><div class="dashboard-card-head"><div><p class="tag">Community</p><h3>New customers</h3></div></div><div id="dash-recent-customers" class="dashboard-list"></div></section></div>
+  <p class="msg" id="dash-message" role="status"></p>
+</div>
+<div id="projects-panel" hidden>
+  <details id="project-editor" class="admin-collapsible"><summary>Add a project</summary><form id="pf" class="box">
     <h3 id="ftitle">Add project</h3>
     <label>Name<input type="text" id="name" required maxlength="80"></label>
     <label>Short description (e.g. Restaurant campaign)<input type="text" id="info" maxlength="80"></label>
@@ -67,12 +90,12 @@
     <label>Image <span id="imgnote" style="color:var(--muted);font-weight:500"></span><input type="file" id="file" accept="image/*"></label>
     <img id="prev" class="prev" alt="" hidden>
     <div class="row"><button class="btn" type="submit" id="save">Save</button><button class="btn ghost" type="button" id="cancel" hidden>Cancel edit</button></div>
-    <p class="msg" id="pmsg"></p>
-  </form>
-  <div class="list" id="list"></div></div>
+  </form></details>
+  <p class="msg" id="pmsg"></p>
+  <div class="toolbar"><input id="project-search" type="search" placeholder="Search projects..."><select id="project-filter"><option value="all">All projects</option><option value="real">Real projects</option><option value="concept">Concepts</option></select></div><div class="list" id="list"></div></div>
 
 <div id="services-panel" hidden>
-  <form id="sf" class="box">
+  <details id="service-editor" class="admin-collapsible"><summary>Add a service</summary><form id="sf" class="box">
     <h3 id="stitle">Add service</h3>
     <label>Service name<input id="sname" type="text" required maxlength="100"></label>
     <label>Description<input id="sdescription" type="text" maxlength="500"></label>
@@ -81,37 +104,64 @@
     <label>Display order<input id="ssort" type="number" value="0"></label>
     <label class="chk"><input id="sactive" type="checkbox" checked> Active (visible to customers)</label>
     <div class="row"><button class="btn" type="submit" id="ssave">Save service</button><button class="btn ghost" type="button" id="scancel" hidden>Cancel edit</button></div>
-    <p class="msg" id="smsg"></p>
-  </form>
-  <div class="list" id="services-list"></div>
+  </form></details>
+  <p class="msg" id="smsg"></p>
+  <div class="toolbar"><input id="service-search" type="search" placeholder="Search services..."><select id="service-filter"><option value="all">All services</option><option value="active">Active</option><option value="hidden">Hidden</option></select></div><div class="list" id="services-list"></div>
 </div>
 <div id="orders-panel" hidden>
   <p class="msg">Customer project requests and their current status.</p>
-  <div id="orders-list-view"><div class="list" id="orders-list"></div></div><div id="order-detail-view" hidden><button class="btn ghost sm" type="button" id="back-orders">← Back to orders</button><div class="review-card" style="margin-top:16px"><h3 id="order-heading"></h3><div class="review-grid" id="customer-fields"></div><h3 style="margin-top:24px">Project request</h3><div class="review-description" id="description"></div><div class="review-grid" style="margin-top:14px"><div class="review-field"><small>Customer budget</small><b id="budget"></b></div><div class="review-field"><small>Created</small><b id="created"></b></div></div><form id="review-form" class="review-form"><div class="review-grid"><label>Status<select id="status"><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><label>Total amount (EGP)<input id="total" type="number" min="0" step="0.01" placeholder="Leave empty if not set"></label></div><div class="row" style="margin-top:18px"><button class="btn" type="submit" id="save-order">Save order</button><button class="btn ghost danger" type="button" id="delete-order">Delete order</button></div><p class="msg" id="review-msg" role="status"></p></form></div></div>
+  <div id="orders-list-view">
+  <div class="toolbar"><input id="order-search" type="search" placeholder="Search by order, customer or title..."><select id="order-status-filter"><option value="all">All statuses</option><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><button class="btn ghost sm" id="orders-export" type="button">Export CSV</button></div>
+  <div class="toolbar bulk-toolbar"><label class="chk"><input type="checkbox" id="orders-select-all"> Select all</label><select id="bulk-order-status"><option value="">Change selected status...</option><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><button class="btn sm" id="orders-bulk-apply" type="button">Apply</button><span id="orders-selected-count" class="dashboard-muted">0 selected</span></div>
+  <div class="list" id="orders-list"></div></div><div id="order-detail-view" hidden><button class="btn ghost sm" type="button" id="back-orders">← Back to orders</button><div class="review-card" style="margin-top:16px"><h3 id="order-heading"></h3><div class="review-grid" id="customer-fields"></div><h3 style="margin-top:24px">Project request</h3><div class="review-description" id="description"></div><div class="review-grid" style="margin-top:14px"><div class="review-field"><small>Customer budget</small><b id="budget"></b></div><div class="review-field"><small>Created</small><b id="created"></b></div></div><form id="review-form" class="review-form"><div class="review-grid"><label>Status<select id="status"><option value="pending_review">Pending review</option><option value="quoted">Quoted</option><option value="awaiting_payment">Awaiting payment</option><option value="payment_pending">Payment pending</option><option value="paid">Paid</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><label>Total amount (EGP)<input id="total" type="number" min="0" step="0.01" placeholder="Leave empty if not set"></label><label>Payment status<select id="payment-status"><option value="unpaid">Unpaid</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="failed">Failed</option><option value="refunded">Refunded</option></select></label></div><div class="row" style="margin-top:18px"><button class="btn" type="submit" id="save-order">Save order</button><button class="btn ghost danger" type="button" id="delete-order">Delete order</button></div><p class="msg" id="review-msg" role="status"></p></form></div></div>
 </div>
 <div id="reviews-panel" hidden>
   <div class="review-card"><div class="top"><div><h3>Reviews management</h3><p class="msg">Customer reviews publish immediately. You can manage any review here.</p></div><label class="chk"><input type="checkbox" id="reviews-visible"> Show Reviews section on website</label></div><p class="msg" id="reviews-setting-msg"></p></div>
   <div class="list" id="admin-reviews-list"><p class="msg">Loading reviews...</p></div>
-  <form class="box" id="admin-review-form" style="margin-top:20px">
+  <details id="review-editor" class="admin-collapsible"><summary>Add a review</summary><form class="box" id="admin-review-form" style="margin-top:20px">
     <h3 id="admin-review-heading">Add a review</h3>
     <label>Display name<input id="admin-review-name" maxlength="80" required></label>
     <label>Rating<select id="admin-review-rating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label>
     <label>Title<input id="admin-review-title" maxlength="100" required></label>
     <label>Review<textarea id="admin-review-body" minlength="10" maxlength="1200" required></textarea></label>
     <div class="row"><button class="btn" id="admin-review-save" type="submit">Add review</button><button class="btn ghost" id="admin-review-cancel" type="button" hidden>Cancel edit</button></div>
-    <p class="msg" id="admin-review-msg"></p>
-  </form>
+  </form></details>
+  <p class="msg" id="admin-review-msg"></p>
+</div>
+<div id="customers-panel" hidden>
+  <div class="panel-intro"><div><h3>Customers</h3><p class="msg">Your registered customers and their order history.</p></div><button class="btn ghost sm" id="customers-export" type="button">Export CSV</button></div>
+  <div class="toolbar"><input id="customer-search" type="search" placeholder="Search name, email or phone..."><span id="customer-count" class="dashboard-muted"></span></div>
+  <div id="customers-list" class="list"><p class="msg">Loading customers...</p></div>
+</div>
+<div id="analytics-panel" hidden>
+  <div class="panel-intro"><div><h3>Analytics</h3><p class="msg">Live business performance from your orders and customer records.</p></div><button class="btn ghost sm" id="analytics-export" type="button">Export report</button></div>
+  <div class="toolbar"><label>From <input id="analytics-from" type="date"></label><label>To <input id="analytics-to" type="date"></label><button class="btn sm" id="analytics-apply" type="button">Apply</button><button class="btn ghost sm" id="analytics-reset" type="button">Last 30 days</button></div>
+  <div class="dashboard-stats analytics-stats">
+    <article class="dashboard-stat"><span>Orders</span><strong id="analytics-orders">—</strong><small>In selected period</small></article>
+    <article class="dashboard-stat"><span>Paid revenue</span><strong id="analytics-revenue">—</strong><small>Paid orders only</small></article>
+    <article class="dashboard-stat"><span>Average paid order</span><strong id="analytics-average">—</strong><small>Average order value</small></article>
+    <article class="dashboard-stat"><span>New customers</span><strong id="analytics-customers">—</strong><small>Joined in period</small></article>
+  </div>
+  <section class="dashboard-card"><div class="dashboard-card-head"><h3>Orders over time</h3><span class="dashboard-muted">Selected period</span></div><div id="analytics-chart" class="dashboard-chart"></div></section><p class="msg" id="analytics-message"></p>
+  <section class="dashboard-card"><h3>Payment summary</h3><div id="analytics-payments" class="dashboard-list"></div></section>
+</div>
+<div id="activity-panel" hidden>
+  <div class="panel-intro"><div><h3>Activity log</h3><p class="msg">A history of changes made from this admin panel.</p></div><button class="btn ghost sm" id="activity-export" type="button">Export CSV</button></div>
+  <div class="toolbar"><input id="activity-search" type="search" placeholder="Search activity..."><select id="activity-filter"><option value="all">All actions</option><option value="create">Created</option><option value="update">Updated</option><option value="delete">Deleted</option><option value="publish">Published</option><option value="hide">Hidden</option><option value="export">Exported</option></select></div>
+  <div id="activity-list" class="list"><p class="msg">Loading activity...</p></div>
 </div>
 </div>
 
 </div></section></main>
 
-<script src="../config.js?v=20261220-clean8"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="../supabase-client.js?v=20261220-clean8" defer></script>
-<script src="../site-utils.js?v=20261220-clean8" defer></script>
-<script src="../admin-projects.js?v=20261220-clean8" defer></script>
-<script src="../admin-extra.js?v=20261220-clean8" defer></script>
-<script src="../admin-reviews.js?v=20261220-clean8" defer></script>
-<script src="../site-ui.js?v=20261220-clean8" defer></script>
+<script src="../config.js?v=20261220-admin4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="../supabase-client.js?v=20261220-admin4" defer></script>
+<script src="../site-utils.js?v=20261220-admin4" defer></script>
+<script src="../admin-dashboard.js?v=20261220-admin4" defer></script>
+<script src="../admin-projects.js?v=20261220-admin4" defer></script>
+<script src="../admin-extra.js?v=20261220-admin4" defer></script>
+<script src="../admin-reviews.js?v=20261220-admin4" defer></script>
+<script src="../admin-workspace.js?v=20261220-admin4" defer></script>
+<script src="../site-ui.js?v=20261220-admin4" defer></script>
 </body>
 </html>
