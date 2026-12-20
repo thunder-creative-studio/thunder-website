@@ -24,7 +24,7 @@ $("#form").addEventListener("submit",async e=>{
    await route();
   }else{
    if(email===emailAdmin){throw new Error("This email is reserved for the administrator. Please sign in instead.")}
-   const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#full-name").value.trim()},emailRedirectTo:location.origin+location.pathname}});
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#full-name").value.trim()},emailRedirectTo:location.origin+location.pathname+location.search}});
    if(error)throw error;
    if(data.session){msg("Account created. You're signed in.","ok");await route()}
    else msg("Account created. Check your email to confirm it, then sign in.","ok");
