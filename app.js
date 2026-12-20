@@ -61,6 +61,15 @@ if (form) {
       ["Main goal", "r", ["Launch", "Promote", "Announce", "Brand content"]],
       ["Preferred style", "r", STYLE],
       ["What do you already have?", "c", ["Logo", "Brand colors", "Text / copy"]]],
+    "Presentation design": [
+      ["Presentation type", "s", ["Business presentation", "Pitch deck", "Academic presentation", "Company profile", "Sales presentation", "Other"]],
+      ["Approx. number of slides", "t"],
+      ["Preferred format", "s", ["PowerPoint", "Google Slides", "PDF", "PowerPoint + PDF", "Not sure yet"]],
+      ["Who will see it?", "s", ["Clients", "Investors", "Students / teachers", "Internal team", "General audience", "Other"]],
+      ["Main goal", "r", ["Pitch", "Explain", "Sell", "Present"]],
+      ["Preferred style", "r", STYLE],
+      ["Is your content ready?", "r", ["Ready", "Partly ready", "Need help"]],
+      ["What do you already have?", "c", ["Logo", "Brand colors", "Images / assets"]]],
     "Website development": [
       ["Website type", "s", ["Business website", "Portfolio website", "Landing page", "Restaurant website", "Personal brand website", "Other"]],
       ["Approx. number of pages", "t"],
