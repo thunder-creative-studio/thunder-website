@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 if(!$("#reviews-panel"))return;
 const sb=window.sb;
 if(!sb)return;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = window.Thunder.escapeHtml;
 let user=null,rows=[],editing=null,ready=false;
 function say(t){$("#admin-review-msg").textContent=t}
 function reset(){editing=null;$("#admin-review-form").reset();$("#admin-review-heading").textContent="Add a review";$("#admin-review-save").textContent="Add review";$("#admin-review-cancel").hidden=true}
