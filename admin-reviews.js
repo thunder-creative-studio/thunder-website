@@ -11,7 +11,7 @@ async function load(){
  const {data,error}=await sb.from("reviews").select("id,display_name,rating,title,body,created_at,updated_at").order("created_at",{ascending:false});
  if(error){$("#admin-reviews-list").textContent="Could not load reviews.";return}
  rows=data||[];
- $("#admin-reviews-list").innerHTML=rows.map(r=>'<article class="review-public-card"><div class="review-stars">'+("★".repeat(r.rating))+("☆".repeat(5-r.rating))+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.body)+'</p><div class="review-public-meta"><b>'+esc(r.display_name)+'</b><span><button class="btn ghost sm" type="button" data-admin-edit="'+r.id+'">Edit</button> <button class="btn ghost sm danger" type="button" data-admin-delete="'+r.id+'">Delete</button></span></div></article>').join("")||'<p class="msg">No reviews have been submitted yet.</p>';
+ $("#admin-reviews-list").innerHTML=rows.map(r=>'<details class="admin-review-row"><summary><span><b>'+esc(r.title)+'</b><small>'+esc(r.display_name)+' · '+("★".repeat(r.rating))+("☆".repeat(5-r.rating))+' · '+new Date(r.created_at).toLocaleDateString()+'</small></span></summary><div class="admin-review-body"><p>'+esc(r.body)+'</p><div class="review-public-meta"><button class="btn ghost sm" type="button" data-admin-edit="'+r.id+'">Edit</button><button class="btn ghost sm danger" type="button" data-admin-delete="'+r.id+'">Delete</button></div></div></details>').join("")||'<p class="msg">No reviews have been submitted yet.</p>';
 }
 async function loadFeature(){
  const {data,error}=await sb.from("site_features").select("enabled").eq("feature_key","reviews_visible").maybeSingle();
