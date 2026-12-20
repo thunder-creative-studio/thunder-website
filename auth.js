@@ -10,6 +10,7 @@ async function route(){
  if(!session){$("#auth-form").hidden=false;$("#signed-in").hidden=true;return}
  const isAdmin=session.user.email?.toLowerCase()===emailAdmin && (await sb.rpc("is_admin")).data===true;
  if(isAdmin){location.replace("admin.html");return}
+ const next=new URLSearchParams(location.search).get("next");if(next){location.replace(safeNext());return}
  $("#auth-form").hidden=true;$("#signed-in").hidden=false;$("#account-email").textContent="Signed in as "+session.user.email;
 }
 function setMode(m){mode=m;$("#heading").textContent=m==="in"?"Sign in":"Create your account";$("#submit").textContent=m==="in"?"Sign in":"Create account";$("#name-row").hidden=m==="in";$("#full-name").required=m==="up";$("#tab-in").className=m==="in"?"btn":"btn ghost";$("#tab-up").className=m==="up"?"btn":"btn ghost";$("#password").autocomplete=m==="in"?"current-password":"new-password";msg("")}
