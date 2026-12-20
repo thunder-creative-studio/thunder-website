@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=20261221-polish1">
-<link rel="stylesheet" href="../admin-redesign.css?v=20261221-polish1">
+<link rel="stylesheet" href="../admin-redesign.css?v=20261221-saas-layout1">
 <style>
 .box{max-width:560px;margin:0 auto;background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:22px}
 .box label{display:block;margin-bottom:14px;font-weight:700;font-size:.92rem}
@@ -50,16 +50,29 @@
 <div id="denied" class="box" hidden><h2>No access</h2><p class="msg">This account is not an admin.</p><button class="btn ghost" id="out1" style="margin-top:14px">Sign out</button></div>
 
 <div id="panel" hidden>
-  <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Dashboard</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div>
+  <div class="top admin-topbar">
+    <div class="admin-topbar-heading">
+      <button class="admin-menu-toggle" id="admin-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div><p class="tag" style="margin:0">WORKSPACE / ADMIN</p><h2 id="admin-page-title" style="margin:0">Overview</h2></div>
+    </div>
+    <div class="admin-topbar-actions">
+      <label class="admin-global-search"><span aria-hidden="true">⌕</span><input id="admin-global-search" type="search" placeholder="Search this section..." aria-label="Search current section"></label>
+      <button class="admin-notifications" type="button" data-go-tab="orders-panel" aria-label="Open orders" title="Open orders">♧<span class="admin-notification-dot"></span></button>
+      <div class="admin-profile"><span class="admin-avatar">A</span><span class="admin-profile-label">Administrator</span><button class="btn ghost sm" id="out2" type="button">Sign out</button></div>
+    </div>
+  </div>
   <div class="admin-tabs" role="tablist" aria-label="Admin sections">
-  <button class="btn" type="button" data-tab="overview-panel">Overview</button>
-  <button class="btn ghost" type="button" data-tab="projects-panel">Projects</button>
-  <button class="btn ghost" type="button" data-tab="services-panel">Services</button>
-  <button class="btn ghost" type="button" data-tab="orders-panel">Orders</button>
-  <button class="btn ghost" type="button" data-tab="reviews-panel">Reviews</button>
-  <button class="btn ghost" type="button" data-tab="customers-panel">Customers</button>
-  <button class="btn ghost" type="button" data-tab="analytics-panel">Analytics</button>
-  <button class="btn ghost" type="button" data-tab="activity-panel">Activity</button>
+  <button class="btn" type="button" data-tab="overview-panel" data-page-title="Overview"><span class="nav-icon">◫</span>Overview</button>
+  <button class="btn ghost" type="button" data-tab="projects-panel" data-page-title="Projects"><span class="nav-icon">▧</span>Projects</button>
+  <button class="btn ghost" type="button" data-tab="services-panel" data-page-title="Services"><span class="nav-icon">◇</span>Services</button>
+  <button class="btn ghost" type="button" data-tab="orders-panel" data-page-title="Orders"><span class="nav-icon">▤</span>Orders</button>
+  <button class="btn ghost" type="button" data-tab="reviews-panel" data-page-title="Reviews"><span class="nav-icon">☆</span>Reviews</button>
+  <button class="btn ghost" type="button" data-tab="customers-panel" data-page-title="Customers"><span class="nav-icon">♙</span>Customers</button>
+  <button class="btn ghost" type="button" data-tab="analytics-panel" data-page-title="Analytics"><span class="nav-icon">▥</span>Analytics</button>
+  <button class="btn ghost" type="button" data-tab="activity-panel" data-page-title="Activity"><span class="nav-icon">◷</span>Activity</button>
+  <span class="admin-nav-divider">WORKSPACE</span>
+  <span class="admin-nav-unavailable" aria-disabled="true"><span class="nav-icon">✉</span>Messages <small>Not connected</small></span>
+  <span class="admin-nav-unavailable" aria-disabled="true"><span class="nav-icon">⚙</span>Settings <small>Not available</small></span>
 </div>
   <div id="overview-panel">
   <div class="admin-quick-actions"><button class="btn sm" type="button" data-go-tab="orders-panel">Review orders</button><button class="btn ghost sm" type="button" data-go-tab="projects-panel" data-open-editor="project">+ Project</button><button class="btn ghost sm" type="button" data-go-tab="services-panel" data-open-editor="service">+ Service</button><button class="btn ghost sm" type="button" data-go-tab="customers-panel">Customers</button></div><button class="admin-alert" type="button" data-go-tab="orders-panel"><span>Needs attention</span><b id="dash-alert-count">0 orders</b><small>Open orders waiting for action →</small></button>
@@ -165,5 +178,14 @@
 <script src="../admin-reviews.js?v=20261221-polish1" defer></script>
 <script src="../admin-workspace.js?v=20261221-polish1" defer></script>
 <script src="../site-ui.js?v=20261221-polish1" defer></script>
+<script>
+(function(){
+ const panel=document.getElementById("panel"),toggle=document.getElementById("admin-menu-toggle"),search=document.getElementById("admin-global-search"),title=document.getElementById("admin-page-title");
+ if(toggle&&panel)toggle.addEventListener("click",()=>{const open=panel.classList.toggle("mobile-nav-open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
+ document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>{if(title)title.textContent=button.dataset.pageTitle||button.textContent.trim();if(panel)panel.classList.remove("mobile-nav-open");if(toggle){toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");}if(search)search.value="";}));
+ document.querySelectorAll("[data-go-tab]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.goTab;const nav=document.querySelector('[data-tab="'+target+'"]');if(nav){nav.click();}}));
+ if(search)search.addEventListener("input",()=>{const active=[...document.querySelectorAll("#panel>div[id$='-panel']")].find(el=>!el.hidden);if(!active)return;const term=search.value.trim().toLowerCase();const rows=active.querySelectorAll(".item,.dashboard-card,.dashboard-stat,.customer-row,.admin-review-row,.activity-row,.dashboard-row");rows.forEach(row=>{row.hidden=!!term&&!row.textContent.toLowerCase().includes(term);});});
+})();
+</script>
 </body>
 </html>
