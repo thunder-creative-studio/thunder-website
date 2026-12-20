@@ -48,7 +48,7 @@
     $("#dash-message").textContent = "Updating dashboard...";
     try {
       const [ordersResult, orderCount, customerCount, projectsResult, projectCount,
-        realCount, reviewsResult, reviewCount, paidResult] = await Promise.all([
+        realCount, reviewsResult, reviewCount, paidResult, customersResult] = await Promise.all([
         sb.from("orders").select("id,order_number,title,status,total_amount,payment_status,created_at,customer_id").order("created_at", { ascending: false }).limit(1000),
         sb.from("orders").select("id", { count: "exact", head: true }),
         sb.from("customer_profiles").select("user_id", { count: "exact", head: true }),
@@ -59,11 +59,12 @@
         sb.from("reviews").select("id", { count: "exact", head: true }),
         sb.from("orders").select("total_amount").eq("payment_status", "paid")
       ]);
-      const failed = [ordersResult, orderCount, customerCount, projectsResult, projectCount, realCount, reviewsResult, reviewCount, paidResult].find(r => r.error);
+      const failed = [ordersResult, orderCount, customerCount, projectsResult, projectCount, realCount, reviewsResult, reviewCount, paidResult, customersResult].find(r => r.error);
       if (failed) throw failed.error;
       const orders = ordersResult.data || [];
       const projects = projectsResult.data || [];
       const reviews = reviewsResult.data || [];
+      const customers = customersResult.data || [];
       const revenue = (paidResult.data || []).reduce((sum, row) => sum + Number(row.total_amount || 0), 0);
       $("#dash-orders").textContent = orderCount.count ?? orders.length;
       $("#dash-order-note").textContent = orders.filter(o => ["pending_review","quoted","awaiting_payment","payment_pending"].includes(o.status)).length + " awaiting action";
@@ -86,6 +87,11 @@
         '" alt=""><div class="dashboard-row-main"><b>' + esc(p.name) + '</b><small>' +
         (p.real ? "Real project" : "Concept") + ' · ' + date(p.created_at) + '</small></div></div>'
       ).join("") || empty("No projects have been added yet.");
+
+      $("#dash-recent-customers").innerHTML = customers.map(customer =>
+        '<div class="dashboard-row"><div class="dashboard-row-main"><b>' + esc(customer.full_name || "New customer") +
+        '</b><small>' + esc(customer.email || "Email not provided") + ' · ' + date(customer.created_at) + '</small></div></div>'
+      ).join("") || empty("No customer profiles yet.");
 
       $("#dash-recent-reviews").innerHTML = reviews.map(r =>
         '<div class="dashboard-row"><div class="dashboard-row-main"><b>' + esc(r.title) +
