@@ -47,5 +47,6 @@ $("#admin-reviews-list").addEventListener("click",async e=>{
  if(edit){const r=rows.find(x=>x.id===edit.dataset.adminEdit);if(!r)return;editing=r.id;$("#admin-review-name").value=r.display_name;$("#admin-review-rating").value=String(r.rating);$("#admin-review-title").value=r.title;$("#admin-review-body").value=r.body;$("#admin-review-heading").textContent="Edit review";$("#admin-review-save").textContent="Save changes";$("#admin-review-cancel").hidden=false;$("#admin-review-title").focus()}
  if(del){const r=rows.find(x=>x.id===del.dataset.adminDelete);if(!r||!confirm("Permanently delete this review?"))return;const {error}=await sb.from("reviews").delete().eq("id",r.id);if(error){say("Could not delete review.");return}say("Review deleted.");await load()}
 });
+sb.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")init()});
 init();
 })();
