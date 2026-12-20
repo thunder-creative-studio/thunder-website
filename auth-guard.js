@@ -1,8 +1,6 @@
 (function(){
-const cfg=window.SITE_CONFIG||{};
-if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||!window.supabase)return;
 const sb=window.sb;
- if(!sb)return;window.sb=sb;
+if(!sb)return;
 const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 if(page==="admin.html"||page==="auth.html"||page==="account.html")return;
 let routed=false;
