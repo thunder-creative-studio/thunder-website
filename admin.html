@@ -47,6 +47,11 @@
 
 <div id="panel" hidden>
   <div class="top"><div><p class="tag" style="margin:0">Admin panel</p><h2 style="margin:0">Projects</h2></div><button class="btn ghost sm" id="out2">Sign out</button></div>
+  <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+  <button class="btn" type="button" data-tab="projects-panel">Projects</button>
+  <button class="btn ghost" type="button" data-tab="services-panel">Services</button>
+  <button class="btn ghost" type="button" data-tab="orders-panel">Orders</button>
+</div>
   <div id="projects-panel">
   <form id="pf" class="box">
     <h3 id="ftitle">Add project</h3>
@@ -60,11 +65,7 @@
     <p class="msg" id="pmsg"></p>
   </form>
   <div class="list" id="list"></div></div>
-<div class="admin-tabs" role="tablist" aria-label="Admin sections">
-  <button class="btn" type="button" data-tab="projects-panel">Projects</button>
-  <button class="btn ghost" type="button" data-tab="services-panel">Services</button>
-  <button class="btn ghost" type="button" data-tab="orders-panel">Orders</button>
-</div>
+
 <div id="services-panel" hidden>
   <form id="sf" class="box">
     <h3 id="stitle">Add service</h3>
