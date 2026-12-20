@@ -750,3 +750,52 @@ body.project-modal-open{overflow:hidden}
 @media(max-width:620px){
   .home-slider .work.h{grid-template-columns:1fr;max-width:460px}
 }
+
+
+/* Recent Work: full-width three-card showcase with page-by-page navigation. */
+#recent-work-section>.wrap{
+  width:100%;
+  max-width:none;
+  padding-inline:clamp(16px,2.2vw,34px);
+}
+#recent-work-section .home-slider{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+#recent-work-section .home-slider .work.h{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(10px,1.25vw,18px);
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+#recent-work-section .home-slider .work.h .project-card{
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:0;
+}
+#recent-work-section .home-slider .work.h .project-card .im img{
+  display:block;
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+}
+#recent-work-section .home-slider .work.h .project-card figcaption{
+  padding:clamp(13px,1.5vw,20px);
+}
+#recent-work-section .home-slider .slider-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:22px;
+}
+@media(max-width:680px){
+  #recent-work-section .home-slider .work.h{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:460px){
+  #recent-work-section .home-slider .work.h{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+}
