@@ -1,11 +1,11 @@
 /* Thunder Admin refresh — compact, clear, responsive */
 :root{
-  --admin-bg:#0d0918;--admin-panel:#171126;--admin-panel-2:#201733;
-  --admin-line:#302443;--admin-text:#f7f3fb;--admin-muted:#b7acc8;
-  --admin-pink:#ff2e93;--admin-pink-soft:rgba(255,46,147,.13);
+  --admin-bg:#071326;--admin-panel:#14233B;--admin-panel-2:#0D1B31;
+  --admin-line:#2A3B55;--admin-text:#F4F7FC;--admin-muted:#AAB8CB;
+  --admin-pink:#2DB4FF;--admin-pink-soft:rgba(45,180,255,.13);
 }
 body:has(#panel[hidden="false"]),body:has(#panel:not([hidden])){background:var(--admin-bg)}
-body:has(#panel:not([hidden]))>header{background:#100b1d;border-bottom:1px solid var(--admin-line)}
+body:has(#panel:not([hidden]))>header{background:#08162E;border-bottom:1px solid var(--admin-line)}
 body:has(#panel:not([hidden]))>header .wrap{max-width:1500px}
 body:has(#panel:not([hidden]))>header nav{min-height:64px}
 body:has(#panel:not([hidden])) .logo{font-family:var(--sans);font-weight:800;letter-spacing:.04em}
@@ -15,13 +15,13 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 #panel>.top{grid-area:head;margin:0;padding:4px 0 18px;border-bottom:1px solid var(--admin-line);align-items:center}
 #panel>.top h2{font:800 clamp(1.55rem,3vw,2rem)/1.2 var(--sans);text-transform:none;letter-spacing:-.04em}
 #panel>.top .tag{font-size:.72rem;letter-spacing:.12em;color:var(--admin-pink)}
-#panel>.admin-tabs{grid-area:nav;position:sticky;top:18px;display:flex;flex-direction:column;gap:5px;margin:0;padding:10px;background:#130e20;border:1px solid var(--admin-line);border-radius:16px}
+#panel>.admin-tabs{grid-area:nav;position:sticky;top:18px;display:flex;flex-direction:column;gap:5px;margin:0;padding:10px;background:#0D1B31;border:1px solid var(--admin-line);border-radius:16px}
 #panel>.admin-tabs button{width:100%;min-width:0;text-align:left;justify-content:flex-start;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--admin-muted);font:650 .9rem var(--sans);box-shadow:none}
 #panel>.admin-tabs button:hover{background:var(--admin-panel-2);color:var(--admin-text)}
-#panel>.admin-tabs button.btn:not(.ghost){background:var(--admin-pink-soft);border-color:rgba(255,46,147,.28);color:#ff83bd}
+#panel>.admin-tabs button.btn:not(.ghost){background:var(--admin-pink-soft);border-color:rgba(45,180,255,.28);color:#7BD2FF}
 #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel{grid-area:content;min-width:0;width:100%;padding:0}
 #panel h3{font:750 1.1rem/1.35 var(--sans);letter-spacing:-.02em;text-transform:none;margin:0}
-#panel .tag{color:#f06aaa;font-size:.7rem;letter-spacing:.12em}
+#panel .tag{color:#7BD2FF;font-size:.7rem;letter-spacing:.12em}
 #panel .msg,#panel .dashboard-muted{color:var(--admin-muted);font-size:.84rem;line-height:1.5}
 #panel .dashboard-card,#panel .review-card,#panel .dashboard-stat,#panel .admin-alert,#panel .box,#panel .item,#panel .admin-collapsible{
   background:var(--admin-panel);border:1px solid var(--admin-line);border-radius:14px;box-shadow:none
@@ -29,35 +29,35 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 #panel .dashboard-stat{padding:17px;min-width:0;gap:6px}
 #panel .dashboard-stat strong{font:800 clamp(1.5rem,3vw,2rem)/1.15 var(--sans);letter-spacing:-.04em}
 #panel .dashboard-stat span,#panel .dashboard-stat small{color:var(--admin-muted)}
-#panel .dashboard-stat-button:hover,#panel .dashboard-card-click:hover{border-color:rgba(255,46,147,.55)}
+#panel .dashboard-stat-button:hover,#panel .dashboard-card-click:hover{border-color:rgba(45,180,255,.55)}
 #panel .admin-quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 #panel .admin-alert{display:flex;align-items:center;gap:12px;padding:13px 16px;margin:0 0 16px;text-align:left;width:100%}
 #panel .admin-alert span{font-weight:750}
-#panel .admin-alert b{color:#ff83bd;margin-left:auto}
+#panel .admin-alert b{color:#7BD2FF;margin-left:auto}
 #panel .admin-alert small{color:var(--admin-muted)}
 #panel .dashboard-columns{gap:14px;margin-top:14px}
 #panel .dashboard-card{padding:17px;min-width:0}
 #panel .dashboard-card-head{margin-bottom:12px;gap:10px}
 #panel .dashboard-card-head h3{font-size:1rem}
 #panel .dashboard-list{min-width:0}
-#panel .toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0;padding:12px;background:#130e20;border:1px solid var(--admin-line);border-radius:12px}
-#panel input:not([type=checkbox]),#panel select,#panel textarea{min-height:42px;padding:10px 12px;background:#100b1c;color:var(--admin-text);border:1px solid #3a2c4d;border-radius:9px;font:500 .9rem var(--sans);max-width:100%}
-#panel input:focus,#panel select:focus,#panel textarea:focus{outline:2px solid rgba(255,46,147,.45);outline-offset:1px}
+#panel .toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0;padding:12px;background:#0D1B31;border:1px solid var(--admin-line);border-radius:12px}
+#panel input:not([type=checkbox]),#panel select,#panel textarea{min-height:42px;padding:10px 12px;background:#071326;color:var(--admin-text);border:1px solid #2A3B55;border-radius:9px;font:500 .9rem var(--sans);max-width:100%}
+#panel input:focus,#panel select:focus,#panel textarea:focus{outline:2px solid rgba(45,180,255,.45);outline-offset:1px}
 #panel .toolbar input[type=search]{flex:1 1 230px;min-width:0}
 #panel .toolbar select{flex:0 1 220px}
 #panel .btn{min-height:40px;border-radius:9px;font:700 .84rem var(--sans);box-shadow:none}
 #panel .btn:not(.ghost){background:var(--admin-pink);border-color:var(--admin-pink);color:#fff}
-#panel .btn.ghost{background:#21172f;border-color:#3a2c4d;color:#e8deef}
-#panel .btn.danger{color:#ff9aab;border-color:#693344}
+#panel .btn.ghost{background:#0D1B31;border-color:#2A3B55;color:#e8deef}
+#panel .btn.danger{color:#ff8a8a;border-color:#693344}
 #panel .btn.sm{min-height:36px;padding:8px 11px}
 #panel .list{gap:9px;margin-top:14px}
 #panel .item{padding:13px;gap:12px}
-#panel .item:hover{border-color:#60405e}
+#panel .item:hover{border-color:#2DB4FF}
 #panel .item .t b{font-size:.92rem;font-weight:750}
 #panel .item .t small{color:var(--admin-muted);font-size:.78rem;line-height:1.45}
 #panel .item .btns{gap:7px}
 #panel .review-card{padding:18px}
-#panel .review-field,#panel .review-description{background:#100b1c;border-color:var(--admin-line);border-radius:10px}
+#panel .review-field,#panel .review-description{background:#071326;border-color:var(--admin-line);border-radius:10px}
 #panel .admin-collapsible{padding:0;margin:0 0 14px;overflow:hidden}
 #panel .admin-collapsible>summary{padding:15px 17px;cursor:pointer;font-weight:750;list-style:none}
 #panel .admin-collapsible>summary::-webkit-details-marker{display:none}
@@ -77,7 +77,7 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 #panel input[type=checkbox]{width:18px;height:18px;accent-color:var(--admin-pink)}
 #panel .review-form{border-color:var(--admin-line)}
 #panel .review-grid{gap:12px}
-#panel .msg.err{color:#ff9aab}
+#panel .msg.err{color:#ff8a8a}
 #panel .msg.ok{color:#83e0ae}
 @media(max-width:760px){
   #panel{display:flex;flex-direction:column;gap:14px;padding:16px 14px 30px}
@@ -117,4 +117,17 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
   #panel .dashboard-stat{padding:11px}
   #panel .admin-tabs button{font-size:.76rem;padding-inline:10px}
   #panel .admin-quick-actions .btn{font-size:.76rem}
+}
+
+/* Desktop admin gets the full workspace width; mobile rules above stay unchanged. */
+@media(min-width:761px){
+ body:has(#panel:not([hidden])) main>section{padding:12px 0 0}
+ body:has(#panel:not([hidden])) main>section>.wrap{width:100%;max-width:none;padding-inline:clamp(18px,2.2vw,42px)}
+ #panel{width:100%;max-width:1800px;grid-template-columns:250px minmax(0,1fr);gap:24px 30px;padding:22px clamp(8px,1.4vw,24px) 44px}
+ #panel>.admin-tabs{top:16px}
+ #panel>.top{padding-bottom:20px}
+ #panel .dashboard-stat{padding:22px;min-height:132px}
+ #panel .dashboard-stat strong{font-size:clamp(1.8rem,2.2vw,2.5rem)}
+ #panel .dashboard-card{padding:22px}
+ #panel .item{padding:15px 17px}
 }
