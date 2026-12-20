@@ -92,7 +92,7 @@ async function reviewOrder(id){
 
 
  $("#budget").textContent=o.customer_budget||"Not specified";$("#created").textContent=new Date(o.created_at).toLocaleString();
- $("#status").value=o.status;$("#total").value=o.total_amount??"";$("#review-msg").textContent="";
+ $("#status").value=o.status;$("#total").value=o.total_amount??"";$("#payment-status").value=o.payment_status||"unpaid";$("#review-msg").textContent="";
 }
 $("#orders-list").addEventListener("click",e=>{const b=e.target.closest("[data-review-order]");if(b)reviewOrder(b.dataset.reviewOrder)});
 $("#order-search").addEventListener("input",renderOrders);
@@ -103,7 +103,7 @@ $("#orders-export").addEventListener("click",()=>{const rows=orders.map(o=>({ord
 
 $("#orders-bulk-apply").addEventListener("click",async()=>{const ids=[...$("#orders-list").querySelectorAll(".order-select:checked")].map(x=>x.value),status=$("#bulk-order-status").value;if(!ids.length||!status){alert("Select orders and a new status first.");return}if(!confirm("Update "+ids.length+" selected orders?"))return;const {error}=await sb.from("orders").update({status}).in("id",ids);if(error){alert("Could not update selected orders.");return}if(window.ThunderAdminLog)window.ThunderAdminLog("update","order",null,"Bulk updated "+ids.length+" orders to "+status);$("#bulk-order-status").value="";loadOrders()});
 $("#back-orders").addEventListener("click",showOrderList);
-$("#review-form").addEventListener("submit",async e=>{e.preventDefault();if(!activeOrder)return;$("#save-order").disabled=true;$("#review-msg").textContent="Saving...";const raw=$("#total").value;const {error}=await sb.from("orders").update({status:$("#status").value,total_amount:raw===""?null:Number(raw)}).eq("id",activeOrder.id);$("#save-order").disabled=false;if(error){$("#review-msg").textContent="Could not update order.";return}if(window.ThunderAdminLog)window.ThunderAdminLog("update","order",activeOrder.id,"Updated "+activeOrder.order_number+" status to "+$("#status").value);$("#review-msg").textContent="Order updated.";const id=activeOrder.id;await reviewOrder(id);loadOrders()});
+$("#review-form").addEventListener("submit",async e=>{e.preventDefault();if(!activeOrder)return;$("#save-order").disabled=true;$("#review-msg").textContent="Saving...";const raw=$("#total").value;const {error}=await sb.from("orders").update({status:$("#status").value,total_amount:raw===""?null:Number(raw),payment_status:$("#payment-status").value}).eq("id",activeOrder.id);$("#save-order").disabled=false;if(error){$("#review-msg").textContent="Could not update order.";return}if(window.ThunderAdminLog)window.ThunderAdminLog("update","order",activeOrder.id,"Updated "+activeOrder.order_number+" · "+$("#status").value+" · payment "+$("#payment-status").value);$("#review-msg").textContent="Order updated.";const id=activeOrder.id;await reviewOrder(id);loadOrders()});
 $("#delete-order").addEventListener("click",async()=>{if(!activeOrder||!confirm("Permanently delete order "+activeOrder.order_number+"?"))return;const {error}=await sb.from("orders").delete().eq("id",activeOrder.id);if(error){$("#review-msg").textContent="Could not delete order.";return}if(window.ThunderAdminLog)window.ThunderAdminLog("delete","order",activeOrder.id,"Deleted "+activeOrder.order_number);showOrderList();loadOrders()});
 
 adminCheck().then(ok=>{if(ok)showTab("overview-panel")});
