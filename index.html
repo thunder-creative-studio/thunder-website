@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261220b">
+<link rel="stylesheet" href="style.css?v=20261220-editorial1">
 </head>
 <body>
 <div class="prog" id="prog"></div><div class="flash" id="flash"></div><div class="lb" id="lb"><img alt=""></div>
@@ -25,32 +25,24 @@
 </nav></div></header>
 
 <main id="top">
-<section class="hero" id="hero">
+<section class="hero editorial" id="hero">
   <div class="bolt" id="bolt" aria-hidden="true"><svg viewBox="0 0 200 320"><path d="M130 0 20 180h60L55 320 185 120h-65z"/></svg></div>
-  <div class="wrap">
-    <p class="tag" style="margin:0 0 14px">Creative studio · Cairo</p>
-    <h1>Bold visuals. Real <em>digital</em> experiences.</h1>
-    <p class="lede">Graphic design, presentation design and responsive websites built to make your brand look sharper, clearer and more professional.</p>
-    <div class="row"><a class="btn" href="order.html">Start a project</a><a class="btn ghost" href="work.html">View work</a></div>
-    <p class="hint">⚡ Tap anywhere on this screen to strike</p>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span>Bold visuals.</span><span>Real <em>digital</em></span><span>experiences.</span></h1>
+      <p class="lede">Graphic design, presentation design and responsive websites built to make your brand look sharper, clearer and more professional.</p>
+      <div class="row"><a class="btn" href="order.html">Start a project</a><a class="btn ghost" href="work.html">View work</a></div>
+    </div>
+    <div class="hero-index" aria-hidden="true"><span>THUNDER</span><b>CREATIVE<br>STUDIO</b><i>IDEAS INTO IMPACT</i></div>
   </div>
+  <div class="hero-bottom" aria-hidden="true"><span>DESIGN · PRESENTATION · DIGITAL</span><span>CAIRO, EGYPT</span></div>
 </section>
-<section id="services"><div class="wrap">
-  <p class="tag">Our services</p>
-  <h2>What can we create for you?</h2>
-  <p class="lead">Focused creative services for businesses, personal brands and projects that need a stronger visual presence.</p>
-  <div class="grid3" id="home-service-list">
-    <article class="card"><div class="ico">✦</div><p class="k">Visual design</p><h3>Graphic design</h3>
-      <p>Bold, on-brand visuals for campaigns, offers, announcements and everyday social content.</p>
-      
-      <a class="btn ghost" href="services.html">Details</a></article>
-    <article class="card"><div class="ico">▰</div><p class="k">Slide design</p><h3>Presentation design</h3>
-      <p>Clean, structured presentations that turn your information into a clear visual story.</p>
-      <a class="btn ghost" href="services.html">Details</a></article>
-    <article class="card"><div class="ico">&lt;/&gt;</div><p class="k">Digital experience</p><h3>Website development</h3>
-      <p>Modern responsive websites designed around your business, audience and goals.</p>
-      
-      <a class="btn ghost" href="services.html">Details</a></article>
+<section class="approach" id="approach"><div class="wrap">
+  <div class="approach-heading"><p class="tag">The Thunder approach</p><h2>Ideas deserve<br><em>better execution.</em></h2><p class="lead">We turn ideas into clear, distinctive digital experiences.</p></div>
+  <div class="approach-grid">
+    <article class="approach-item"><span class="approach-no">01</span><div><h3>Think.</h3><p>Understand the idea, the audience and what success should look like.</p></div><span class="approach-mark">↗</span></article>
+    <article class="approach-item"><span class="approach-no">02</span><div><h3>Create.</h3><p>Build a distinctive visual direction with purpose behind every detail.</p></div><span class="approach-mark">✳</span></article>
+    <article class="approach-item"><span class="approach-no">03</span><div><h3>Deliver.</h3><p>Turn the concept into a polished result ready to make an impact.</p></div><span class="approach-mark">↗</span></article>
   </div>
 </div></section>
 <section data-section><div class="wrap"><p class="tag">Selected work</p><h2>Recent work</h2><p class="lead">A few of our latest projects.</p><div class="work h" id="home-work"></div><a class="btn ghost page-end" href="work.html">See all work</a></div></section>
@@ -80,19 +72,14 @@ if(m&&l){
 }
 var h=document.getElementById("hero");
 if(h){
-  var b=document.getElementById("bolt"),s=b.firstElementChild,f=document.getElementById("flash"),
+  var b=document.getElementById("bolt"),
       rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
   h.addEventListener("pointermove",function(e){
     var r=h.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     h.style.setProperty("--mx",x+"px");h.style.setProperty("--my",y+"px");
     if(!rm){b.style.setProperty("--bx",((x/r.width-.5)*-26)+"px");b.style.setProperty("--by",((y/r.height-.5)*-18)+"px")}
   });
-  // a tap is the visitor's own action, so the strike plays even if the phone has animations reduced
-  h.addEventListener("click",function(e){
-    if(e.target.closest("a,button"))return;
-    if(s.animate)s.animate([{opacity:0,transform:"translateY(-60px) scale(.95)"},{opacity:1,offset:.3},{opacity:.35,offset:.45},{opacity:1,offset:.6},{opacity:1,transform:"none"}],{duration:800,easing:"cubic-bezier(.2,.9,.2,1)"});
-    if(f.animate)f.animate([{opacity:rm?.15:.5},{opacity:0}],{duration:450});
-  });
+
 }
 })();
 </script>
