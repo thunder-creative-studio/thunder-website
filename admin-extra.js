@@ -42,6 +42,7 @@ $("#sf").addEventListener("submit",async e=>{
  const {error}=await q;
  $("#ssave").disabled=false;
  if(error){say($("#smsg"),"Could not save service. Check the fields and try again.","err");return}
+ if(window.ThunderAdminLog)window.ThunderAdminLog(editingService?"update":"create","service",editingService||"new",rec.name);
  resetService();say($("#smsg"),"Service saved.","ok");loadServices();
 });
 $("#services-list").addEventListener("click",async e=>{
