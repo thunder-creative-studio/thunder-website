@@ -6,7 +6,7 @@ if(!sb)return;
 const esc = window.Thunder.escapeHtml;
 let user=null,rows=[],editing=null,ready=false;
 function say(t){$("#admin-review-msg").textContent=t}
-function reset(){editing=null;$("#admin-review-form").reset();$("#admin-review-heading").textContent="Add a review";$("#admin-review-save").textContent="Add review";$("#admin-review-cancel").hidden=true}
+function reset(){editing=null;$("#review-editor").open=false;$("#admin-review-form").reset();$("#admin-review-heading").textContent="Add a review";$("#admin-review-save").textContent="Add review";$("#admin-review-cancel").hidden=true}
 async function load(){
  const {data,error}=await sb.from("reviews").select("id,display_name,rating,title,body,created_at,updated_at").order("created_at",{ascending:false});
  if(error){$("#admin-reviews-list").textContent="Could not load reviews.";return}
