@@ -24,7 +24,8 @@
 .prev{max-width:140px;border-radius:10px;margin:8px 0 14px}
 [hidden]{display:none!important}
  .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.admin-tabs button{min-width:100px}.item .t small{white-space:normal}.order-edit{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.order-edit select,.order-edit input{max-width:180px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text)}
-.admin-order-row{text-decoration:none;min-height:64px;max-width:100%;overflow:hidden}.admin-order-row .t{flex:1 1 auto;min-width:0}.admin-order-row .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.admin-order-row .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admin-order-row .btn{flex:0 0 auto}.admin-order-row:hover{border-color:var(--bolt)}.admin-order-row .btn{white-space:nowrap}@media(max-width:600px){.top{align-items:flex-start}.top>div{min-width:0}.admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tabs button{min-width:0;padding:9px 5px;font-size:.82rem}.order-edit{display:grid;grid-template-columns:1fr}.order-edit select,.order-edit input{max-width:none;width:100%}.admin-order-row{padding:12px;gap:8px}.admin-order-row .btn{font-size:.72rem;padding:7px 8px}}\n.review-card{background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:20px}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-field{padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(5,14,30,.45);min-width:0}.review-field small{display:block;color:var(--muted);font-size:.76rem;text-transform:uppercase}.review-field b{display:block;overflow-wrap:anywhere}.review-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;padding:16px;background:rgba(5,14,30,.45);border:1px solid var(--line);border-radius:10px}.review-form{max-width:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.review-form label{display:grid;gap:7px} .box textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);color:var(--text);font:500 1rem var(--sans);min-height:110px}.review-form select,.review-form input{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font:inherit;width:100%}@media(max-width:600px){.review-grid{grid-template-columns:1fr}.review-card{padding:14px}}
+.admin-order-row{text-decoration:none;min-height:64px;max-width:100%;overflow:hidden}.admin-order-row .t{flex:1 1 auto;min-width:0}.admin-order-row .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.admin-order-row .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admin-order-row .btn{flex:0 0 auto}.admin-order-row:hover{border-color:var(--bolt)}.admin-order-row .btn{white-space:nowrap}@media(max-width:600px){.top{align-items:flex-start}.top>div{min-width:0}.admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tabs button{min-width:0;padding:9px 5px;font-size:.82rem}.order-edit{display:grid;grid-template-columns:1fr}.order-edit select,.order-edit input{max-width:none;width:100%}.admin-order-row{padding:12px;gap:8px}.admin-order-row .btn{font-size:.72rem;padding:7px 8px}}
+.review-card{background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:20px}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-field{padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(5,14,30,.45);min-width:0}.review-field small{display:block;color:var(--muted);font-size:.76rem;text-transform:uppercase}.review-field b{display:block;overflow-wrap:anywhere}.review-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;padding:16px;background:rgba(5,14,30,.45);border:1px solid var(--line);border-radius:10px}.review-form{max-width:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.review-form label{display:grid;gap:7px} .box textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);color:var(--text);font:500 1rem var(--sans);min-height:110px}.review-form select,.review-form input{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font:inherit;width:100%}@media(max-width:600px){.review-grid{grid-template-columns:1fr}.review-card{padding:14px}}
 </style>
 </head>
 <body>
@@ -124,7 +125,29 @@
     <label>Review<textarea id="admin-review-body" minlength="10" maxlength="1200" required></textarea></label>
     <div class="row"><button class="btn" id="admin-review-save" type="submit">Add review</button><button class="btn ghost" id="admin-review-cancel" type="button" hidden>Cancel edit</button></div>
     <p class="msg" id="admin-review-msg"></p>
-  </form>
+  </form></details>
+</div>
+<div id="customers-panel" hidden>
+  <div class="panel-intro"><div><h3>Customers</h3><p class="msg">Your registered customers and their order history.</p></div><button class="btn ghost sm" id="customers-export" type="button">Export CSV</button></div>
+  <div class="toolbar"><input id="customer-search" type="search" placeholder="Search name, email or phone..."><span id="customer-count" class="dashboard-muted"></span></div>
+  <div id="customers-list" class="list"><p class="msg">Loading customers...</p></div>
+</div>
+<div id="analytics-panel" hidden>
+  <div class="panel-intro"><div><h3>Analytics</h3><p class="msg">Live business performance from your orders and customer records.</p></div><button class="btn ghost sm" id="analytics-export" type="button">Export report</button></div>
+  <div class="toolbar"><label>From <input id="analytics-from" type="date"></label><label>To <input id="analytics-to" type="date"></label><button class="btn sm" id="analytics-apply" type="button">Apply</button><button class="btn ghost sm" id="analytics-reset" type="button">Last 30 days</button></div>
+  <div class="dashboard-stats analytics-stats">
+    <article class="dashboard-stat"><span>Orders</span><strong id="analytics-orders">—</strong><small>In selected period</small></article>
+    <article class="dashboard-stat"><span>Paid revenue</span><strong id="analytics-revenue">—</strong><small>Paid orders only</small></article>
+    <article class="dashboard-stat"><span>Average paid order</span><strong id="analytics-average">—</strong><small>Average order value</small></article>
+    <article class="dashboard-stat"><span>New customers</span><strong id="analytics-customers">—</strong><small>Joined in period</small></article>
+  </div>
+  <section class="dashboard-card"><div class="dashboard-card-head"><h3>Orders over time</h3><span class="dashboard-muted">Selected period</span></div><div id="analytics-chart" class="dashboard-chart"></div></section>
+  <section class="dashboard-card"><h3>Payment summary</h3><div id="analytics-payments" class="dashboard-list"></div></section>
+</div>
+<div id="activity-panel" hidden>
+  <div class="panel-intro"><div><h3>Activity log</h3><p class="msg">A history of changes made from this admin panel.</p></div><button class="btn ghost sm" id="activity-export" type="button">Export CSV</button></div>
+  <div class="toolbar"><input id="activity-search" type="search" placeholder="Search activity..."><select id="activity-filter"><option value="all">All actions</option><option value="create">Created</option><option value="update">Updated</option><option value="delete">Deleted</option><option value="publish">Published</option><option value="hide">Hidden</option><option value="export">Exported</option></select></div>
+  <div id="activity-list" class="list"><p class="msg">Loading activity...</p></div>
 </div>
 </div>
 
@@ -133,10 +156,11 @@
 <script src="config.js?v=20261220-admin1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="supabase-client.js?v=20261220-admin1" defer></script>
 <script src="site-utils.js?v=20261220-admin1" defer></script>
-<script src="admin-dashboard.js?v=20261220-clean2" defer></script>
+<script src="admin-dashboard.js?v=20261220-admin1" defer></script>
 <script src="admin-projects.js?v=20261220-admin1" defer></script>
 <script src="admin-extra.js?v=20261220-admin1" defer></script>
-<script src="admin-reviews.js?v=20261220-admin1">\n<script src="admin-workspace.js?v=20261220-admin1" defer></script>
+<script src="admin-reviews.js?v=20261220-admin1" defer></script>
+<script src="admin-workspace.js?v=20261220-admin1" defer></script>
 <script src="site-ui.js?v=20261220-admin1" defer></script>
 </body>
 </html>
