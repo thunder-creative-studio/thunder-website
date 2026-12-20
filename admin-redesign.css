@@ -189,3 +189,5 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
  .admin-profile #out2:after{content:"↪";font-size:1rem;position:absolute;inset:0;display:grid;place-items:center}
  .admin-topbar-actions{gap:3px}
 }
+
+@media(max-width:760px){.admin-global-search.mobile-search-open{position:absolute;left:12px;right:12px;top:calc(100% + 4px);width:auto;height:42px;padding:0 12px;justify-content:flex-start;background:#0D1B31;border:1px solid var(--admin-line);z-index:25}.admin-global-search.mobile-search-open input{position:static;display:block;flex:1;height:38px;width:100%;background:transparent!important;border:0!important;z-index:auto}.admin-global-search.mobile-search-open>span{font-size:1.1rem}}
