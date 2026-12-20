@@ -2,7 +2,8 @@
 const $=s=>document.querySelector(s);
 const box=$("#reviews-section"),list=$("#public-reviews");
 if(!box||!list||!window.supabase||!window.SITE_CONFIG)return;
-const sb=window.supabase.createClient(SITE_CONFIG.SUPABASE_URL,SITE_CONFIG.SUPABASE_ANON_KEY);
+const sb=window.sb;
+if(!sb)return;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function load(){
  try{
