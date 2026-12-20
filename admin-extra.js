@@ -1,8 +1,7 @@
 (function(){
-const cfg=window.SITE_CONFIG||{},$=s=>document.querySelector(s);
-if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||!window.supabase)return;
+const $=s=>document.querySelector(s);
 const sb=window.sb;
- if(!sb)return;
+if(!sb)return;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const say=(el,t,kind)=>{el.textContent=t;el.className="msg"+(kind?" "+kind:"")};
 let services=[],editingService=null,orders=[],activeOrder=null;
