@@ -23,6 +23,13 @@ $("#profile-form").addEventListener("submit",async e=>{
  const {error}=await sb.from("customer_profiles").upsert(rec,{onConflict:"user_id"});
  note("#profile-msg",error?"Could not save your information. Please try again.":"Your information has been saved.",!!error);
 });
+$("#clear-profile").addEventListener("click",async()=>{
+ if(!confirm("Clear your saved name, phone, address and company details? Your email and orders will stay."))return;
+ const rec={user_id:user.id,email:user.email,full_name:"",phone:"",address:"",city:"",postal_code:"",company:"",updated_at:new Date().toISOString()};
+ const {error}=await sb.from("customer_profiles").upsert(rec,{onConflict:"user_id"});
+ if(error){note("#profile-msg","Could not clear your saved details.",true);return}
+ profileForm(rec);note("#profile-msg","Your saved details were cleared.");
+});
 async function loadOrders(){
  const {data,error}=await sb.from("orders").select("id,order_number,title,description,customer_budget,status,total_amount,currency,created_at").eq("customer_id",user.id).order("created_at",{ascending:false});
  if(error){$("#orders-list").innerHTML='<p class="msg err">Could not load your orders.</p>';return}
