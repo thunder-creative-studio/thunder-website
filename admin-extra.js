@@ -4,7 +4,7 @@ if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||!window.supabase)return;
 const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const say=(el,t,kind)=>{el.textContent=t;el.className="msg"+(kind?" "+kind:"")};
-let services=[],editingService=null,orders=[];
+let services=[],editingService=null,orders=[],activeOrder=null;
 const tabs=[...document.querySelectorAll("[data-tab]")];
 function showTab(id){
  ["projects-panel","services-panel","orders-panel"].forEach(x=>$("#"+x).hidden=x!==id);
@@ -63,7 +63,27 @@ async function loadOrders(){
  const ids=[...new Set(orders.map(o=>o.customer_id).filter(Boolean))];let profiles=[];
  if(ids.length){const p=await sb.from("customer_profiles").select("user_id,email,full_name").in("user_id",ids);if(!p.error)profiles=p.data||[]}
  const byId=Object.fromEntries(profiles.map(p=>[p.user_id,p]));
- $("#orders-list").innerHTML=orders.map(o=>{const p=byId[o.customer_id]||{};return '<a class="item admin-order-row" target="_blank" rel="noopener" href="admin-order.html?id='+encodeURIComponent(o.id)+'"><div class="t"><b>'+esc(o.order_number)+' · '+esc(o.title||"Project request")+'</b><small>'+esc(p.full_name||"Customer")+' · '+esc(o.status.replaceAll("_"," "))+' · '+new Date(o.created_at).toLocaleDateString()+'</small></div><span class="btn ghost sm">Review order ↗</span></a>'}).join("")||'<p class="msg">No customer requests yet.</p>';
+ $("#orders-list").innerHTML=orders.map(o=>{const p=byId[o.customer_id]||{};return '<button type="button" class="item admin-order-row" data-review-order="'+esc(o.id)+'"><span class="t"><b>'+esc(o.order_number)+' · '+esc(o.title||"Project request")+'</b><small>'+esc(p.full_name||"Customer")+' · '+esc(o.status.replaceAll("_"," "))+' · '+new Date(o.created_at).toLocaleDateString()+'</small></span><span class="btn ghost sm">Review →</span></button>'}).join("")||'<p class="msg">No customer requests yet.</p>';
 }
+
+function showOrderList(){activeOrder=null;$("#orders-list-view").hidden=false;$("#order-detail-view").hidden=true}
+async function reviewOrder(id){
+ const {data:o,error}=await sb.from("orders").select("*").eq("id",id).maybeSingle();
+ if(error||!o){alert("Could not load this order.");return}
+ activeOrder=o;let p={};
+ if(o.customer_id){const r=await sb.from("customer_profiles").select("full_name,email,phone,company").eq("user_id",o.customer_id).maybeSingle();if(!r.error)p=r.data||{}}
+ $("#orders-list-view").hidden=true;$("#order-detail-view").hidden=false;
+ $("#order-heading").textContent=(o.order_number||"Order")+" · "+(o.title||"Project request");
+ const fields=[["Customer",p.full_name],["Email",p.email],["Phone",p.phone],["Business / company",p.company]];
+ $("#customer-fields").innerHTML=fields.map(([k,v])=>'<div class="review-field"><small>'+k+'</small><b>'+esc(v||"Not provided")+'</b></div>').join("");
+ $("#description").textContent=o.description||"No project details provided.";
+ $("#budget").textContent=o.customer_budget||"Not specified";$("#created").textContent=new Date(o.created_at).toLocaleString();
+ $("#status").value=o.status;$("#total").value=o.total_amount??"";$("#review-msg").textContent="";
+}
+$("#orders-list").addEventListener("click",e=>{const b=e.target.closest("[data-review-order]");if(b)reviewOrder(b.dataset.reviewOrder)});
+$("#back-orders").addEventListener("click",showOrderList);
+$("#review-form").addEventListener("submit",async e=>{e.preventDefault();if(!activeOrder)return;$("#save-order").disabled=true;$("#review-msg").textContent="Saving...";const raw=$("#total").value;const {error}=await sb.from("orders").update({status:$("#status").value,total_amount:raw===""?null:Number(raw)}).eq("id",activeOrder.id);$("#save-order").disabled=false;if(error){$("#review-msg").textContent="Could not update order.";return}$("#review-msg").textContent="Order updated.";const id=activeOrder.id;await reviewOrder(id);loadOrders()});
+$("#delete-order").addEventListener("click",async()=>{if(!activeOrder||!confirm("Permanently delete order "+activeOrder.order_number+"?"))return;const {error}=await sb.from("orders").delete().eq("id",activeOrder.id);if(error){$("#review-msg").textContent="Could not delete order.";return}showOrderList();loadOrders()});
+
 adminCheck().then(ok=>{if(ok)showTab("projects-panel")});
 })();
