@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Account | Thunder Creative Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>
+.auth-wrap{max-width:500px;margin:30px auto}.auth-box{background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:18px;padding:24px}
+.auth-tabs{display:flex;gap:8px;margin:18px 0}.auth-tabs button{flex:1}.auth-box label{display:grid;gap:6px;margin:14px 0;font-weight:700}.auth-box input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font:inherit}.auth-msg{min-height:24px;margin-top:14px;color:var(--muted);font-size:.9rem}.auth-msg.err{color:#ff9a9a}.auth-msg.ok{color:#7be0a4}
+</style></head>
+<body>
+<header><div class="wrap"><nav><a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a><div class="navr"><a class="btn ghost" href="index.html">Back to website</a></div></nav></div></header>
+<main><section><div class="wrap auth-wrap">
+<div class="auth-box">
+<p class="tag">Your account</p><h2 id="heading">Sign in</h2>
+<div id="auth-form">
+<div class="auth-tabs"><button class="btn" id="tab-in" type="button">Sign in</button><button class="btn ghost" id="tab-up" type="button">Sign up</button></div>
+<form id="form">
+<label id="name-row" hidden>Full name<input id="full-name" type="text" autocomplete="name" maxlength="100"></label>
+<label>Email address<input id="email" type="email" autocomplete="email" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+<button class="btn" id="submit" type="submit">Sign in</button>
+</form></div>
+<div id="signed-in" hidden><p id="account-email"></p><div class="row" style="margin-top:18px"><a class="btn" href="order.html">Start a project</a><button class="btn ghost" id="sign-out" type="button">Sign out</button></div></div>
+<p class="auth-msg" id="message" role="status"></p>
+</div></div></section></main>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="auth.js" defer></script>
+</body></html>
