@@ -2,35 +2,27 @@
 const cfg=window.SITE_CONFIG||{},$=s=>document.querySelector(s);
 if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY){$("#message").textContent="Account service is not configured.";return}
 const sb=supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-let mode="in";
+let mode="in",pendingEmail="",cooldown=60,cooldownTimer=null,isVerifying=false,verificationFlow=false;
 const msg=(t,c="")=>{$("#message").textContent=t;$("#message").className="auth-msg "+c};
 const safeNext=()=>{const n=new URLSearchParams(location.search).get("next");return n&&/^([a-z0-9_-]+\.html)(\?.*)?$/i.test(n)&&!["admin.html","auth.html"].includes(n)?"./"+n:"./account.html"};
-async function route(){
- const {data:{session}}=await sb.auth.getSession();
- if(!session){$("#auth-form").hidden=false;$("#signed-in").hidden=true;return}
- const {data,error}=await sb.rpc("is_admin");
- if(!error&&data===true){location.replace("admin.html");return}
- const next=new URLSearchParams(location.search).get("next");
- location.replace(next?safeNext():"account.html");
-}
-function setMode(m){mode=m;$("#heading").textContent=m==="in"?"Sign in":"Create your account";$("#submit").textContent=m==="in"?"Sign in":"Create account";$("#name-row").hidden=m==="in";$("#full-name").required=m==="up";$("#tab-in").className=m==="in"?"btn":"btn ghost";$("#tab-up").className=m==="up"?"btn":"btn ghost";$("#password").autocomplete=m==="in"?"current-password":"new-password";msg("")}
+function stopTimer(){if(cooldownTimer){clearInterval(cooldownTimer);cooldownTimer=null}}
+function startTimer(seconds=60){stopTimer();cooldown=seconds;$("#resend").disabled=true;const paint=()=>{$("#resend-label").textContent=cooldown>0?"Resend code in 00:"+String(cooldown).padStart(2,"0"):"Resend code";$("#resend").disabled=cooldown>0};paint();cooldownTimer=setInterval(()=>{cooldown=Math.max(0,cooldown-1);paint();if(!cooldown)stopTimer()},1000)}
+async function route(){const {data:{session}}=await sb.auth.getSession();if(!session)return;const {data,error}=await sb.rpc("is_admin");if(!error&&data===true){location.replace("admin.html");return}const next=new URLSearchParams(location.search).get("next");location.replace(next?safeNext():"account.html")}
+function setMode(m){mode=m;$("#heading").textContent=m==="in"?"Sign in":"Create your account";$("#submit").textContent=m==="in"?"Sign in":"Create account";$("#name-row").hidden=m==="in";$("#full-name").required=m==="up";$("#tab-in").classList.toggle("active",m==="in");$("#tab-up").classList.toggle("active",m==="up");$("#password").autocomplete=m==="in"?"current-password":"new-password";$("#auth-form").hidden=false;$("#verify-panel").hidden=true;$("#success-panel").hidden=true;msg("")}
+function showVerify(email){pendingEmail=email;$("#auth-form").hidden=true;$("#success-panel").hidden=true;$("#verify-panel").hidden=false;$("#verify-email").textContent=email;$("#verify-state").className="signal-art";$("#verify-state").innerHTML='<span class="signal-core"><span class="signal-envelope">✉</span></span><i class="orbit orbit-a"></i><i class="orbit orbit-b"></i><i class="signal-dot"></i>';$("#verify-title").textContent="Verify your email";$("#verify-copy").textContent="Enter the 6-digit code we sent to";$("#verify-error").hidden=true;$("#verify-code").value="";$("#otp-cells").querySelectorAll("input").forEach(x=>x.value="");startTimer(60);setTimeout(()=>$("#otp-cells input").focus(),80)}
+function showSuccess(){stopTimer();$("#verify-panel").hidden=true;$("#success-panel").hidden=false;$("#success-panel").classList.remove("success-pop");void $("#success-panel").offsetWidth;$("#success-panel").classList.add("success-pop")}
+function readCode(){return Array.from($("#otp-cells").querySelectorAll("input")).map(x=>x.value).join("")}
+function setCode(code){const cells=$("#otp-cells").querySelectorAll("input");Array.from(cells).forEach((x,i)=>x.value=(code[i]||""));$("#verify-code").value=code}
+async function verifyCode(){if(isVerifying)return;const token=readCode();if(!/^\d{6}$/.test(token))return;isVerifying=true;$("#verify-state").className="signal-art checking";$("#verify-title").textContent="Checking your code";$("#verify-copy").textContent="Securing your connection...";$("#verify-error").hidden=true;try{const {error}=await sb.auth.verifyOtp({email:pendingEmail,token,type:"signup"});if(error)throw error;showSuccess()}catch(err){$("#verify-state").className="signal-art failed";$("#verify-title").textContent="Let's try again";$("#verify-copy").textContent="That code isn't right. Check it and try again.";$("#verify-error").hidden=false;$("#verify-error").textContent=err.message||"The code may be incorrect or expired.";setCode("");setTimeout(()=>{$("#verify-state").className="signal-art";$("#verify-title").textContent="Verify your email";$("#verify-copy").textContent="Enter the 6-digit code we sent to";$("#otp-cells input").focus()},950)}finally{isVerifying=false}}
 $("#tab-in").onclick=()=>setMode("in");$("#tab-up").onclick=()=>setMode("up");
-$("#form").addEventListener("submit",async e=>{
- e.preventDefault();const email=$("#email").value.trim().toLowerCase(),password=$("#password").value;
- $("#submit").disabled=true;msg(mode==="in"?"Signing in...":"Creating account...");
- try{
-  if(mode==="in"){
-   const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await route();
-  }else{
-   if(email==="thunderx.5342@gmail.com")throw new Error("This email is reserved for the administrator. Please sign in instead.");
-   const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#full-name").value.trim()},emailRedirectTo:location.origin+"/account.html"}});
-   if(error)throw error;
-   if(data.session)await route();else msg("Account created. Check your email to confirm it, then sign in.","ok");
-  }
- }catch(err){msg(err.message||"Something went wrong.","err")}
- finally{$("#submit").disabled=false}
-});
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const email=$("#email").value.trim().toLowerCase(),password=$("#password").value;$("#submit").disabled=true;msg(mode==="in"?"Signing in...":"Creating account...");try{if(mode==="in"){const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await route()}else{if(email==="thunderx.5342@gmail.com")throw new Error("This email is reserved for the administrator. Please sign in instead.");const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$("#full-name").value.trim()},emailRedirectTo:location.origin+"/auth.html"}});if(error)throw error;if(data.session){await route()}else{showVerify(email)}}}catch(err){msg(err.message||"Something went wrong.","err")}finally{$("#submit").disabled=false}});
+$("#otp-cells").addEventListener("input",e=>{const target=e.target;if(!target.matches("input"))return;const digits=target.value.replace(/\D/g,"");target.value=digits.slice(-1);const cells=Array.from($("#otp-cells").querySelectorAll("input"));const idx=cells.indexOf(target);if(target.value&&idx<5)cells[idx+1].focus();const code=readCode();$("#verify-code").value=code;if(code.length===6)verifyCode()});
+$("#otp-cells").addEventListener("keydown",e=>{if(!e.target.matches("input"))return;const cells=Array.from($("#otp-cells").querySelectorAll("input")),i=cells.indexOf(e.target);if(e.key==="Backspace"&&!e.target.value&&i>0)cells[i-1].focus();if(e.key==="ArrowLeft"&&i>0)cells[i-1].focus();if(e.key==="ArrowRight"&&i<5)cells[i+1].focus()});
+$("#otp-cells").addEventListener("paste",e=>{const text=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);if(text){e.preventDefault();setCode(text);const cells=$("#otp-cells").querySelectorAll("input");cells[Math.min(text.length,5)].focus();if(text.length===6)verifyCode()}});
+$("#resend").onclick=async()=>{if(cooldown>0||!pendingEmail)return;$("#resend").disabled=true;$("#resend-label").textContent="Sending code...";try{const {error}=await sb.auth.resend({type:"signup",email:pendingEmail,options:{emailRedirectTo:location.origin+"/auth.html"}});if(error)throw error;msg("A new code has been sent.","ok");startTimer(60)}catch(err){msg(err.message||"Couldn't resend the code.","err");startTimer(60)}};
+$("#back-to-signin").onclick=async()=>{verificationFlow=true;await sb.auth.signOut();verificationFlow=false;setMode("in");$("#email").value=pendingEmail;$("#password").value="";$("#heading").textContent="Email confirmed";msg("Your email is verified. You can now sign in.","ok");};
+$("#change-email").onclick=()=>{stopTimer();setMode("up");$("#email").value=pendingEmail};
 $("#tab-in").click();
-sb.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){location.replace("index.html");return}if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")setTimeout(route,0)});
+sb.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT"){if(!verificationFlow)location.replace("index.html");return}if((event==="SIGNED_IN"||event==="TOKEN_REFRESHED")&&!isVerifying&&!$("#success-panel").hidden===false)setTimeout(route,0)});
 route();
 })();
