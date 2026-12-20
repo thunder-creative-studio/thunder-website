@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const sb=window.sb;
 if(!sb)return;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = window.Thunder.escapeHtml;
 let user=null,orders=[];
 const note=(id,t,bad=false)=>{const el=$(id);el.textContent=t;el.className="msg"+(bad?" err":"")};
 function profileForm(p){$("#full-name").value=p?(p.full_name||""):(user.user_metadata?.full_name||"");$("#phone").value=p?.phone||"";$("#company").value=p?.company||"";$("#email").value=user.email||""}
