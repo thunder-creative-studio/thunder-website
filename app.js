@@ -64,7 +64,7 @@ if (form) {
       ["Approx. number of pages", "t"],
       ["Main goal", "r", ["Get leads", "Showcase", "Sell", "Inform"]],
       ["Preferred style", "r", STYLE],
-      ["Features you may need", "c", ["Contact form", "Gallery", "WhatsApp", "Booking", "Menu / services", "Other"]],
+      ["Features you may need", "c", ["Contact form", "Gallery", "Booking", "Menu / services", "Other"]],
       ["Is your website content ready?", "r", ["Ready", "Partly ready", "Not ready"]],
       ["What do you already have?", "c", ["Logo", "Brand colors", "Images / content"]],
       ["Domain & hosting", "r", ["Have both", "Have one", "Need help"]]]
