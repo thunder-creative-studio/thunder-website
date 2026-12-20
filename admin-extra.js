@@ -24,7 +24,7 @@ async function adminCheck(){
  return true;
 }
 function resetService(){
- editingService=null;$("#sf").reset();$("#scategory").value="design";$("#sactive").checked=true;$("#ssort").value="0";
+ editingService=null;$("#service-editor").open=false;$("#sf").reset();$("#scategory").value="design";$("#sactive").checked=true;$("#ssort").value="0";
  $("#stitle").textContent="Add service";$("#ssave").textContent="Save service";$("#scancel").hidden=true;say($("#smsg"),"");
 }
 $("#scancel").addEventListener("click",resetService);
