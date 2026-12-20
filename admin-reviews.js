@@ -42,6 +42,7 @@ $("#admin-review-form").addEventListener("submit",async e=>{
  const result=editing?await sb.from("reviews").update(rec).eq("id",editing):await sb.from("reviews").insert({...rec,user_id:user.id});
  button.disabled=false;
  if(result.error){say("Could not save review.");return}
+ if(window.ThunderAdminLog)window.ThunderAdminLog(action,"review",entityId,rec.title);
  reset();say("Review saved.");await load();
 });
 $("#admin-review-cancel").addEventListener("click",reset);
