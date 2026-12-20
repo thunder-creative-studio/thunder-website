@@ -70,6 +70,19 @@ if (form) {
       ["Domain & hosting", "r", ["Have both", "Have one", "Need help"]]]
   };
 
+
+  // Reuse the customer's saved account information in the project form.
+  (async()=>{
+    const client=window.sb;if(!client)return;
+    const {data:{session}}=await client.auth.getSession();if(!session)return;
+    const {data:p}=await client.from("customer_profiles").select("full_name,phone,company,email").eq("user_id",session.user.id).maybeSingle();
+    const fill=(name,value)=>{const field=form.querySelector('[name="'+name+'"]');if(field&&value&&!field.value)field.value=value};
+    fill("Name",p?.full_name||session.user.user_metadata?.full_name||"");
+    fill("Email",p?.email||session.user.email||"");
+    fill("Phone",p?.phone||"");
+    fill("Brand",p?.company||"");
+  })();
+
   const svc = $("#svc"), extra = $("#extra");
   const render = () => {
     if (!svc.value) { extra.innerHTML = ""; return; }
