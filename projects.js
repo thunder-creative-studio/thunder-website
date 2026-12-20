@@ -75,8 +75,10 @@
     if (!rows.length) { if (section) section.hidden = true; return; }
     if (section) section.hidden = false;
     const pageSize = 3;
-    let index = 0;
+    let page = 0;
+    const pageCount = Math.ceil(rows.length / pageSize);
     const draw = () => {
+      const index = page * pageSize;
       const visible = rows.slice(index, index + pageSize);
       box.innerHTML = visible.map(card).join("");
       const count = document.querySelector("#home-work-count");
@@ -85,14 +87,14 @@
         const last = Math.min(index + visible.length, rows.length);
         count.textContent = first + "–" + last + " / " + rows.length;
       }
-      if (controls) controls.hidden = rows.length <= pageSize;
+      if (controls) controls.hidden = pageCount <= 1;
     };
     document.querySelector("#home-work-prev")?.addEventListener("click", () => {
-      index = (index - pageSize + rows.length) % rows.length;
+      page = (page - 1 + pageCount) % pageCount;
       draw();
     });
     document.querySelector("#home-work-next")?.addEventListener("click", () => {
-      index = (index + pageSize) % rows.length;
+      page = (page + 1) % pageCount;
       draw();
     });
     bindCards(box);
@@ -104,7 +106,7 @@
       (Number(b.real) - Number(a.real)) || ((a.sort || 0) - (b.sort || 0)));
     projectsById = new Map(sorted.map((p, i) => [String(p.id || "project-" + i), p]));
     sorted.forEach((p, i) => { if (!p.id) p.id = "project-" + i; });
-    fillHome(sorted.slice(0, 6));
+    fillHome(sorted);
 
     const categories = document.querySelector("#work-categories");
     if (categories) {
