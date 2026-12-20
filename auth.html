@@ -2,28 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Account | Thunder Creative Studio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090B12"><title>Account | Thunder Creative Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%23FF2E93' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261221-signal">
 <style>
-.auth-wrap{max-width:500px;margin:30px auto}.auth-box{background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:18px;padding:24px}
-.auth-tabs{display:flex;gap:8px;margin:18px 0}.auth-tabs button{flex:1}.auth-box label{display:grid;gap:6px;margin:14px 0;font-weight:700}.auth-box input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font:inherit}.auth-msg{min-height:24px;margin-top:14px;color:var(--muted);font-size:.9rem}.auth-msg.err{color:#ff9a9a}.auth-msg.ok{color:#7be0a4}
+:root{--signal-pink:#ff2e93;--signal-ink:#090b12;--signal-panel:#111521;--signal-muted:#9ba3b5}
+body{background:radial-gradient(ellipse at 50% 12%,rgba(255,46,147,.12),transparent 38%),#090b12;color:#f7f7fb;min-height:100vh}
+.signal-page{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:34px 18px 64px}.auth-wrap{width:min(100%,540px);margin:0 auto}
+.auth-box{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(20,25,39,.98),rgba(12,15,24,.98));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 28px 90px rgba(0,0,0,.42)}
+.auth-box:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--signal-pink),transparent)}
+.auth-box .tag{color:#ff72b4;letter-spacing:.16em;font-size:.72rem;font-weight:800}.auth-box h2{font-family:Unbounded,Manrope,sans-serif;font-size:clamp(1.45rem,4vw,2rem);line-height:1.3;margin:8px 0 12px;letter-spacing:-.04em}
+.auth-tabs{display:flex;gap:8px;margin:22px 0}.auth-tabs button{flex:1;border:1px solid rgba(255,255,255,.12);background:#171c2a;color:#cbd0dc;border-radius:10px;padding:12px;font:inherit;font-weight:800;cursor:pointer}.auth-tabs button.active{background:var(--signal-pink);color:white;border-color:var(--signal-pink);box-shadow:0 8px 26px rgba(255,46,147,.18)}
+.auth-box label{display:grid;gap:8px;margin:15px 0;font-weight:700;color:#e7e9f0}.auth-box input:not([type=checkbox]){width:100%;padding:14px 15px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:#0b0f19;color:#fff;font:inherit;outline:none}.auth-box input:focus{border-color:var(--signal-pink);box-shadow:0 0 0 3px rgba(255,46,147,.13)}
+.auth-submit,.signal-action{width:100%;border:0;border-radius:11px;padding:15px 18px;background:var(--signal-pink);color:#fff;font:800 .9rem Manrope,sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 30px rgba(255,46,147,.17);transition:transform .2s,filter .2s}.auth-submit:hover,.signal-action:hover{transform:translateY(-2px);filter:brightness(1.08)}.auth-submit:disabled,.signal-action:disabled{opacity:.55;cursor:wait;transform:none}
+.auth-msg{min-height:22px;margin:14px 0 0;color:var(--signal-muted);font-size:.88rem}.auth-msg.err{color:#ff8c9c}.auth-msg.ok{color:#78e6bd}
+.signal-panel{text-align:center}.signal-art{position:relative;width:150px;height:150px;margin:8px auto 22px;display:grid;place-items:center}.signal-core{position:relative;z-index:2;width:68px;height:68px;display:grid;place-items:center;border-radius:22px;background:rgba(255,46,147,.13);border:1px solid rgba(255,46,147,.65);box-shadow:0 0 42px rgba(255,46,147,.14);color:#ff78b9}.signal-envelope{font-size:2rem}.orbit{position:absolute;border:1px solid rgba(255,46,147,.5);border-radius:50%;inset:8px;animation:orbit-spin 7s linear infinite}.orbit-a{border-style:dashed}.orbit-b{inset:22px;opacity:.65;animation-direction:reverse;animation-duration:5s}.signal-dot{position:absolute;top:9px;right:29px;width:8px;height:8px;border-radius:50%;background:#ff72b4;box-shadow:0 0 15px #ff2e93}
+.signal-art.checking .orbit-a{animation-duration:1.5s}.signal-art.checking .orbit-b{animation-duration:1s}.signal-art.checking .signal-core{animation:signal-pulse .8s ease-in-out infinite alternate}
+.signal-art.failed{animation:signal-break .65s ease both}.signal-art.failed .signal-core{opacity:.3;transform:translateY(12px) rotate(12deg)}.signal-art.failed .orbit{border-color:#ff657d}
+.otp-cells{display:flex;justify-content:center;gap:clamp(6px,2vw,12px);margin:25px 0 16px}.otp-cells input{width:clamp(40px,12vw,54px);height:62px;text-align:center;padding:0!important;font:800 1.55rem Manrope,sans-serif!important;border-radius:12px!important;background:#0b0f19!important}
+.verify-copy{color:#aeb5c4;line-height:1.7;margin:0}.verify-email{display:inline-block;color:#fff;font-weight:800;margin-top:5px;overflow-wrap:anywhere}.resend-row{margin:18px 0 22px;color:#9ba3b5;font-size:.85rem}.resend-row button{border:0;background:none;color:#ff72b4;font:800 .85rem Manrope,sans-serif;cursor:pointer}.resend-row button:disabled{color:#8991a2;cursor:default}
+.verify-error{color:#ff8c9c;font-size:.83rem;margin:10px 0}.success-mark{width:76px;height:76px;border:1px solid rgba(120,230,189,.75);background:rgba(120,230,189,.1);color:#78e6bd;border-radius:50%;display:grid;place-items:center;font-size:2.5rem;margin:8px auto 22px;box-shadow:0 0 35px rgba(120,230,189,.12)}.success-pop{animation:success-in .6s cubic-bezier(.2,.9,.2,1) both}
+.signal-foot{margin-top:24px;color:#687184;font-size:.67rem;letter-spacing:.18em;font-weight:800}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}@keyframes signal-pulse{to{transform:scale(1.08);box-shadow:0 0 35px rgba(255,46,147,.28)}}@keyframes signal-break{0%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-5deg)}45%{transform:translateX(8px) rotate(5deg)}70%{transform:translateY(8px) scale(.92)}100%{transform:none}}
+@keyframes success-in{0%{opacity:0;transform:scale(.72)}70%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}@media(max-width:520px){.signal-page{padding:18px 12px 36px;min-height:calc(100vh - 72px)}.auth-box{border-radius:19px}.otp-cells input{height:56px}}
+@media(prefers-reduced-motion:reduce){.orbit,.signal-art,.success-pop{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <header><div class="wrap"><nav><a class="logo" href="index.html">THUNDER<small>CREATIVE STUDIO</small></a><div class="navr"><a class="btn ghost" href="index.html">Back to website</a></div></nav></div></header>
-<main><section><div class="wrap auth-wrap">
-<div class="auth-box">
-<p class="tag">Your account</p><h2 id="heading">Sign in</h2>
+<main class="signal-page"><section class="auth-wrap"><div class="auth-box">
+<p class="tag">SECURE ACCESS / THUNDER STUDIO</p>
 <div id="auth-form">
-<div class="auth-tabs"><button class="btn" id="tab-in" type="button">Sign in</button><button class="btn ghost" id="tab-up" type="button">Sign up</button></div>
+<h2 id="heading">Sign in</h2>
+<div class="auth-tabs"><button class="active" id="tab-in" type="button">Sign in</button><button id="tab-up" type="button">Create account</button></div>
 <form id="form">
 <label id="name-row" hidden>Full name<input id="full-name" type="text" autocomplete="name" maxlength="100"></label>
 <label>Email address<input id="email" type="email" autocomplete="email" required></label>
 <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
-<button class="btn" id="submit" type="submit">Sign in</button>
+<button class="auth-submit" id="submit" type="submit">Sign in</button>
 </form></div>
-<div id="signed-in" hidden><p id="account-email"></p><div class="row" style="margin-top:18px"><a class="btn" href="order.html">Start a project</a><button class="btn ghost" id="sign-out" type="button">Sign out</button></div></div>
-<p class="auth-msg" id="message" role="status"></p>
-</div></div></section></main>
-<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="auth.js" defer></script>
+<div id="verify-panel" class="signal-panel" hidden>
+<div id="verify-state" class="signal-art"><span class="signal-core"><span class="signal-envelope">✉</span></span><i class="orbit orbit-a"></i><i class="orbit orbit-b"></i><i class="signal-dot"></i></div>
+<h2 id="verify-title">Verify your email</h2><p class="verify-copy" id="verify-copy">Enter the 6-digit code we sent to</p><span class="verify-email" id="verify-email"></span>
+<div class="otp-cells" id="otp-cells" aria-label="Six digit verification code">
+<input aria-label="Digit 1" inputmode="numeric" autocomplete="one-time-code" maxlength="1"><input aria-label="Digit 2" inputmode="numeric" maxlength="1"><input aria-label="Digit 3" inputmode="numeric" maxlength="1"><input aria-label="Digit 4" inputmode="numeric" maxlength="1"><input aria-label="Digit 5" inputmode="numeric" maxlength="1"><input aria-label="Digit 6" inputmode="numeric" maxlength="1">
+</div><input id="verify-code" type="hidden">
+<p id="verify-error" class="verify-error" hidden></p>
+<div class="resend-row"><button id="resend" type="button" disabled><span id="resend-label">Resend code in 00:60</span></button><span> · </span><button id="change-email" type="button">Change email</button></div>
+</div>
+<div id="success-panel" class="signal-panel" hidden>
+<div class="success-mark">✓</div><h2>You're verified</h2><p class="verify-copy">Your email is confirmed. Your account is ready.</p>
+<button class="signal-action" id="back-to-signin" type="button" style="margin-top:24px">BACK TO SIGN IN</button>
+</div>
+<p class="auth-msg" id="message" role="status" aria-live="polite"></p>
+<p class="signal-foot">SECURE CONNECTION · THUNDER CREATIVE STUDIO</p>
+</div></section></main>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="auth.js?v=20261221-signal" defer></script>
 </body></html>
