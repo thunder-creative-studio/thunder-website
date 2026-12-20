@@ -11,7 +11,7 @@
     }
     const { data, error } = await window.sb.from("reviews")
       .select("id,display_name,rating,title,body,created_at")
-      .order("created_at", { ascending: false }).limit(100);
+      .order("created_at", { ascending: false });
     if (error) {
       list.innerHTML = '<p class="msg err">Could not load reviews. Please try again.</p>';
       return;
