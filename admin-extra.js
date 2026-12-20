@@ -32,7 +32,7 @@ async function loadServices(){
  $("#services-list").innerHTML=services.map(s=>'<div class="item"><div class="t"><b>'+esc(s.name)+'</b><small>'+esc(s.category)+' · '+(s.price==null?"Quote-based":esc(s.price)+" EGP")+' · '+(s.active?"Active":"Hidden")+'</small><small>'+esc(s.description)+'</small></div><div class="btns"><button class="btn ghost sm" data-sedit="'+s.id+'">Edit</button><button class="btn ghost sm danger" data-sdel="'+s.id+'">Delete</button></div></div>').join("")||'<p class="msg">No services yet.</p>';
 }
 $("#sf").addEventListener("submit",async e=>{
- e.preventDefault();const rec={name:$("#sname").value.trim(),description:$("#sdescription").value.trim(),category:$("#scategory").value,price:$("#sprice").value===""?null:Number($("#sprice").value),currency:"EGP",sort_order:Number($("#ssort").value)||0,active:$("#sactive").checked};
+ e.preventDefault();const rec={name:$("#sname").value.trim(),description:$("#sdescription").value.trim(),category:$("#scategory").value,price:$("#sprice").value===""?0:Number($("#sprice").value),currency:"EGP",sort_order:Number($("#ssort").value)||0,active:$("#sactive").checked};
  $("#ssave").disabled=true;say($("#smsg"),"Saving...");
  const q=editingService?sb.from("services").update(rec).eq("id",editingService):sb.from("services").insert(rec);
  const {error}=await q;
