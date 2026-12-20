@@ -121,14 +121,14 @@ if (form) {
   const confirmation = $("#confirmation");
   const closeConfirmation = () => { confirmation.classList.remove("open"); confirmation.hidden = true; document.body.style.overflow = ""; };
   $("#confirmation-close").addEventListener("click", closeConfirmation);
-  $("#confirmation-done").addEventListener("click", () => { closeConfirmation(); location.href = "index.html"; });
+  $("#confirmation-done").addEventListener("click", () => { closeConfirmation(); location.href = window.Thunder.route(""); });
   confirmation.addEventListener("click", e => { if (e.target === confirmation) closeConfirmation(); });
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const client = window.sb;
     if (!client) { $("#msg").textContent = "Account service is unavailable. Refresh and try again."; return; }
     const { data: { session } } = await client.auth.getSession();
-    if (!session) { location.href = "auth.html?next=order.html"; return; }
+    if (!session) { location.href = window.Thunder.route("auth/?next=order%2F"); return; }
     const grouped = {};
     new FormData(form).forEach((v, k) => { if (v) (grouped[k] = grouped[k] || []).push(v); });
     const service = (grouped.Service || ["Custom project"])[0];
