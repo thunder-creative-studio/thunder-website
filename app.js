@@ -72,7 +72,13 @@ if (form) {
 
   const svc = $("#svc"), extra = $("#extra");
   const render = () => {
-    extra.innerHTML = (FIELDS[svc.value] || []).map(([n, t, o]) => {
+    const questions = FIELDS[svc.value] || [
+      ["What do you need?", "t"],
+      ["Main goal", "r", ["Promote", "Inform", "Sell", "Build a brand", "Other"]],
+      ["Preferred style", "r", STYLE],
+      ["Do you have references or materials?", "t"]
+    ];
+    extra.innerHTML = questions.map(([n, t, o]) => {
       if (t === "t") return `<label class="f">${n}<input type="text" name="${n}"></label>`;
       if (t === "s") return `<label class="f">${n}<select name="${n}"><option value="">Choose</option>${o.map(x => `<option>${x}</option>`).join("")}</select></label>`;
       const type = t === "r" ? "radio" : "checkbox";
@@ -94,13 +100,15 @@ if (form) {
     const grouped = {};
     new FormData(form).forEach((v, k) => { if (v) (grouped[k] = grouped[k] || []).push(v); });
     const service = (grouped.Service || ["Custom project"])[0];
+    const selectedService = svc.options[svc.selectedIndex];
+    const serviceId = selectedService && selectedService.dataset.serviceId || null;
     const title = service + (grouped.Brand && grouped.Brand[0] ? " - " + grouped.Brand[0] : "");
     const description = Object.entries(grouped).map(([k, v]) => k + ": " + v.join(", ")).join("\n");
     const budget = (grouped.Budget || [""])[0] || null;
     const submit = form.querySelector("button[type=submit]");
     submit.disabled = true; $("#msg").textContent = "Sending your request...";
     const { data, error } = await client.from("orders").insert({
-      customer_id: session.user.id, order_type: "custom", title, description,
+      customer_id: session.user.id, order_type: "custom", service_id: serviceId, title, description,
       customer_budget: budget, status: "pending_review", payment_status: "unpaid"
     }).select("order_number").single();
     submit.disabled = false;
