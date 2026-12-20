@@ -30,14 +30,14 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 $("#reviews-visible").addEventListener("change",async()=>{
  const enabled=$("#reviews-visible").checked;
  const {error}=await sb.from("site_features").update({enabled,updated_at:new Date().toISOString()}).eq("feature_key","reviews_visible");
- $("#reviews-setting-msg").textContent=error?"Could not update the website setting.":"Website Reviews section "+(enabled?"shown.":"hidden.");
+ $("#reviews-setting-msg").textContent=error?"Could not update the website setting.":"Website Reviews section "+(enabled?"shown.":"hidden.");\n if(!error&&window.ThunderAdminLog)window.ThunderAdminLog(enabled?"publish":"hide","setting","reviews_visible","Reviews section "+(enabled?"shown":"hidden"));
  if(error)$("#reviews-visible").checked=!enabled;
 });
 $("#admin-review-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!user)return;
  const button=$("#admin-review-save");button.disabled=true;say("Saving...");
  const rec={display_name:$("#admin-review-name").value.trim(),rating:Number($("#admin-review-rating").value),title:$("#admin-review-title").value.trim(),body:$("#admin-review-body").value.trim(),updated_at:new Date().toISOString()};
- const result=editing?await sb.from("reviews").update(rec).eq("id",editing):await sb.from("reviews").insert({...rec,user_id:user.id});
+ const action=editing?"update":"create", entityId=editing||"new";\n const result=editing?await sb.from("reviews").update(rec).eq("id",editing):await sb.from("reviews").insert({...rec,user_id:user.id});
  button.disabled=false;
  if(result.error){say("Could not save review.");return}
  reset();say("Review saved.");await load();
@@ -45,8 +45,8 @@ $("#admin-review-form").addEventListener("submit",async e=>{
 $("#admin-review-cancel").addEventListener("click",reset);
 $("#admin-reviews-list").addEventListener("click",async e=>{
  const edit=e.target.closest("[data-admin-edit]"),del=e.target.closest("[data-admin-delete]");
- if(edit){const r=rows.find(x=>x.id===edit.dataset.adminEdit);if(!r)return;editing=r.id;$("#admin-review-name").value=r.display_name;$("#admin-review-rating").value=String(r.rating);$("#admin-review-title").value=r.title;$("#admin-review-body").value=r.body;$("#admin-review-heading").textContent="Edit review";$("#admin-review-save").textContent="Save changes";$("#admin-review-cancel").hidden=false;$("#admin-review-title").focus()}
- if(del){const r=rows.find(x=>x.id===del.dataset.adminDelete);if(!r||!confirm("Permanently delete this review?"))return;const {error}=await sb.from("reviews").delete().eq("id",r.id);if(error){say("Could not delete review.");return}say("Review deleted.");await load()}
+ if(edit){const r=rows.find(x=>x.id===edit.dataset.adminEdit);if(!r)return;editing=r.id;$("#review-editor").open=true;$("#admin-review-name").value=r.display_name;$("#admin-review-rating").value=String(r.rating);$("#admin-review-title").value=r.title;$("#admin-review-body").value=r.body;$("#admin-review-heading").textContent="Edit review";$("#admin-review-save").textContent="Save changes";$("#admin-review-cancel").hidden=false;$("#admin-review-title").focus()}
+ if(del){const r=rows.find(x=>x.id===del.dataset.adminDelete);if(!r||!confirm("Permanently delete this review?"))return;const {error}=await sb.from("reviews").delete().eq("id",r.id);if(error){say("Could not delete review.");return}if(window.ThunderAdminLog)window.ThunderAdminLog("delete","review",r.id,r.title);say("Review deleted.");await load()}
 });
 sb.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")init()});
 init();
