@@ -7,11 +7,11 @@ const say=(el,t,kind)=>{el.textContent=t;el.className="msg"+(kind?" "+kind:"")};
 let services=[],editingService=null,orders=[],activeOrder=null;
 const tabs=[...document.querySelectorAll("[data-tab]")];
 function showTab(id){
- ["overview-panel","projects-panel","services-panel","orders-panel","reviews-panel"].forEach(x=>$("#"+x).hidden=x!==id);
+ ["overview-panel","projects-panel","services-panel","orders-panel","reviews-panel","customers-panel","analytics-panel","activity-panel"].forEach(x=>$("#"+x).hidden=x!==id);
  tabs.forEach(b=>b.className=b.dataset.tab===id?"btn":"btn ghost");
  if(id==="overview-panel")window.dispatchEvent(new Event("admin:dashboard"));
  if(id==="services-panel")loadServices();
- if(id==="orders-panel")loadOrders();
+ if(id==="orders-panel")loadOrders();\n window.dispatchEvent(new CustomEvent("admin:tab",{detail:{id}}));
 }
 tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 document.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.goTab)));
@@ -54,18 +54,26 @@ $("#services-list").addEventListener("click",async e=>{
  if(b.dataset.sdel){
   const s=services.find(x=>x.id===b.dataset.sdel);if(!s||!confirm('Delete "'+s.name+'"?'))return;
   const {error}=await sb.from("services").delete().eq("id",s.id);
-  if(error){say($("#smsg"),"Could not delete this service.","err");return}loadServices();
+  if(error){say($("#smsg"),"Could not delete this service.","err");return}if(window.ThunderAdminLog)window.ThunderAdminLog("delete","service",s.id,s.name);loadServices();
  }
 });
 async function loadOrders(){
  $("#orders-list").innerHTML='<p class="msg">Loading orders...</p>';
- const {data,error}=await sb.from("orders").select("id,order_number,title,status,customer_budget,total_amount,created_at,customer_id").order("created_at",{ascending:false});
+ const {data,error}=await sb.from("orders").select("id,order_number,title,status,customer_budget,total_amount,payment_status,created_at,customer_id").order("created_at",{ascending:false}).limit(5000);
  if(error){$("#orders-list").innerHTML='<p class="msg err">Could not load orders.</p>';return}
  orders=data||[];
  const ids=[...new Set(orders.map(o=>o.customer_id).filter(Boolean))];let profiles=[];
  if(ids.length){const p=await sb.from("customer_profiles").select("user_id,email,full_name").in("user_id",ids);if(!p.error)profiles=p.data||[]}
- const byId=Object.fromEntries(profiles.map(p=>[p.user_id,p]));
- $("#orders-list").innerHTML=orders.map(o=>{const p=byId[o.customer_id]||{};return '<button type="button" class="item admin-order-row" data-review-order="'+esc(o.id)+'"><span class="t"><b>'+esc(o.order_number)+' · '+esc(o.title||"Project request")+'</b><small>'+esc(p.full_name||"Customer")+' · '+esc(o.status.replaceAll("_"," "))+' · '+new Date(o.created_at).toLocaleDateString()+'</small></span><span class="btn ghost sm">Review →</span></button>'}).join("")||'<p class="msg">No customer requests yet.</p>';
+ window._thunderOrderProfiles=Object.fromEntries(profiles.map(p=>[p.user_id,p]));
+ renderOrders();
+}
+function renderOrders(){
+ const byId=window._thunderOrderProfiles||{};
+ const term=($("#order-search").value||"").toLowerCase(),status=$("#order-status-filter").value;
+ const filtered=orders.filter(o=>{const p=byId[o.customer_id]||{};return (status==="all"||o.status===status)&&[o.order_number,o.title,p.full_name,p.email].some(v=>String(v||"").toLowerCase().includes(term))});
+ $("#orders-list").innerHTML=filtered.map(o=>{const p=byId[o.customer_id]||{};return '<div class="item order-item"><input class="order-select" type="checkbox" value="'+esc(o.id)+'" aria-label="Select order"><button type="button" class="admin-order-row" data-review-order="'+esc(o.id)+'"><span class="t"><b>'+esc(o.order_number)+' · '+esc(o.title||"Project request")+'</b><small>'+esc(p.full_name||"Customer")+' · '+esc(o.status.replaceAll("_"," "))+' · '+new Date(o.created_at).toLocaleDateString()+'</small></span><span class="btn ghost sm">Open →</span></button></div>'}).join("")||'<p class="msg">No matching orders.</p>';
+ $("#orders-selected-count").textContent=$("#orders-list").querySelectorAll(".order-select:checked").length+" selected";
+ $("#orders-select-all").checked=false;
 }
 
 function showOrderList(){activeOrder=null;$("#orders-list-view").hidden=false;$("#order-detail-view").hidden=true}
@@ -83,9 +91,15 @@ async function reviewOrder(id){
  $("#status").value=o.status;$("#total").value=o.total_amount??"";$("#review-msg").textContent="";
 }
 $("#orders-list").addEventListener("click",e=>{const b=e.target.closest("[data-review-order]");if(b)reviewOrder(b.dataset.reviewOrder)});
+$("#order-search").addEventListener("input",renderOrders);
+$("#order-status-filter").addEventListener("change",renderOrders);
+$("#orders-select-all").addEventListener("change",()=>{$("#orders-list").querySelectorAll(".order-select").forEach(x=>x.checked=$("#orders-select-all").checked);$("#orders-selected-count").textContent=$("#orders-list").querySelectorAll(".order-select:checked").length+" selected"});
+$("#orders-list").addEventListener("change",e=>{if(e.target.matches(".order-select"))$("#orders-selected-count").textContent=$("#orders-list").querySelectorAll(".order-select:checked").length+" selected"});
+$("#orders-export").addEventListener("click",()=>{const rows=orders.map(o=>({order_number:o.order_number,title:o.title,status:o.status,payment_status:o.payment_status,total_amount:o.total_amount,created_at:o.created_at,customer:(window._thunderOrderProfiles||{})[o.customer_id]?.full_name||""}));const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=[Object.keys(rows[0]||{}).map(q).join(","),...rows.map(r=>Object.values(r).map(q).join(","))].join("\r\n");const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="thunder-orders.csv";a.click();URL.revokeObjectURL(a.href);if(window.ThunderAdminLog)window.ThunderAdminLog("export","order",null,"Exported orders")});
+$("#orders-bulk-apply").addEventListener("click",async()=>{const ids=[...$("#orders-list").querySelectorAll(".order-select:checked")].map(x=>x.value),status=$("#bulk-order-status").value;if(!ids.length||!status){alert("Select orders and a new status first.");return}if(!confirm("Update "+ids.length+" selected orders?"))return;const {error}=await sb.from("orders").update({status}).in("id",ids);if(error){alert("Could not update selected orders.");return}if(window.ThunderAdminLog)window.ThunderAdminLog("update","order",null,"Bulk updated "+ids.length+" orders to "+status);$("#bulk-order-status").value="";loadOrders()});
 $("#back-orders").addEventListener("click",showOrderList);
-$("#review-form").addEventListener("submit",async e=>{e.preventDefault();if(!activeOrder)return;$("#save-order").disabled=true;$("#review-msg").textContent="Saving...";const raw=$("#total").value;const {error}=await sb.from("orders").update({status:$("#status").value,total_amount:raw===""?null:Number(raw)}).eq("id",activeOrder.id);$("#save-order").disabled=false;if(error){$("#review-msg").textContent="Could not update order.";return}$("#review-msg").textContent="Order updated.";const id=activeOrder.id;await reviewOrder(id);loadOrders()});
-$("#delete-order").addEventListener("click",async()=>{if(!activeOrder||!confirm("Permanently delete order "+activeOrder.order_number+"?"))return;const {error}=await sb.from("orders").delete().eq("id",activeOrder.id);if(error){$("#review-msg").textContent="Could not delete order.";return}showOrderList();loadOrders()});
+$("#review-form").addEventListener("submit",async e=>{e.preventDefault();if(!activeOrder)return;$("#save-order").disabled=true;$("#review-msg").textContent="Saving...";const raw=$("#total").value;const {error}=await sb.from("orders").update({status:$("#status").value,total_amount:raw===""?null:Number(raw)}).eq("id",activeOrder.id);$("#save-order").disabled=false;if(error){$("#review-msg").textContent="Could not update order.";return}if(window.ThunderAdminLog)window.ThunderAdminLog("update","order",activeOrder.id,"Updated "+activeOrder.order_number+" status to "+$("#status").value);$("#review-msg").textContent="Order updated.";const id=activeOrder.id;await reviewOrder(id);loadOrders()});
+$("#delete-order").addEventListener("click",async()=>{if(!activeOrder||!confirm("Permanently delete order "+activeOrder.order_number+"?"))return;const {error}=await sb.from("orders").delete().eq("id",activeOrder.id);if(error){$("#review-msg").textContent="Could not delete order.";return}if(window.ThunderAdminLog)window.ThunderAdminLog("delete","order",activeOrder.id,"Deleted "+activeOrder.order_number);showOrderList();loadOrders()});
 
 adminCheck().then(ok=>{if(ok)showTab("overview-panel")});
 })();
