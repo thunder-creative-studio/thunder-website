@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 if(!$("#customer-review-form"))return;
 const sb=window.sb;
 if(!sb)return;
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = window.Thunder.escapeHtml;
 let user=null,editing=null,rows=[];
 const say=t=>$("#customer-review-msg").textContent=t;
 function reset(){editing=null;$("#customer-review-form").reset();$("#review-rating").value="5";$("#review-save").textContent="Publish review";$("#review-cancel").hidden=true}
