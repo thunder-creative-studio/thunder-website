@@ -30,14 +30,16 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 $("#reviews-visible").addEventListener("change",async()=>{
  const enabled=$("#reviews-visible").checked;
  const {error}=await sb.from("site_features").update({enabled,updated_at:new Date().toISOString()}).eq("feature_key","reviews_visible");
- $("#reviews-setting-msg").textContent=error?"Could not update the website setting.":"Website Reviews section "+(enabled?"shown.":"hidden.");\n if(!error&&window.ThunderAdminLog)window.ThunderAdminLog(enabled?"publish":"hide","setting","reviews_visible","Reviews section "+(enabled?"shown":"hidden"));
+ $("#reviews-setting-msg").textContent=error?"Could not update the website setting.":"Website Reviews section "+(enabled?"shown.":"hidden.");
+ if(!error&&window.ThunderAdminLog)window.ThunderAdminLog(enabled?"publish":"hide","setting","reviews_visible","Reviews section "+(enabled?"shown":"hidden"));
  if(error)$("#reviews-visible").checked=!enabled;
 });
 $("#admin-review-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!user)return;
  const button=$("#admin-review-save");button.disabled=true;say("Saving...");
  const rec={display_name:$("#admin-review-name").value.trim(),rating:Number($("#admin-review-rating").value),title:$("#admin-review-title").value.trim(),body:$("#admin-review-body").value.trim(),updated_at:new Date().toISOString()};
- const action=editing?"update":"create", entityId=editing||"new";\n const result=editing?await sb.from("reviews").update(rec).eq("id",editing):await sb.from("reviews").insert({...rec,user_id:user.id});
+ const action=editing?"update":"create", entityId=editing||"new";
+ const result=editing?await sb.from("reviews").update(rec).eq("id",editing):await sb.from("reviews").insert({...rec,user_id:user.id});
  button.disabled=false;
  if(result.error){say("Could not save review.");return}
  reset();say("Review saved.");await load();
