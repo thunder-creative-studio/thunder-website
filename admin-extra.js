@@ -17,6 +17,7 @@ function showTab(id){
 tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 document.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>{showTab(b.dataset.goTab);if(b.dataset.openEditor==="project")$("#project-editor").open=true;if(b.dataset.openEditor==="service")$("#service-editor").open=true;}));
 async function adminCheck(){
+ if(localStorage.getItem("thunderRecoveryPending")==="1"){await sb.auth.signOut();localStorage.removeItem("thunderRecoveryPending");location.replace(window.Thunder.route("auth/"));return false;}
  const {data:{session}}=await sb.auth.getSession();
  if(!session)return false
  const {data,error}=await sb.rpc("is_admin");
