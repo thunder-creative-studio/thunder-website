@@ -15,9 +15,9 @@ function showTab(id){
 tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 async function adminCheck(){
  const {data:{session}}=await sb.auth.getSession();
- if(!session){location.replace("admin.html");return false}
+ if(!session)return false
  const {data,error}=await sb.rpc("is_admin");
- if(error||data!==true){location.replace("auth.html");return false}
+ if(error||data!==true)return false
  return true;
 }
 function resetService(){
