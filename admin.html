@@ -79,7 +79,7 @@
   <p class="msg" id="dash-message" role="status"></p>
 </div>
 <div id="projects-panel" hidden>
-  <form id="pf" class="box">
+  <details id="project-editor" class="admin-collapsible"><summary>Add a project</summary><form id="pf" class="box">
     <h3 id="ftitle">Add project</h3>
     <label>Name<input type="text" id="name" required maxlength="80"></label>
     <label>Short description (e.g. Restaurant campaign)<input type="text" id="info" maxlength="80"></label>
@@ -90,11 +90,11 @@
     <img id="prev" class="prev" alt="" hidden>
     <div class="row"><button class="btn" type="submit" id="save">Save</button><button class="btn ghost" type="button" id="cancel" hidden>Cancel edit</button></div>
     <p class="msg" id="pmsg"></p>
-  </form>
-  <div class="list" id="list"></div></div>
+  </form></details>
+  <div class="toolbar"><input id="project-search" type="search" placeholder="Search projects..."><select id="project-filter"><option value="all">All projects</option><option value="real">Real projects</option><option value="concept">Concepts</option></select></div><div class="list" id="list"></div></div>
 
 <div id="services-panel" hidden>
-  <form id="sf" class="box">
+  <details id="service-editor" class="admin-collapsible"><summary>Add a service</summary><form id="sf" class="box">
     <h3 id="stitle">Add service</h3>
     <label>Service name<input id="sname" type="text" required maxlength="100"></label>
     <label>Description<input id="sdescription" type="text" maxlength="500"></label>
@@ -104,8 +104,8 @@
     <label class="chk"><input id="sactive" type="checkbox" checked> Active (visible to customers)</label>
     <div class="row"><button class="btn" type="submit" id="ssave">Save service</button><button class="btn ghost" type="button" id="scancel" hidden>Cancel edit</button></div>
     <p class="msg" id="smsg"></p>
-  </form>
-  <div class="list" id="services-list"></div>
+  </form></details>
+  <div class="toolbar"><input id="service-search" type="search" placeholder="Search services..."><select id="service-filter"><option value="all">All services</option><option value="active">Active</option><option value="hidden">Hidden</option></select></div><div class="list" id="services-list"></div>
 </div>
 <div id="orders-panel" hidden>
   <p class="msg">Customer project requests and their current status.</p>
@@ -141,7 +141,7 @@
     <article class="dashboard-stat"><span>Average paid order</span><strong id="analytics-average">—</strong><small>Average order value</small></article>
     <article class="dashboard-stat"><span>New customers</span><strong id="analytics-customers">—</strong><small>Joined in period</small></article>
   </div>
-  <section class="dashboard-card"><div class="dashboard-card-head"><h3>Orders over time</h3><span class="dashboard-muted">Selected period</span></div><div id="analytics-chart" class="dashboard-chart"></div></section>
+  <section class="dashboard-card"><div class="dashboard-card-head"><h3>Orders over time</h3><span class="dashboard-muted">Selected period</span></div><div id="analytics-chart" class="dashboard-chart"></div></section><p class="msg" id="analytics-message"></p>
   <section class="dashboard-card"><h3>Payment summary</h3><div id="analytics-payments" class="dashboard-list"></div></section>
 </div>
 <div id="activity-panel" hidden>
