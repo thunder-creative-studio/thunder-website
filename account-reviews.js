@@ -1,8 +1,8 @@
 (function(){
-const $=s=>document.querySelector(s),cfg=window.SITE_CONFIG||{};
-if(!$("#customer-review-form")||!window.supabase||!cfg.SUPABASE_URL)return;
+const $=s=>document.querySelector(s);
+if(!$("#customer-review-form"))return;
 const sb=window.sb;
- if(!sb)return;
+if(!sb)return;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let user=null,editing=null,rows=[];
 const say=t=>$("#customer-review-msg").textContent=t;
