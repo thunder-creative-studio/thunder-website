@@ -49,7 +49,7 @@ $("#sf").addEventListener("submit",async e=>{
 $("#services-list").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.sedit){
-  const s=services.find(x=>x.id===b.dataset.sedit);if(!s)return;editingService=s.id;
+  const s=services.find(x=>x.id===b.dataset.sedit);if(!s)return;editingService=s.id;$("#service-editor").open=true;
   $("#sname").value=s.name;$("#sdescription").value=s.description||"";$("#scategory").value=s.category||"other";$("#sprice").value=s.price??"";$("#ssort").value=s.sort_order||0;$("#sactive").checked=s.active;
   $("#stitle").textContent="Edit service";$("#ssave").textContent="Update service";$("#scancel").hidden=false;scrollTo({top:0,behavior:"smooth"});
  }
