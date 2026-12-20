@@ -92,6 +92,11 @@ if (form) {
   const pre = new URLSearchParams(location.search).get("service");
   if (pre && FIELDS[pre]) { svc.value = pre; render(); }
 
+  const confirmation = $("#confirmation");
+  const closeConfirmation = () => { confirmation.classList.remove("open"); confirmation.hidden = true; document.body.style.overflow = ""; };
+  $("#confirmation-close").addEventListener("click", closeConfirmation);
+  $("#confirmation-done").addEventListener("click", () => { closeConfirmation(); location.href = "index.html"; });
+  confirmation.addEventListener("click", e => { if (e.target === confirmation) closeConfirmation(); });
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const client = window.sb;
@@ -115,6 +120,11 @@ if (form) {
     submit.disabled = false;
     if (error) { $("#msg").textContent = "Unable to send the request. Please try again."; return; }
     form.reset(); extra.innerHTML = "";
-    $("#msg").textContent = "Request sent successfully. Reference: " + data.order_number + ".";
+    $("#msg").textContent = "Request sent successfully.";
+    $("#confirmation-reference").textContent = data.order_number || "Saved";
+    confirmation.hidden = false;
+    confirmation.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("#confirmation-close").focus();
   });
 }
