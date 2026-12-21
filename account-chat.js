@@ -84,8 +84,11 @@
     chatEnded = state?.status === "archived";
     const endButton = $(".thunder-chat-end");
     if(endButton){endButton.disabled=chatEnded;endButton.textContent=chatEnded?"Chat ended":"End chat";}
-    form.hidden = chatEnded;
-    if(chatEnded) status.textContent = "This chat has ended. Send a new message to reopen it.";
+    form.hidden = false;
+    const messageField=form.elements.body;
+    const sendButton=form.querySelector('button[type="submit"]');
+    if(chatEnded){status.textContent = "This chat has ended. Send a message to start a new conversation.";messageField.placeholder="Send a message to reopen the chat…";sendButton.textContent="↻";sendButton.setAttribute("aria-label","Start new chat");}
+    else{messageField.placeholder="Write a message…";sendButton.textContent="➤";sendButton.setAttribute("aria-label","Send message");}
     if(!panel.hidden && state?.last_admin_at) localStorage.setItem(seenKey(),state.last_admin_at);
     updateUnread(state?.last_admin_at);
   }
