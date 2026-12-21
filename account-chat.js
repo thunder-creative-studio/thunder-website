@@ -40,7 +40,10 @@
   const form = $("#thunder-chat-reply");
   const status = $(".thunder-chat-status");
   let session = null;
-  let poll = null;\n  let liveChannel = null;\n  let liveUserId = null;\n  let liveTimer = null;
+  let poll = null;
+  let liveChannel = null;
+  let liveUserId = null;
+  let liveTimer = null;
   let sending = false;
   let chatEnded = false;
   const unreadDot = launcher.querySelector(".thunder-chat-unread");
@@ -97,23 +100,29 @@
     const { data: { session: current } } = await sb.auth.getSession();
     session = current;
     if (!session) {
-      clearInterval(poll);
-      poll = null;
-      launcher.remove();
-      panel.remove();
-      return;
+      clearInterval(poll);poll=null;
+      if(liveChannel){sb.removeChannel(liveChannel);liveChannel=null;liveUserId=null;}
+      launcher.remove();panel.remove();return;
     }
     const { data: isAdmin, error } = await sb.rpc("is_admin");
     if (!error && isAdmin === true) {
-      clearInterval(poll);
-      poll = null;
-      launcher.remove();
-      panel.remove();
-      return;
+      clearInterval(poll);poll=null;
+      if(liveChannel){sb.removeChannel(liveChannel);liveChannel=null;liveUserId=null;}
+      launcher.remove();panel.remove();return;
     }
     if (!launcher.isConnected) document.body.append(launcher, panel);
+    if(!liveChannel || liveUserId!==session.user.id){
+      if(liveChannel)sb.removeChannel(liveChannel);
+      liveUserId=session.user.id;
+      liveChannel=sb.channel("customer-chat-live-"+liveUserId)
+        .on("postgres_changes",{event:"*",schema:"public",table:"contact_messages",filter:"user_id=eq."+liveUserId},()=>{
+          clearTimeout(liveTimer);
+          liveTimer=setTimeout(()=>{if(session)refresh();},200);
+        })
+        .subscribe();
+    }
     await refresh();
-    if (!poll) poll = setInterval(() => { if (session) refresh(); }, 10000);
+    if (!poll) poll = setInterval(() => { if (session) refresh(); }, 30000);
   }
 
   launcher.addEventListener("click", async () => {
