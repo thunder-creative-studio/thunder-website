@@ -215,7 +215,7 @@
 <script src="../admin-extra.js?v=20261221-project-details-dedupe" defer></script>
 <script src="../admin-reviews.js?v=20261221-livechat" defer></script>
 <script src="../admin-workspace.js?v=20261221-livechat" defer></script>
-<script src="../admin-messages.js?v=20261221-chat-end-unread" defer></script>
+<script src="../admin-messages.js?v=20261221-chat-realtime" defer></script>
 <script src="../admin-team.js?v=20261221-team" defer></script>
 <script src="../site-ui.js?v=20261221-account-chat" defer></script>
 <script>
@@ -228,6 +228,6 @@
  if(search)search.addEventListener("input",()=>{const active=[...document.querySelectorAll("#panel>div[id$='-panel']")].find(el=>!el.hidden);if(!active)return;const term=search.value.trim().toLowerCase();const rows=active.querySelectorAll(".item,.dashboard-card,.dashboard-stat,.customer-row,.admin-review-row,.activity-row,.dashboard-row");rows.forEach(row=>{row.hidden=!!term&&!row.textContent.toLowerCase().includes(term);});});
 })();
 </script>
-<script src="../account-chat.js?v=20261221-chat-end-unread" defer></script>
+<script src="../account-chat.js?v=20261221-chat-realtime" defer></script>
 </body>
 </html>
