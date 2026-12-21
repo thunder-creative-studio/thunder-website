@@ -37,6 +37,7 @@
    requests.innerHTML=(reqRes.data||[]).map(r=>'<article class="request-row" data-request="'+esc(r.id)+'"><b>'+esc(r.title)+'</b><small> · '+esc(r.status.replaceAll("_"," "))+'</small><p>'+esc(r.instructions||"")+'</p>'+(r.status==="awaiting_admin"?'<button class="btn sm" type="button" data-build>Build customer form</button>':"")+'</article>').join("")||'<p class="tool-status">No custom requests yet.</p>';
    requests.querySelectorAll("[data-build]").forEach(btn=>btn.addEventListener("click",()=>openBuilder(btn.closest("[data-request]").dataset.request,reqRes.data.find(x=>x.id===btn.closest("[data-request]").dataset.request))));
   }
+  panel.refresh=refresh;
   panel.querySelector("[data-ban]").addEventListener("click",async()=>{
    const scope=panel.querySelector("[data-scope]").value,d=duration.value;let expires=null;
    if(d==="custom"){const raw=panel.querySelector("[data-expiry]").value;if(!raw){alert("Choose an end date and time.");return;}expires=new Date(raw).toISOString();if(new Date(expires)<=new Date()){alert("The end time must be in the future.");return;}}
@@ -79,4 +80,5 @@
  const observer=new MutationObserver(()=>host.querySelectorAll(".customer-row[data-customer-id]").forEach(build));
  observer.observe(host,{childList:true,subtree:true});host.querySelectorAll(".customer-row[data-customer-id]").forEach(build);
  window.addEventListener("admin:tab",e=>{if(e.detail?.id==="customers-panel")host.querySelectorAll(".customer-row[data-customer-id]").forEach(build)});
+ setInterval(()=>host.querySelectorAll(".customer-tools").forEach(panel=>panel.refresh?.()),10000);
 })();
