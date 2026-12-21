@@ -17,63 +17,55 @@
   }
 
 
-  // Floating website chat
+  // Account-only live chat. The signed-in Supabase account identifies the customer.
   (function(){
     if(location.pathname.startsWith("/admin/")||document.getElementById("thunder-chat-launcher"))return;
-    const styleVersion="20261221-livechat";
     const launcher=document.createElement("button");
-    launcher.id="thunder-chat-launcher";launcher.type="button";launcher.setAttribute("aria-label","Open chat");launcher.innerHTML='<span class="thunder-chat-launch-icon">✦</span><span>Chat with us</span>';
+    launcher.id="thunder-chat-launcher";launcher.type="button";launcher.setAttribute("aria-label","Open chat");launcher.setAttribute("aria-expanded","false");
+    launcher.innerHTML='<span class="thunder-chat-launch-icon">✦</span><span>Chat</span>';
     const panel=document.createElement("section");panel.id="thunder-chat-panel";panel.className="thunder-chat-panel";panel.hidden=true;panel.setAttribute("aria-label","Website chat");
-    panel.innerHTML='<header class="thunder-chat-head"><div><b>Let’s talk</b><small>Continue your conversation here</small></div><button type="button" class="thunder-chat-close" aria-label="Close chat">×</button></header><div class="thunder-chat-content"><div class="thunder-chat-intro">Have a question? Send us a message and continue the conversation here.</div><div class="thunder-chat-thread" id="thunder-chat-thread"></div><form id="thunder-chat-start" class="thunder-chat-form"><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label><label>Subject<input name="subject" required maxlength="120" placeholder="What is this about?"></label><label>Message<textarea name="message" required minlength="2" maxlength="5000" rows="3" placeholder="Type your message..."></textarea></label><button class="btn" type="submit">Start chat</button><p class="thunder-chat-status" role="status"></p></form><form id="thunder-chat-reply" class="thunder-chat-reply" hidden><textarea name="body" required maxlength="5000" rows="2" placeholder="Write a message..."></textarea><button class="btn" type="submit" aria-label="Send message">➤</button></form></div>';
-    document.body.append(launcher,panel);
-    const $=s=>panel.querySelector(s),start=$("#thunder-chat-start"),reply=$("#thunder-chat-reply"),thread=$("#thunder-chat-thread"),status=panel.querySelector(".thunder-chat-status");
-    const key="thunder_live_chat_token_v1";
-    let token=localStorage.getItem(key)||"",busy=false;
-    const sb=()=>window.sb?.from?window.sb:(window.SITE_CONFIG&&window.supabase?.createClient?(window.sb=window.supabase.createClient(window.SITE_CONFIG.SUPABASE_URL,window.SITE_CONFIG.SUPABASE_ANON_KEY)):null);
+    panel.innerHTML='<header class="thunder-chat-head"><div><b>Chat with Thunder</b><small>We usually reply as soon as possible</small></div><button type="button" class="thunder-chat-close" aria-label="Close chat">×</button></header><div class="thunder-chat-content"><div class="thunder-chat-thread" id="thunder-chat-thread"><p class="thunder-chat-empty">Loading your conversation…</p></div><form id="thunder-chat-reply" class="thunder-chat-reply"><textarea name="body" required maxlength="5000" rows="2" placeholder="Write a message…" aria-label="Your message"></textarea><button class="btn" type="submit" aria-label="Send message">➤</button></form><p class="thunder-chat-status" role="status" aria-live="polite"></p></div>';
+    const $=s=>panel.querySelector(s),thread=$("#thunder-chat-thread"),reply=$("#thunder-chat-reply"),status=panel.querySelector(".thunder-chat-status");
     const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const setStatus=t=>{status.textContent=t;};
+    let client=window.sb||null,session=null,isAdmin=false,busy=false,poll=null;
+    const setStatus=t=>{status.textContent=t||"";};
     function draw(rows){
-      thread.innerHTML=(rows||[]).map(m=>'<div class="thunder-chat-bubble '+(m.sender==="admin"?"staff":"visitor")+'"><small>'+(m.sender==="admin"?"Our team":"You")+'</small><p>'+escape(m.body)+'</p><time>'+new Date(m.created_at).toLocaleString()+'</time></div>').join("");
+      if(!rows?.length){thread.innerHTML='<p class="thunder-chat-empty">Send us a message to start your conversation.</p>';return;}
+      thread.innerHTML=rows.map(m=>'<div class="thunder-chat-bubble '+(m.sender==="admin"?"staff":"visitor")+'"><small>'+(m.sender==="admin"?"Thunder team":"You")+'</small><p>'+escape(m.body)+'</p><time>'+new Date(m.created_at).toLocaleString()+'</time></div>').join("");
       thread.scrollTop=thread.scrollHeight;
     }
     async function refresh(){
-      if(!token)return;
-      const client=sb();if(!client)return;
-      const {data,error}=await client.rpc("get_contact_chat",{p_token:token});
-      if(error){console.warn("Chat refresh failed",error);return;}
+      if(!session||!client)return;
+      const {data,error}=await client.rpc("get_contact_chat");
+      if(error){console.warn("Chat refresh failed",error);setStatus("Couldn't load the chat. Please refresh the page.");return;}
       draw(data||[]);
     }
-    async function loadConversation(){
-      if(!token){start.hidden=false;reply.hidden=true;thread.innerHTML="";return;}
-      const client=sb();if(!client){setStatus("Chat is temporarily unavailable.");return;}
-      const {data,error}=await client.rpc("get_contact_chat",{p_token:token});
-      if(error){localStorage.removeItem(key);token="";start.hidden=false;reply.hidden=true;setStatus("Start a new conversation.");return;}
-      start.hidden=true;reply.hidden=false;draw(data||[]);
+    async function syncAccess(){
+      if(!client?.auth){launcher.remove();panel.remove();return;}
+      const {data:{session:current}}=await client.auth.getSession();
+      session=current;
+      if(!session){clearInterval(poll);poll=null;panel.hidden=true;launcher.hidden=true;return;}
+      const {data:admin,error}=await client.rpc("is_admin");
+      isAdmin=!error&&admin===true;
+      if(isAdmin){clearInterval(poll);poll=null;panel.remove();launcher.remove();return;}
+      if(!launcher.isConnected)document.body.append(launcher,panel);
+      launcher.hidden=false;
+      await refresh();
+      if(!poll)poll=setInterval(()=>{if(session&&!panel.hidden)refresh();},12000);
     }
-    launcher.addEventListener("click",()=>{panel.hidden=!panel.hidden;if(!panel.hidden){loadConversation();launcher.setAttribute("aria-expanded","true");}else launcher.setAttribute("aria-expanded","false");});
+    launcher.addEventListener("click",async()=>{panel.hidden=!panel.hidden;launcher.setAttribute("aria-expanded",String(!panel.hidden));if(!panel.hidden){await refresh();reply.elements.body.focus();}});
     $(".thunder-chat-close").addEventListener("click",()=>{panel.hidden=true;launcher.setAttribute("aria-expanded","false");});
-    start.addEventListener("submit",async e=>{
-      e.preventDefault();if(busy||!start.reportValidity())return;
-      const client=sb();if(!client){setStatus("Chat is unavailable. Please try again later.");return;}
-      const f=new FormData(start);const newToken=crypto.randomUUID();
-      const record={name:String(f.get("name")).trim(),email:String(f.get("email")).trim().toLowerCase(),subject:String(f.get("subject")).trim(),message:String(f.get("message")).trim(),conversation_token:newToken};
-      busy=true;const button=start.querySelector("button[type=submit]");button.disabled=true;button.textContent="Sending...";
-      const {error}=await client.from("contact_messages").insert(record);
-      busy=false;button.disabled=false;button.textContent="Start chat";
-      if(error){console.error("Chat start failed",error);setStatus("Couldn't send your message. Please try again.");return;}
-      token=newToken;localStorage.setItem(key,token);setStatus("");await loadConversation();
-    });
     reply.addEventListener("submit",async e=>{
-      e.preventDefault();if(busy||!reply.reportValidity())return;
-      const client=sb();if(!client)return;
-      const field=reply.elements.body;const body=field.value.trim();if(!body)return;
+      e.preventDefault();if(busy||!session)return;
+      const field=reply.elements.body,body=field.value.trim();if(!body)return;
       busy=true;const button=reply.querySelector("button");button.disabled=true;
-      const {error}=await client.rpc("send_contact_chat_message",{p_token:token,p_body:body});
+      const {error}=await client.rpc("send_contact_chat_message",{p_body:body});
       busy=false;button.disabled=false;
-      if(error){setStatus("Message not sent. Please try again.");return;}
+      if(error){console.error("Chat send failed",error);setStatus("Message not sent. Please try again.");return;}
       field.value="";setStatus("");await refresh();
     });
-    if(token)setInterval(()=>{if(!panel.hidden)refresh();},12000);
+    syncAccess();
+    client?.auth?.onAuthStateChange(()=>setTimeout(syncAccess,0));
   })();
 
   const hero = document.getElementById("hero");
