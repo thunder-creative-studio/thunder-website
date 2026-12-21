@@ -46,7 +46,7 @@
   $("#messages-search").addEventListener("input",render);
   $("#messages-filter").addEventListener("change",render);
   $("#messages-refresh").addEventListener("click",load);
-  document.addEventListener("admin:messages",load);
+  window.addEventListener("admin:messages",load);
   async function refreshBadge(){
     const {data:{session}}=await sb.auth.getSession();
     if(!session)return;
