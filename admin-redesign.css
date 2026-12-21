@@ -19,7 +19,7 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 #panel>.admin-tabs button{width:100%;min-width:0;text-align:left;justify-content:flex-start;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--admin-muted);font:650 .9rem var(--sans);box-shadow:none}
 #panel>.admin-tabs button:hover{background:var(--admin-panel-2);color:var(--admin-text)}
 #panel>.admin-tabs button.btn:not(.ghost){background:var(--admin-pink-soft);border-color:rgba(45,180,255,.28);color:#7BD2FF}
-#panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#team-panel{grid-area:content;min-width:0;width:100%;padding:0}
+#panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#custom-orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#team-panel{grid-area:content;min-width:0;width:100%;padding:0}
 #panel h3{font:750 1.1rem/1.35 var(--sans);letter-spacing:-.02em;text-transform:none;margin:0}
 #panel .tag{color:#7BD2FF;font-size:.7rem;letter-spacing:.12em}
 #panel .msg,#panel .dashboard-muted{color:var(--admin-muted);font-size:.84rem;line-height:1.5}
