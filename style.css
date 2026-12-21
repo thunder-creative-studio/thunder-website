@@ -919,3 +919,17 @@ body.project-modal-open{overflow:hidden}
 
 /* Keep the customer chat launcher floating above page content. */
 #thunder-chat-launcher{position:fixed!important;right:14px;bottom:14px;z-index:120}
+
+
+/* Custom order forms inside the restored floating chat. */
+.thunder-chat-bubble:has(.chat-custom-order){max-width:96%;width:min(100%,340px)}
+.chat-custom-order{display:grid;gap:10px;padding:12px;border:1px solid #38516C;border-radius:12px;background:#0D2036;color:#F4F7FC}
+.chat-custom-order-head{display:grid;gap:5px}.chat-custom-order-head small{color:#73C9FF;font-size:.66rem;letter-spacing:.08em}
+.chat-custom-order-head b{font-size:.94rem;color:#fff}.chat-custom-order>p{font-size:.78rem;color:#AAB8CB;line-height:1.5}
+.chat-form-section{display:grid;gap:8px;margin:5px 0;padding:10px;border:1px solid #30445F;border-radius:9px;background:#10243A}
+.chat-form-section h4{margin:0;color:#fff;font-size:.85rem}.chat-form-section p{margin:0;color:#AAB8CB;font-size:.72rem}
+.chat-form-question{display:grid;gap:5px;margin:8px 0;color:#DCE7F4;font-size:.73rem;font-weight:700}
+.chat-form-question em{color:#73C9FF;font-style:normal}
+.chat-custom-form input,.chat-custom-form select,.chat-custom-form textarea{width:100%;min-width:0;padding:9px;border:1px solid #30445F;border-radius:8px;background:#061326;color:#F4F7FC;font:500 .78rem/1.5 var(--sans)}
+.chat-custom-form textarea{min-height:65px}.chat-custom-form button{width:100%;margin-top:7px;padding:9px}
+.chat-form-status{font-size:.72rem;color:#AAB8CB;margin:0}
