@@ -86,8 +86,12 @@
     render(data || []);
     const banResult = await sb.rpc("get_my_chat_ban");
     const ban = banResult.data?.[0] || null;
-    chatBanned = !!ban?.is_banned;
-    chatBanReason = ban?.reason || "";
+    const accessResult = await sb.rpc("get_my_customer_access_ban");
+    const accessBan = accessResult.data || {};
+    const activeAccessBan = !!accessBan.scope && (!accessBan.expires_at || new Date(accessBan.expires_at) > new Date());
+    siteBanned = activeAccessBan && accessBan.scope === "site";
+    chatBanned = !!ban?.is_banned || (activeAccessBan && ["chat","site"].includes(accessBan.scope));
+    chatBanReason = accessBan.reason || ban?.reason || "";
     const stateResult = await sb.rpc("get_contact_chat_state");
     const state = stateResult.data?.[0] || null;
     chatEnded = state?.status === "archived";
@@ -97,7 +101,7 @@
     const messageField=form.elements.body;
     const sendButton=form.querySelector('button[type="submit"]');
     if(chatBanned){
-      status.textContent = "Chat access is restricted."+(chatBanReason?" "+chatBanReason:" Please contact support.");
+      status.textContent = (siteBanned?"Website access is restricted. ":"Chat access is restricted. ")+(chatBanReason?" "+chatBanReason:" Please contact support.");
       messageField.placeholder="Chat access restricted";
       sendButton.disabled=true;messageField.disabled=true;
     }else{
