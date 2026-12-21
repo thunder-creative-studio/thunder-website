@@ -46,6 +46,8 @@
   let liveTimer = null;
   let sending = false;
   let chatEnded = false;
+  let chatBanned = false;
+  let chatBanReason = "";
   const unreadDot = launcher.querySelector(".thunder-chat-unread");
   const seenKey = () => "thunder-chat-seen-" + (session?.user?.id || "guest");
   function updateUnread(lastAdminAt) {
@@ -82,6 +84,10 @@
     }
     status.textContent = "";
     render(data || []);
+    const banResult = await sb.rpc("get_my_chat_ban");
+    const ban = banResult.data?.[0] || null;
+    chatBanned = !!ban?.is_banned;
+    chatBanReason = ban?.reason || "";
     const stateResult = await sb.rpc("get_contact_chat_state");
     const state = stateResult.data?.[0] || null;
     chatEnded = state?.status === "archived";
@@ -90,8 +96,15 @@
     form.hidden = false;
     const messageField=form.elements.body;
     const sendButton=form.querySelector('button[type="submit"]');
-    if(chatEnded){status.textContent = "This chat has ended. Send a message to start a new conversation.";messageField.placeholder="Send a message to reopen the chat…";sendButton.textContent="↻";sendButton.setAttribute("aria-label","Start new chat");}
-    else{messageField.placeholder="Write a message…";sendButton.textContent="➤";sendButton.setAttribute("aria-label","Send message");}
+    if(chatBanned){
+      status.textContent = "Chat access is restricted."+(chatBanReason?" "+chatBanReason:" Please contact support.");
+      messageField.placeholder="Chat access restricted";
+      sendButton.disabled=true;messageField.disabled=true;
+    }else{
+      messageField.disabled=false;sendButton.disabled=false;
+      if(chatEnded){status.textContent = "This chat has ended. Send a message to start a new conversation.";messageField.placeholder="Write a message to start a new chat…";sendButton.textContent="↻";sendButton.setAttribute("aria-label","Start new chat");}
+      else{messageField.placeholder="Write a message…";sendButton.textContent="➤";sendButton.setAttribute("aria-label","Send message");}
+    }
     if(!panel.hidden && state?.last_admin_at) localStorage.setItem(seenKey(),state.last_admin_at);
     updateUnread(state?.last_admin_at);
   }
@@ -154,7 +167,7 @@
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!session || sending) return;
+    if (!session || sending || chatBanned) return;
     const field = form.elements.body;
     const body = field.value.trim();
     if (!body) return;
