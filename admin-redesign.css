@@ -444,41 +444,69 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
   #panel>.admin-tabs>button{justify-content:flex-start!important;text-align:left!important}
 }
 
-/* Custom Orders must occupy the main workspace column like every other admin tab. */
-#panel>#custom-orders-panel{grid-area:content;min-width:0;width:100%;padding:0}
-#panel>#custom-orders-panel .panel-intro,
-#panel>#custom-orders-panel .toolbar,
-#panel>#custom-orders-panel .list{width:100%;min-width:0}
-#panel>#custom-orders-panel .co-row{min-width:0}
-@media(min-width:761px){
-  #panel>#custom-orders-panel{grid-column:2;grid-row:2}
-}
 
-/* Custom Orders: match the full desktop workspace content column exactly. */
+
+/* Roomier admin workspace: use the laptop viewport, with consistent spacing and readable controls. */
 @media(min-width:761px){
   body:has(#panel:not([hidden])) main>section>.wrap{width:100%!important;max-width:none!important;padding:0!important}
-  #panel>#custom-orders-panel{
-    grid-area:content!important;
-    display:block;
-    min-width:0!important;
-    width:calc(100% - 312px)!important;
-    max-width:none!important;
-    margin:0 0 0 282px!important;
-    padding:0 0 48px!important;
-    box-sizing:border-box;
+  #panel{width:100%!important;max-width:none!important;min-height:100vh;padding:0!important}
+  #panel>.admin-tabs{width:264px!important;padding:30px 18px!important}
+  #panel>.top.admin-topbar{margin:0 48px 0 312px!important;padding:30px 0 24px!important;min-height:100px;box-sizing:border-box}
+  #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#messages-panel,#panel>#team-panel{
+    margin:0 48px 0 312px!important;padding:0 0 56px!important;width:auto!important;min-width:0!important;box-sizing:border-box
   }
-  #panel>#custom-orders-panel .panel-intro,
-  #panel>#custom-orders-panel .toolbar,
-  #panel>#custom-orders-panel>.list{width:100%;max-width:none;box-sizing:border-box}
-  #panel>#custom-orders-panel .toolbar{display:flex;gap:12px;padding:16px;margin:20px 0}
-  #panel>#custom-orders-panel .toolbar input[type=search]{flex:1 1 auto;min-width:260px}
-  #panel>#custom-orders-panel .toolbar select{flex:0 0 240px}
-  #panel>#custom-orders-panel .co-row{width:100%;box-sizing:border-box;padding:20px}
+  #panel .admin-topbar-heading h2{font-size:2rem!important;letter-spacing:-.035em}
+  #panel .admin-profile-label{font-size:.92rem}
+  #panel .admin-global-search{width:min(420px,34vw);min-height:48px}
+  #panel .admin-notifications{width:48px;height:48px}
+  #panel>.admin-tabs button{min-height:50px!important;padding:13px 15px!important;font-size:.94rem!important;gap:14px}
+  #panel>.admin-tabs .admin-sidebar-logo{min-height:76px;margin-bottom:28px;padding-bottom:24px;font-size:1.28rem}
+  #panel .panel-intro{margin:0 0 22px;gap:18px}
+  #panel .panel-intro h3{font-size:1.55rem}
+  #panel .msg{font-size:.9rem;line-height:1.65}
+  #panel .toolbar{gap:14px;margin:18px 0 22px;padding:16px;border-radius:14px}
+  #panel input:not([type=checkbox]),#panel select,#panel textarea{min-height:46px;padding:12px 14px;font-size:.94rem}
+  #panel .toolbar input[type=search]{min-width:260px}
+  #panel .toolbar select{flex:0 1 260px}
+  #panel .btn{min-height:46px;padding:12px 17px;font-size:.9rem}
+  #panel .btn.sm{min-height:40px;padding:10px 14px;font-size:.84rem}
+  #panel .list{gap:14px;margin-top:18px}
+  #panel .item{padding:18px 20px;gap:16px;border-radius:14px}
+  #panel .item .t b{font-size:1rem}
+  #panel .item .t small{font-size:.85rem;line-height:1.55}
+  #panel .review-card,#panel .dashboard-card{padding:24px;border-radius:16px}
+  #panel .review-grid{gap:16px}
+  #panel .review-field{padding:17px}
+  #panel .review-description{padding:20px;line-height:1.8}
+  #panel .dashboard-stats{gap:16px}
+  #panel .dashboard-stat{padding:24px;min-height:144px;gap:9px}
+  #panel .dashboard-stat span{font-size:.92rem}
+  #panel .dashboard-stat strong{font-size:clamp(2rem,2.4vw,2.8rem)}
+  #panel .dashboard-stat small{font-size:.82rem}
+  #panel .dashboard-columns{gap:18px;margin-top:18px}
+  #panel .dashboard-card-head{margin-bottom:16px}
+  #panel .admin-quick-actions{gap:12px;margin-bottom:18px}
+  #panel .admin-alert{padding:20px 22px;margin-bottom:18px}
+  #panel .admin-collapsible{margin-bottom:18px;border-radius:14px}
+  #panel .admin-collapsible>summary{padding:19px 22px;font-size:1rem}
+  #panel .admin-collapsible .box{padding:24px}
+  #panel .message-card-summary{padding:20px}
+  #panel .message-summary-main b{font-size:1.02rem}
+  #panel .message-detail{padding:22px}
 }
 @media(min-width:1500px){
-  #panel>#custom-orders-panel{width:calc(100% - 312px)!important}
-  #panel>#custom-orders-panel .co-row{padding:22px 24px}
+  #panel>.top.admin-topbar{margin-right:64px!important;margin-left:324px!important}
+  #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#messages-panel,#panel>#team-panel{margin-right:64px!important;margin-left:324px!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+  #panel>.admin-tabs{width:224px!important;padding:24px 12px!important}
+  #panel>.top.admin-topbar{margin-left:248px!important;margin-right:24px!important}
+  #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#messages-panel,#panel>#team-panel{margin-left:248px!important;margin-right:24px!important}
+  #panel .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #panel .admin-global-search{width:min(280px,25vw)}
 }
 @media(max-width:760px){
-  #panel>#custom-orders-panel{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  #panel .panel-intro{margin-bottom:14px}
+  #panel .item{padding:14px;gap:10px}
+  #panel .dashboard-card,#panel .review-card{padding:16px}
 }
