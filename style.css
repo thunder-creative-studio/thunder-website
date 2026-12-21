@@ -828,3 +828,18 @@ body.project-modal-open{overflow:hidden}
   padding-left:12px!important;
   padding-right:12px!important;
 }
+
+
+/* Contact page direct-message form */
+.contact-message-section{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:start;margin:64px auto 42px;padding:clamp(22px,4vw,42px);max-width:1040px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(18,35,64,.92),rgba(8,22,46,.92));box-shadow:0 22px 70px rgba(0,0,0,.18)}
+.contact-message-heading .tag{margin:0 0 12px}.contact-message-heading h3{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.2rem)}.contact-message-heading>p:last-child{color:var(--muted);line-height:1.7;margin:0;max-width:320px}
+.contact-message-form{display:grid;gap:15px;min-width:0}
+.contact-message-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact-message-form label{display:grid;gap:7px;color:var(--text);font-size:.84rem;font-weight:700;min-width:0}
+.contact-message-form input,.contact-message-form textarea{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(4,13,29,.72);color:var(--text);font:500 .92rem var(--sans);outline:none;box-sizing:border-box}
+.contact-message-form input{min-height:46px}.contact-message-form textarea{resize:vertical;min-height:140px;line-height:1.65}
+.contact-message-form input:focus,.contact-message-form textarea:focus{border-color:var(--bolt);box-shadow:0 0 0 3px rgba(45,180,255,.12)}
+.contact-message-submit{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.contact-message-submit .btn{min-width:160px}.contact-message-submit .btn:disabled{opacity:.6;cursor:wait}
+.contact-message-status{margin:0;color:var(--muted);font-size:.84rem;line-height:1.5}.contact-message-status.success{color:#78dda2}.contact-message-status.error{color:#ff9696}
+.contact-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:720px){.contact-message-section{grid-template-columns:1fr;gap:22px;margin:42px 0 30px;padding:22px;border-radius:17px}.contact-message-heading>p:last-child{max-width:none}.contact-message-fields{grid-template-columns:1fr}.contact-message-submit{align-items:flex-start;flex-direction:column}.contact-message-submit .btn{width:100%}}
