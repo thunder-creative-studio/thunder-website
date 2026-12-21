@@ -75,17 +75,6 @@
     const card=e.target.closest("[data-message-id]");if(!card)return;const id=card.dataset.messageId;
     const detailsButton=e.target.closest("[data-customer-details]");
     if(detailsButton){const box=card.querySelector(".admin-customer-details");box.hidden=!box.hidden;detailsButton.textContent=box.hidden?"View all details":"Hide details";return;}
-    const banButton=e.target.closest("[data-ban-customer]");
-    if(banButton){
-      const userId=card.dataset.userId;if(!userId){alert("This chat has no linked customer account.");return;}
-      const currentlyBanned=banButton.textContent.trim()==="Unban customer";
-      if(!(await window.Thunder.adminConfirm(currentlyBanned?"Allow this customer to use chat again?":"Ban this customer from sending new chat messages?",{title:currentlyBanned?"Unban customer":"Ban customer",confirmText:currentlyBanned?"Unban":"Ban"})))return;
-      const {data:{session}}=await sb.auth.getSession();
-      const payload={user_id:userId,is_banned:!currentlyBanned,reason:currentlyBanned?null:"Restricted by admin",banned_by:currentlyBanned?null:session?.user?.id||null,updated_at:new Date().toISOString()};
-      const {error}=await sb.from("customer_chat_bans").upsert(payload,{onConflict:"user_id"});
-      if(error){alert("Could not update customer ban.");return;}
-      await load(id);const reopened=[...$("#messages-list").querySelectorAll("[data-message-id]")].find(el=>el.dataset.messageId===id);if(reopened)reopened.open=true;return;
-    }
     const end=e.target.closest("[data-end-chat]");
     if(end){if(!(await window.Thunder.adminConfirm("End this conversation? The customer can start a new chat, but you cannot reply to this ended chat.",{title:"End chat",confirmText:"End chat"})))return;await update(id,"archived");return;}
     const status=e.target.closest("[data-message-status]");if(status){await update(id,status.dataset.messageStatus);return;}
