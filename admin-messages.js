@@ -15,7 +15,7 @@
     const unread=messages.filter(m=>m.status==="new").length,count=document.querySelector("#admin-message-count");
     if(count){count.textContent=unread>99?"99+":String(unread);count.hidden=!unread;}
     render();
-    if(openId){const card=$("#messages-list").querySelector('[data-message-id="'+CSS.escape(openId)+'"]');if(card){card.open=true;const replyBox=card.querySelector('textarea[name="body"]');if(replyBox)replyBox.focus({preventScroll:true});}}
+    if(openId){const card=[...$("#messages-list").querySelectorAll("[data-message-id]")].find(el=>el.dataset.messageId===openId);if(card){card.open=true;const replyBox=card.querySelector('textarea[name="body"]');if(replyBox)replyBox.focus({preventScroll:true});}}
   }
   function render(){
     const term=($("#messages-search").value||"").trim().toLowerCase(),filter=$("#messages-filter").value;
