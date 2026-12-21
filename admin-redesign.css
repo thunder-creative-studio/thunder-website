@@ -193,14 +193,28 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 @media(max-width:760px){.admin-global-search.mobile-search-open{position:absolute;left:12px;right:12px;top:calc(100% + 4px);width:auto;height:42px;padding:0 12px;justify-content:flex-start;background:#0D1B31;border:1px solid var(--admin-line);z-index:25}.admin-global-search.mobile-search-open input{position:static;display:block;flex:1;height:38px;width:100%;background:transparent!important;border:0!important;z-index:auto}.admin-global-search.mobile-search-open>span{font-size:1.1rem}}
 
 
-/* Branded confirmation dialog */
-.admin-confirm-dialog{width:min(440px,calc(100% - 32px));max-width:440px;padding:26px;border:1px solid var(--admin-line);border-radius:18px;background:linear-gradient(155deg,#14233B,#0D1B31);color:var(--admin-text);box-shadow:0 28px 90px rgba(0,0,0,.55)}
-.admin-confirm-dialog::backdrop{background:rgba(2,8,20,.76);backdrop-filter:blur(5px)}
-.admin-confirm-mark{display:grid;place-items:center;width:42px;height:42px;margin-bottom:16px;border:1px solid rgba(255,100,115,.3);border-radius:13px;background:rgba(255,100,115,.1);color:#ff8995;font-size:1.35rem;font-weight:900}
-.admin-confirm-copy h2{margin:0;color:var(--admin-text);font:800 1.2rem/1.35 var(--sans);letter-spacing:-.025em}
-.admin-confirm-message{margin:9px 0 0;color:var(--admin-muted);font:500 .92rem/1.65 var(--sans);overflow-wrap:anywhere}
-.admin-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
-.admin-confirm-actions .btn{min-width:96px;min-height:42px;border-radius:10px}
-.admin-confirm-actions .admin-confirm-accept.danger{background:#D94B62;border-color:#D94B62;color:white}
+/* Branded confirmation overlay — independent of browser-native dialog rendering */
+.admin-confirm-open{overflow:hidden}
+.admin-confirm-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,8,20,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:admin-confirm-fade .16s ease-out}
+.admin-confirm-dialog{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:15px;row-gap:0;width:min(440px,100%);max-height:calc(100dvh - 40px);overflow:auto;margin:auto;padding:25px;border:1px solid #2A3B55;border-radius:18px;background:linear-gradient(155deg,#14233B,#0D1B31);color:#F4F7FC;box-shadow:0 28px 90px rgba(0,0,0,.55);box-sizing:border-box;animation:admin-confirm-pop .18s ease-out}
+.admin-confirm-mark{grid-column:1;grid-row:1;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,100,115,.3);border-radius:13px;background:rgba(255,100,115,.1);color:#ff8995;font:900 1.35rem/1 var(--sans)}
+.admin-confirm-copy{grid-column:2;grid-row:1;min-width:0;align-self:center}
+.admin-confirm-copy h2{margin:0;color:#F4F7FC;font:800 1.15rem/1.35 var(--sans);letter-spacing:-.025em;text-transform:none;overflow-wrap:anywhere}
+.admin-confirm-message{margin:7px 0 0;color:#AAB8CB;font:500 .9rem/1.6 var(--sans);overflow-wrap:anywhere}
+.admin-confirm-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.admin-confirm-actions .btn{min-width:104px;min-height:42px;padding:10px 16px;border-radius:10px;font:750 .85rem var(--sans);white-space:normal}
+.admin-confirm-actions .admin-confirm-accept.danger{background:#D94B62;border:1px solid #D94B62;color:#fff}
 .admin-confirm-actions .admin-confirm-accept.danger:hover{background:#c83b53}
-@media(max-width:480px){.admin-confirm-dialog{padding:21px;border-radius:16px}.admin-confirm-actions{flex-direction:column-reverse}.admin-confirm-actions .btn{width:100%}}
+.admin-confirm-actions .admin-confirm-cancel{background:transparent;border:1px solid #2A3B55;color:#F4F7FC}
+@keyframes admin-confirm-fade{from{opacity:0}to{opacity:1}}
+@keyframes admin-confirm-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){
+ .admin-confirm-overlay{padding:16px;align-items:center}
+ .admin-confirm-dialog{width:100%;padding:20px;grid-template-columns:36px minmax(0,1fr);column-gap:12px;border-radius:16px}
+ .admin-confirm-mark{width:36px;height:36px}
+ .admin-confirm-copy h2{font-size:1.03rem}
+ .admin-confirm-message{font-size:.86rem}
+ .admin-confirm-actions{flex-direction:column-reverse;gap:8px;margin-top:20px}
+ .admin-confirm-actions .btn{width:100%;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.admin-confirm-overlay,.admin-confirm-dialog{animation:none}}
