@@ -261,3 +261,39 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
  }
  #panel>.admin-tabs .admin-sidebar-logo small{margin-top:3px;color:var(--admin-pink);font-size:.64rem;letter-spacing:.16em}
 }
+
+
+/* Use the full available viewport beside the fixed sidebar. */
+@media(min-width:761px){
+ #panel{display:block!important;width:100%;max-width:none;min-height:100vh;margin:0;padding:0}
+ #panel>.admin-tabs{left:0;top:0;bottom:0;width:252px;height:100vh}
+ #panel>.top.admin-topbar{width:auto;margin:0 38px 0 290px;padding:25px 0 20px}
+ #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#messages-panel{
+   width:auto;margin:0 38px 0 290px;padding:0 0 48px;min-width:0
+ }
+ #panel .dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+ #panel .dashboard-columns{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ #panel .dashboard-card,#panel .dashboard-stat{min-width:0}
+ #panel .admin-topbar-heading h2{font-size:1.8rem!important}
+}
+@media(min-width:1500px){
+ #panel>.top.admin-topbar{margin-right:56px;margin-left:310px}
+ #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#messages-panel{margin-right:56px;margin-left:310px}
+}
+.admin-message-count{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:auto;padding:0 6px;border-radius:99px;background:var(--admin-pink);color:#fff;font-size:.7rem;font-weight:800}
+.message-card{padding:16px 18px!important;display:grid;gap:12px}
+.message-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+.message-card-head>div{min-width:0}
+.message-card-head b{display:block;overflow-wrap:anywhere}
+.message-card-head small,.message-meta{display:block;color:var(--admin-muted);font-size:.78rem;line-height:1.5;overflow-wrap:anywhere}
+.message-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--admin-line);border-radius:99px;color:var(--admin-muted);font-size:.72rem;text-transform:capitalize;white-space:nowrap}
+.message-status.new{color:#7BD2FF;border-color:rgba(45,180,255,.35);background:var(--admin-pink-soft)}
+.message-body{margin:0;padding:14px;border:1px solid var(--admin-line);border-radius:10px;background:#071326;color:var(--admin-text);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.message-actions{display:flex;gap:8px;flex-wrap:wrap}
+.message-actions .btn{min-height:36px}
+@media(max-width:760px){
+ #panel>#messages-panel{width:100%}
+ .message-card{padding:13px!important}
+ .message-card-head{flex-direction:column}
+ .message-actions .btn{flex:1 1 auto}
+}
