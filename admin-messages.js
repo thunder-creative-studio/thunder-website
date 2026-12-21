@@ -71,6 +71,6 @@
   });
   $("#messages-search").addEventListener("input",render);$("#messages-filter").addEventListener("change",render);$("#messages-refresh").addEventListener("click",load);
   window.addEventListener("admin:messages",load);
-  async function badge(){const {data:{session}}=await sb.auth.getSession();if(!session)return;const {data:ok}=await sb.rpc("is_admin");if(ok!==true)return;const {count}=await sb.from("contact_messages").select("id",{count:"exact",head:true}).eq("status","new");const el=document.querySelector("#admin-message-count");if(el){el.textContent=count>99?"99+":String(count||0);el.hidden=!count;}}
+  async function badge(){const {data:{session}}=await sb.auth.getSession();if(!session)return;const {data:ok}=await sb.rpc("is_admin");if(ok!==true)return;const {count}=await sb.from("contact_messages").select("id",{count:"exact",head:true}).eq("status","new");const el=document.querySelector("#admin-message-count"),nav=document.querySelector('[data-tab="messages-panel"]');if(el){el.textContent=count>99?"99+":String(count||0);el.hidden=!count;}if(nav)nav.classList.toggle("admin-nav-has-unread",!!count);const list=$("#messages-list");if(!root.hidden&&list&&!list.querySelector("details[open]")){const search=$("#messages-search").value||"",filter=$("#messages-filter").value;if(!search&&filter==="all")await load();}}
   badge();setInterval(badge,10000);
 })();
