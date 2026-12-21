@@ -1,6 +1,28 @@
 /* Shared navigation and lightweight hero interactions. */
 (function () {
-  const menu = document.getElementById("menu");
+/* Enforce account-level website restrictions on all public pages. */
+  (async function enforceCustomerAccess() {
+    const sb = window.sb;
+    if (!sb?.auth || location.pathname.includes("/admin")) return;
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return;
+      const { data: restriction, error } = await sb.rpc("get_my_customer_access_ban");
+      if (error || restriction?.scope !== "site") return;
+      if (restriction.expires_at && new Date(restriction.expires_at) <= new Date()) return;
+      const overlay = document.createElement("div");
+      overlay.id = "customer-site-restriction";
+      overlay.style.cssText = "position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:22px;background:rgba(4,9,20,.97);color:#fff;font-family:Manrope,Arial,sans-serif;text-align:center";
+      overlay.innerHTML = '<div style="width:min(100%,480px);padding:30px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:#101b31"><p style="color:#ff4d9a;font-weight:800;letter-spacing:.12em">ACCOUNT RESTRICTED</p><h1 style="font-size:1.8rem;margin:12px 0">Website access is suspended</h1><p style="color:#c5cede;line-height:1.7">Your account cannot use this website right now.'+(restriction.expires_at?' Access is scheduled to return '+new Date(restriction.expires_at).toLocaleString()+'.':' This restriction has no expiry date.')+(restriction.reason?' Reason: '+String(restriction.reason).replace(/[&<>"]/g,'')+'.':'')+'</p><button type="button" id="customer-restriction-signout" style="margin-top:18px;padding:12px 22px;border:0;border-radius:10px;background:#ff2e93;color:#fff;font-weight:800;cursor:pointer">Sign out</button></div>';
+      document.body.append(overlay);
+      overlay.querySelector("#customer-restriction-signout").addEventListener("click", async () => {
+        await sb.auth.signOut();
+        location.replace(window.Thunder?.route ? window.Thunder.route("") : "/");
+      });
+    } catch (error) { console.warn("Customer access check failed:", error); }
+  })();
+
+    const menu = document.getElementById("menu");
   const links = document.querySelector(".links");
 
   if (menu && links) {
