@@ -195,5 +195,6 @@
  if(search)search.addEventListener("input",()=>{const active=[...document.querySelectorAll("#panel>div[id$='-panel']")].find(el=>!el.hidden);if(!active)return;const term=search.value.trim().toLowerCase();const rows=active.querySelectorAll(".item,.dashboard-card,.dashboard-stat,.customer-row,.admin-review-row,.activity-row,.dashboard-row");rows.forEach(row=>{row.hidden=!!term&&!row.textContent.toLowerCase().includes(term);});});
 })();
 </script>
+<script src="../account-chat.js?v=20261221-chat-only" defer></script>
 </body>
 </html>
