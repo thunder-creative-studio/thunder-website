@@ -364,6 +364,7 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 
 
 /* WhatsApp-style inbox: select one conversation, return to the inbox with Back. */
+#panel #messages-panel:has(#messages-list.chat-open)>.panel-intro,#panel #messages-panel:has(#messages-list.chat-open)>.toolbar{display:none}
 #panel #messages-list.chat-open{display:block;min-height:calc(100vh - 250px)}
 #panel #messages-list.chat-open .message-card:not(.message-selected){display:none!important}
 #panel #messages-list.chat-open .message-card.message-selected{display:block!important;min-height:540px;border-radius:16px}
