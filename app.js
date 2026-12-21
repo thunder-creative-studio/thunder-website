@@ -135,19 +135,21 @@ if (form) {
     const selectedService = svc.options[svc.selectedIndex];
     const serviceId = selectedService && selectedService.dataset.serviceId || null;
     const title = service + (grouped.Brand && grouped.Brand[0] ? " - " + grouped.Brand[0] : "");
-    const description = Object.entries(grouped).map(([k, v]) => k + ": " + v.join(", ")).join("\n");
+    const description = Object.entries(grouped).map(([k, v]) => k + ": " + [...new Set(v.map(x => String(x).trim()).filter(Boolean))].join(", ")).filter(line => line.split(": ").slice(1).join(": ").trim()).join("\n");
     const budget = (grouped.Budget || [""])[0] || null;
     const submit = form.querySelector("button[type=submit]");
     submit.disabled = true; $("#msg").textContent = "Sending your request...";
     const { data, error } = await client.from("orders").insert({
       customer_id: session.user.id, order_type: "custom", service_id: serviceId, title, description,
       customer_budget: budget, status: "pending_review", payment_status: "unpaid"
-    }).select("order_number").single();
+    }).select("id,order_number").single();
     submit.disabled = false;
     if (error) { $("#msg").textContent = "Unable to send the request. Please try again."; return; }
     form.reset(); extra.innerHTML = "";
     $("#msg").textContent = "Request sent successfully.";
     $("#confirmation-reference").textContent = data.order_number || "Saved";
+    const ordersLink = confirmation.querySelector(".confirmation-actions a");
+    if (ordersLink && data.id) ordersLink.href = window.Thunder.route("account/?view=orders&order=" + encodeURIComponent(data.id));
     confirmation.hidden = false;
     confirmation.classList.add("open");
     document.body.style.overflow = "hidden";
