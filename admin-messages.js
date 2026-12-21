@@ -65,8 +65,8 @@
   $("#messages-list").addEventListener("toggle",async e=>{
     const card=e.target.closest?.("details[data-message-id]");
     if(!card)return;
-    if(card.open){$("#messages-list").classList.add("chat-open");card.classList.add("message-selected");}
-    else{card.classList.remove("message-selected");$("#messages-list").classList.remove("chat-open");}
+    if(card.open){$("#messages-list").classList.add("chat-open");card.classList.add("message-selected");document.querySelector("#panel")?.classList.add("admin-chat-fullscreen");}
+    else{card.classList.remove("message-selected");$("#messages-list").classList.remove("chat-open");document.querySelector("#panel")?.classList.remove("admin-chat-fullscreen");}
     if(!card.open)return;
     const row=messages.find(m=>m.id===card.dataset.messageId);
     if(row?.status==="new"){
@@ -77,7 +77,7 @@
   $("#messages-list").addEventListener("click",async e=>{
     const card=e.target.closest("[data-message-id]");if(!card)return;const id=card.dataset.messageId;
     const back=e.target.closest("[data-back-to-inbox]");
-    if(back){e.preventDefault();e.stopPropagation();card.open=false;card.classList.remove("message-selected");$("#messages-list").classList.remove("chat-open");return;}
+    if(back){e.preventDefault();e.stopPropagation();card.open=false;card.classList.remove("message-selected");$("#messages-list").classList.remove("chat-open");document.querySelector("#panel")?.classList.remove("admin-chat-fullscreen");return;}
     const detailsButton=e.target.closest("[data-customer-details]");
     if(detailsButton){const box=card.querySelector(".admin-customer-details");box.hidden=!box.hidden;detailsButton.textContent=box.hidden?"View all details":"Hide details";return;}
     const createCustom=e.target.closest("[data-create-custom-order]");if(createCustom){const row=messages.find(m=>m.id===id);window.dispatchEvent(new CustomEvent("admin:create-custom-order",{detail:{messageId:id,userId:row?.user_id,name:row?.name,email:row?.email}}));return;}
