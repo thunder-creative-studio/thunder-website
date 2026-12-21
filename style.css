@@ -916,3 +916,6 @@ body.project-modal-open{overflow:hidden}
 .thunder-chat-end{padding:7px 10px;border:1px solid rgba(255,140,140,.35);border-radius:8px;background:rgba(255,110,120,.08);color:#ffb0b7;font:700 .7rem var(--sans);cursor:pointer}
 .thunder-chat-end:disabled{opacity:.55;cursor:default}
 .thunder-chat-panel .thunder-chat-status{color:#AAB8CB}
+
+/* Keep the customer chat launcher floating above page content. */
+#thunder-chat-launcher{position:fixed!important;right:14px;bottom:14px;z-index:120}
