@@ -12,6 +12,7 @@ function showTab(id){
  if(id==="overview-panel")window.dispatchEvent(new Event("admin:dashboard"));
  if(id==="services-panel")loadServices();
  if(id==="orders-panel")loadOrders();
+ if(id==="messages-panel")window.dispatchEvent(new Event("admin:messages"));
  window.dispatchEvent(new CustomEvent("admin:tab",{detail:{id}}));
 }
 tabs.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
