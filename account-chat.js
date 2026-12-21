@@ -117,9 +117,17 @@
       liveChannel=sb.channel("customer-chat-live-"+liveUserId)
         .on("postgres_changes",{event:"*",schema:"public",table:"contact_messages",filter:"user_id=eq."+liveUserId},()=>{
           clearTimeout(liveTimer);
-          liveTimer=setTimeout(()=>{if(session)refresh();},200);
+          liveTimer=setTimeout(()=>{if(session)refresh();},150);
         })
-        .subscribe();
+        // Admin replies are stored in a separate table. The customer SELECT
+        // policy limits these events to replies belonging to this account.
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"contact_message_replies"},()=>{
+          clearTimeout(liveTimer);
+          liveTimer=setTimeout(()=>{if(session)refresh();},150);
+        })
+        .subscribe((status,error)=>{
+          if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")console.warn("Customer chat realtime:",status,error||"");
+        });
     }
     await refresh();
     if (!poll) poll = setInterval(() => { if (session) refresh(); }, 30000);
