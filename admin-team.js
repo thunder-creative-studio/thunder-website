@@ -129,7 +129,7 @@
     const accepted=await siteDialog({title:"Transfer Primary Admin?",message:"Transfer Primary Admin ownership to "+email+"? This changes who controls the team.",confirmText:"Continue",danger:true});if(!accepted)return;
     const {error:startError}=await sb.rpc("admin_begin_primary_transfer",{p_target_email:email});
     if(startError){say($("#team-status"),startError.message,true);return;}
-    const phrase=prompt("Second confirmation: type exactly TRANSFER PRIMARY ADMIN to complete the transfer.");
+    const phrase=await siteDialog({title:"Confirm ownership transfer",message:"Type exactly TRANSFER PRIMARY ADMIN to complete the transfer.",inputPlaceholder:"TRANSFER PRIMARY ADMIN",confirmText:"Transfer ownership",danger:true});
     if(phrase===null){say($("#team-status"),"Transfer cancelled. No ownership change was made.");return;}
     const {error}=await sb.rpc("admin_confirm_primary_transfer",{p_confirmation:phrase});
     if(error){say($("#team-status"),error.message,true);return;}
