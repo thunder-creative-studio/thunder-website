@@ -7,8 +7,8 @@
 <title>Admin | Thunder Creative Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 320'%3E%3Cpath fill='%232DB4FF' d='M130 0 20 180h60L55 320 185 120h-65z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=20261221-left-sidebar">
-<link rel="stylesheet" href="../admin-redesign.css?v=20261221-left-sidebar">
+<link rel="stylesheet" href="../style.css?v=20261221-messages-layout">
+<link rel="stylesheet" href="../admin-redesign.css?v=20261221-messages-layout">
 <style>
 .box{max-width:560px;margin:0 auto;background:linear-gradient(160deg,var(--surface),#0A1B3A);border:1px solid var(--line);border-radius:16px;padding:22px}
 .box label{display:block;margin-bottom:14px;font-weight:700;font-size:.92rem}
@@ -71,8 +71,8 @@
   <button class="btn ghost" type="button" data-tab="customers-panel" data-page-title="Customers"><span class="nav-icon">♙</span>Customers</button>
   <button class="btn ghost" type="button" data-tab="analytics-panel" data-page-title="Analytics"><span class="nav-icon">▥</span>Analytics</button>
   <button class="btn ghost" type="button" data-tab="activity-panel" data-page-title="Activity"><span class="nav-icon">◷</span>Activity</button>
+  <button class="btn ghost" type="button" data-tab="messages-panel" data-page-title="Messages"><span class="nav-icon">✉</span>Messages <span id="admin-message-count" class="admin-message-count" hidden>0</span></button>
   <span class="admin-nav-divider">WORKSPACE</span>
-  <span class="admin-nav-unavailable" aria-disabled="true"><span class="nav-icon">✉</span>Messages <small>Not connected</small></span>
   <span class="admin-nav-unavailable" aria-disabled="true"><span class="nav-icon">⚙</span>Settings <small>Not available</small></span>
 </div>
   <div id="overview-panel">
@@ -161,6 +161,11 @@
   <section class="dashboard-card"><div class="dashboard-card-head"><h3>Orders over time</h3><span class="dashboard-muted">Selected period</span></div><div id="analytics-chart" class="dashboard-chart"></div></section><p class="msg" id="analytics-message"></p>
   <section class="dashboard-card"><h3>Payment summary</h3><div id="analytics-payments" class="dashboard-list"></div></section>
 </div>
+<div id="messages-panel" hidden>
+  <div class="panel-intro"><div><h3>Contact messages</h3><p class="msg">Messages sent through the website contact form.</p></div><button class="btn ghost sm" id="messages-refresh" type="button">Refresh</button></div>
+  <div class="toolbar"><input id="messages-search" type="search" placeholder="Search name, email or message..."><select id="messages-filter"><option value="all">All messages</option><option value="new">New</option><option value="read">Read</option><option value="replied">Replied</option><option value="archived">Archived</option></select><span id="messages-total" class="dashboard-muted"></span></div>
+  <div id="messages-list" class="list"><p class="msg">Open Messages to load your inbox.</p></div>
+</div>
 <div id="activity-panel" hidden>
   <div class="panel-intro"><div><h3>Activity log</h3><p class="msg">A history of changes made from this admin panel.</p></div><button class="btn ghost sm" id="activity-export" type="button">Export CSV</button></div>
   <div class="toolbar"><input id="activity-search" type="search" placeholder="Search activity..."><select id="activity-filter"><option value="all">All actions</option><option value="create">Created</option><option value="update">Updated</option><option value="delete">Deleted</option><option value="publish">Published</option><option value="hide">Hidden</option><option value="export">Exported</option></select></div>
@@ -170,15 +175,15 @@
 
 </div></section></main>
 
-<script src="../config.js?v=20261221-left-sidebar"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="../supabase-client.js?v=20261221-left-sidebar" defer></script>
-<script src="../site-utils.js?v=20261221-left-sidebar" defer></script>
-<script src="../admin-dashboard.js?v=20261221-left-sidebar" defer></script>
-<script src="../admin-projects.js?v=20261221-left-sidebar" defer></script>
-<script src="../admin-extra.js?v=20261221-left-sidebar" defer></script>
-<script src="../admin-reviews.js?v=20261221-left-sidebar" defer></script>
-<script src="../admin-workspace.js?v=20261221-left-sidebar" defer></script>
-<script src="../site-ui.js?v=20261221-left-sidebar" defer></script>
+<script src="../config.js?v=20261221-messages-layout"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script><script src="../supabase-client.js?v=20261221-messages-layout" defer></script>
+<script src="../site-utils.js?v=20261221-messages-layout" defer></script>
+<script src="../admin-dashboard.js?v=20261221-messages-layout" defer></script>
+<script src="../admin-projects.js?v=20261221-messages-layout" defer></script>
+<script src="../admin-extra.js?v=20261221-messages-layout" defer></script>
+<script src="../admin-reviews.js?v=20261221-messages-layout" defer></script>
+<script src="../admin-workspace.js?v=20261221-messages-layout" defer></script>
+<script src="../site-ui.js?v=20261221-messages-layout" defer></script>
 <script>
 (function(){
  const panel=document.getElementById("panel"),toggle=document.getElementById("admin-menu-toggle"),search=document.getElementById("admin-global-search"),title=document.getElementById("admin-page-title");
