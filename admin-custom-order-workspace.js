@@ -15,7 +15,7 @@ function draw(){
  items.forEach((x,i)=>{
   if(x.kind==="section"){
    if(openSection)html+="</div></section>";
-   html+='<section class="co-section" data-i="'+i+'"><div class="co-section-head"><b>SECTION</b><button class="btn ghost danger sm" data-remove type="button">Remove section</button></div><div class="co-fields"><label>Section title<input data-title value="'+esc(x.title)+'" maxlength="100"></label><label>Description<input data-description value="'+esc(x.description||"")+'" maxlength="300"></label></div><div class="co-section-questions">';
+   html+='<section class="co-section" data-i="'+i+'"><div class="co-section-head"><b>SECTION</b><span><button class="btn ghost sm" data-add-in-section type="button">+ Question</button> <button class="btn ghost danger sm" data-remove type="button">Remove section</button></span></div><div class="co-fields"><label>Section title<input data-title value="'+esc(x.title)+'" maxlength="100"></label><label>Description<input data-description value="'+esc(x.description||"")+'" maxlength="300"></label></div><div class="co-section-questions">';
    openSection=true;return;
   }
   if(!openSection){html+='<section class="co-section"><div class="co-section-head"><b>QUESTIONS</b></div><div class="co-section-questions">';openSection=true;}
@@ -24,6 +24,7 @@ function draw(){
  if(openSection)html+="</div></section>";
  itemsHost.innerHTML=html;
  itemsHost.querySelectorAll("[data-i]").forEach(el=>{const x=items[Number(el.dataset.i)];if(x&&x.kind!=="section"){el.querySelector("[data-type]").value=x.type||"text";el.querySelector("[data-options]").hidden=x.type!=="select";el.querySelector("[data-type]").onchange=e=>el.querySelector("[data-options]").hidden=e.target.value!=="select";}});
+ itemsHost.querySelectorAll("[data-add-in-section]").forEach(btn=>btn.onclick=()=>{const i=Number(btn.closest("[data-i]").dataset.i);let end=i+1;while(end<items.length&&items[end].kind!=="section")end++;items.splice(end,0,{kind:"question",key:"q_"+crypto.randomUUID().replaceAll("-","").slice(0,10),label:"",type:"text",required:true,options:[]});draw();});
  itemsHost.querySelectorAll("[data-remove]").forEach(btn=>btn.onclick=()=>{const i=Number(btn.closest("[data-i]").dataset.i);if(items[i]?.kind==="section"){let end=i+1;while(end<items.length&&items[end].kind!=="section")end++;items.splice(i,end-i);if(!items.some(x=>x.kind==="section"))items.unshift({kind:"section",title:"Details",description:""});}else items.splice(i,1);draw();});
 }function close(){modal.hidden=true;document.body.style.overflow="";}
 function open(detail){target=detail;items=[{kind:"section",title:"Project overview",description:""},{kind:"question",key:"q_0",label:"",type:"text",required:true,options:[]}];modal.querySelector("[data-customer]").textContent="For "+(detail.name||detail.email||"customer");modal.querySelector("[data-title]").value="Custom order";modal.querySelector("[data-instructions]").value="";modal.querySelector("[data-status]").textContent="";draw();modal.hidden=false;document.body.style.overflow="hidden";}
