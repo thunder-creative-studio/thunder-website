@@ -69,7 +69,7 @@
         <p>${escapeHtml(m.body)}</p>
         <time>${new Date(m.created_at).toLocaleString()}</time>
       </div>`).join("");
-    thread.scrollTop = thread.scrollHeight;
+    requestAnimationFrame(() => { thread.scrollTop = thread.scrollHeight; });
   }
 
   async function refresh() {
@@ -117,7 +117,7 @@
       liveChannel=sb.channel("customer-chat-live-"+liveUserId)
         .on("postgres_changes",{event:"*",schema:"public",table:"contact_messages",filter:"user_id=eq."+liveUserId},()=>{
           clearTimeout(liveTimer);
-          liveTimer=setTimeout(()=>{if(session)refresh();},150);
+          liveTimer=setTimeout(()=>{if(session)refresh();},50);
         })
         // Admin replies are stored in a separate table. The customer SELECT
         // policy limits these events to replies belonging to this account.
@@ -130,7 +130,7 @@
         });
     }
     await refresh();
-    if (!poll) poll = setInterval(() => { if (session) refresh(); }, 30000);
+    if (!poll) poll = setInterval(() => { if (session) refresh(); }, 5000);
   }
 
   launcher.addEventListener("click", async () => {
