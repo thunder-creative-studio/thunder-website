@@ -14,13 +14,15 @@ $("#cancel-reset").addEventListener("click",()=>resetDialog.classList.remove("op
 $("#confirm-reset").addEventListener("click",async()=>{const button=$("#confirm-reset");button.disabled=true;const rec={user_id:user.id,email:user.email,full_name:"",phone:"",company:"",updated_at:new Date().toISOString()};const {error}=await sb.from("customer_profiles").upsert(rec,{onConflict:"user_id"});button.disabled=false;resetDialog.classList.remove("open");if(error){note("#profile-msg","Could not reset your saved details.",true);return}profileForm(rec);note("#profile-msg","Your details have been reset.")});
 resetDialog.addEventListener("click",e=>{if(e.target===resetDialog)resetDialog.classList.remove("open")});
 function showCustomerOrders(){$("#customer-orders-list").hidden=false;$("#customer-order-detail").hidden=true}
-function cleanProjectDetails(description){const excluded=new Set(["name","email","phone","brand","service","budget"]);return String(description||"").split("\n").filter(line=>{const i=line.indexOf(":");return i<0||!excluded.has(line.slice(0,i).trim().toLowerCase())}).join("\n").trim()||"No additional project details provided."}
+function cleanProjectDetails(description){const excluded=new Set(["name","email","phone","brand","service","budget"]);const seen=new Set();return String(description||"").split("\n").map(line=>line.trim()).filter(line=>{if(!line)return false;const i=line.indexOf(":");if(i>0&&excluded.has(line.slice(0,i).trim().toLowerCase()))return false;const key=line.toLowerCase();if(seen.has(key))return false;seen.add(key);return true}).join("\n")||"No additional project details provided."}
 async function loadOrders(){
  const {data,error}=await sb.from("orders").select("id,order_number,title,description,customer_budget,status,total_amount,currency,created_at").eq("customer_id",user.id).order("created_at",{ascending:false});
  if(error){$("#orders-list").innerHTML='<p class="msg err">Could not load your orders.</p>';return}
  orders=data||[];
  $("#orders-list").innerHTML=orders.map(o=>'<button type="button" class="order-card order-row" data-open-order="'+esc(o.id)+'"><span><b>'+esc(o.title||"Project request")+'</b><small>'+esc(o.order_number)+' · '+new Date(o.created_at).toLocaleDateString()+'</small></span><span class="status">'+esc(o.status.replaceAll("_"," "))+' →</span></button>').join("")||'<p class="msg">You have no orders yet. <a href="'+window.Thunder.route("order/")+'">Start a project</a>.</p>';
  showCustomerOrders();
+ const requestedOrder=new URLSearchParams(location.search).get("order");
+ if(requestedOrder){const match=orders.find(o=>o.id===requestedOrder);if(match)openCustomerOrder(match.id);}
 }
 function openCustomerOrder(id){
  const o=orders.find(x=>x.id===id);if(!o)return;
