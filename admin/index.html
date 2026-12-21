@@ -73,7 +73,7 @@
   <button class="btn ghost" type="button" data-tab="activity-panel" data-page-title="Activity"><span class="nav-icon">◷</span>Activity</button>
   <button class="btn ghost" type="button" data-tab="messages-panel" data-page-title="Messages"><span class="nav-icon">✉</span>Messages <span id="admin-message-count" class="admin-message-count" hidden>0</span></button>
   <span class="admin-nav-divider">WORKSPACE</span>
-  <span class="admin-nav-unavailable" aria-disabled="true"><span class="nav-icon">⚙</span>Settings <small>Not available</small></span>
+  <button class="btn ghost" type="button" id="team-nav" data-tab="team-panel" data-page-title="Team & permissions" hidden><span class="nav-icon">⚙</span>Team & permissions</button>
 </div>
   <div id="overview-panel">
   <div class="admin-quick-actions"><button class="btn sm" type="button" data-go-tab="orders-panel">Review orders</button><button class="btn ghost sm" type="button" data-go-tab="projects-panel" data-open-editor="project">+ Project</button><button class="btn ghost sm" type="button" data-go-tab="services-panel" data-open-editor="service">+ Service</button><button class="btn ghost sm" type="button" data-go-tab="customers-panel">Customers</button></div><button class="admin-alert" type="button" data-go-tab="orders-panel"><span>Needs attention</span><b id="dash-alert-count">0 orders</b><small>Open orders waiting for action →</small></button>
@@ -166,6 +166,38 @@
   <div class="toolbar"><input id="messages-search" type="search" placeholder="Search name, email or message..."><select id="messages-filter"><option value="all">All messages</option><option value="new">New</option><option value="read">Read</option><option value="replied">Replied</option><option value="archived">Archived</option></select><span id="messages-total" class="dashboard-muted"></span></div>
   <div id="messages-list" class="list"><p class="msg">Open Messages to load your inbox.</p></div>
 </div>
+<div id="team-panel" hidden>
+  <div class="panel-intro"><div><h3>Team & permissions</h3><p class="msg">Add admins by email and choose exactly what they can access.</p></div><button class="btn ghost sm" id="team-refresh" type="button">Refresh</button></div>
+  <div class="review-card team-card">
+    <h3>Add or edit an admin</h3>
+    <p class="msg">The email must belong to the account they will use to sign in. You can change access any time.</p>
+    <form id="team-form" class="team-form">
+      <label>Email address<input id="team-email" type="email" placeholder="name@example.com" required></label>
+      <div class="team-permissions">
+        <label><input type="checkbox" id="perm-messages"> Customer messages — read and reply</label>
+        <label><input type="checkbox" id="perm-orders"> Orders — view and manage orders</label>
+        <label><input type="checkbox" id="perm-projects"> Projects — add, edit and delete</label>
+        <label><input type="checkbox" id="perm-services"> Services — manage services</label>
+        <label><input type="checkbox" id="perm-reviews"> Reviews — moderate reviews</label>
+        <label><input type="checkbox" id="perm-customers"> Customers — view customer profiles</label>
+        <label><input type="checkbox" id="perm-analytics"> Analytics — view reports</label>
+        <label><input type="checkbox" id="perm-activity"> Activity log — view admin activity</label>
+      </div>
+      <button class="btn" id="team-save" type="submit">Save admin access</button>
+    </form>
+    <p class="msg" id="team-status" role="status"></p>
+  </div>
+  <section class="review-card team-card">
+    <h3>Current admins</h3>
+    <div class="list" id="team-list"><p class="msg">Loading team…</p></div>
+  </section>
+  <section class="review-card team-card team-transfer">
+    <h3>Transfer Primary Admin</h3>
+    <p class="msg">Only the current Primary Admin can do this. The new Primary Admin must already be listed and have a confirmed account. Two separate confirmations are required.</p>
+    <label>New Primary Admin<select id="transfer-target"><option value="">Choose a team admin</option></select></label>
+    <button class="btn danger" id="transfer-primary" type="button">Transfer ownership</button>
+  </section>
+</div>
 <div id="activity-panel" hidden>
   <div class="panel-intro"><div><h3>Activity log</h3><p class="msg">A history of changes made from this admin panel.</p></div><button class="btn ghost sm" id="activity-export" type="button">Export CSV</button></div>
   <div class="toolbar"><input id="activity-search" type="search" placeholder="Search activity..."><select id="activity-filter"><option value="all">All actions</option><option value="create">Created</option><option value="update">Updated</option><option value="delete">Deleted</option><option value="publish">Published</option><option value="hide">Hidden</option><option value="export">Exported</option></select></div>
@@ -184,6 +216,7 @@
 <script src="../admin-reviews.js?v=20261221-livechat" defer></script>
 <script src="../admin-workspace.js?v=20261221-livechat" defer></script>
 <script src="../admin-messages.js?v=20261221-livechat" defer></script>
+<script src="../admin-team.js?v=20261221-team" defer></script>
 <script src="../site-ui.js?v=20261221-account-chat" defer></script>
 <script>
 (function(){
