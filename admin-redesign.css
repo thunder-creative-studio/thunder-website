@@ -10,7 +10,7 @@ body:has(#panel:not([hidden]))>header .wrap{max-width:1500px}
 body:has(#panel:not([hidden]))>header nav{min-height:64px}
 body:has(#panel:not([hidden])) .logo{font-family:var(--sans);font-weight:800;letter-spacing:.04em}
 body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
-#panel{max-width:1500px;margin:0 auto;padding:22px 28px 40px;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-areas:"head head" "nav content";gap:22px 28px;align-items:start}
+#panel{width:100%;max-width:1720px;margin:0 auto;padding:22px 28px 40px;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-areas:"head head" "nav content";gap:22px 28px;align-items:start}
 #panel[hidden]{display:none!important}
 #panel>.top{grid-area:head;margin:0;padding:4px 0 18px;border-bottom:1px solid var(--admin-line);align-items:center}
 #panel>.top h2{font:800 clamp(1.55rem,3vw,2rem)/1.2 var(--sans);text-transform:none;letter-spacing:-.04em}
