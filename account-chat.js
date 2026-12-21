@@ -76,12 +76,12 @@
   }
   async function render(rows) {
     if (!rows || !rows.length) {thread.innerHTML='<p class="thunder-chat-empty">No messages yet. Send us a message to start chatting.</p>';return;}
-    const ids=rows.map(m=>{const x=String(m.body||"").match(/^\\[\\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\\]\\]$/i);return x?x[1]:null;}).filter(Boolean);
+    const ids=rows.map(m=>{const x=String(m.body||"").match(/^\[\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\]\]$/i);return x?x[1]:null;}).filter(Boolean);
     let requests=[];
     if(ids.length){const result=await sb.from("custom_order_requests").select("id,title,instructions,questions,status,order_number").in("id",ids);if(!result.error)requests=result.data||[];}
     const byId=new Map(requests.map(x=>[x.id,x]));
     thread.innerHTML=rows.map(m=>{
-      const marker=String(m.body||"").match(/^\\[\\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\\]\\]$/i);
+      const marker=String(m.body||"").match(/^\[\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\]\]$/i);
       const request=marker?byId.get(marker[1]):null;
       const body=request?customFormMarkup(request):'<p>'+escapeHtml(m.body)+'</p>';
       return '<div class="thunder-chat-bubble '+(m.sender==="admin"?"staff":"visitor")+'"><small>'+(m.sender==="admin"?"Thunder team":"You")+'</small>'+body+'<time>'+new Date(m.created_at).toLocaleString()+'</time></div>';
