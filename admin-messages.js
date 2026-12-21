@@ -47,4 +47,15 @@
   $("#messages-filter").addEventListener("change",render);
   $("#messages-refresh").addEventListener("click",load);
   document.addEventListener("admin:messages",load);
+  async function refreshBadge(){
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session)return;
+    const {data:allowed}=await sb.rpc("is_admin");
+    if(allowed!==true)return;
+    const {count,error}=await sb.from("contact_messages").select("id",{count:"exact",head:true}).eq("status","new");
+    if(error)return;
+    const badge=document.querySelector("#admin-message-count");
+    if(badge){badge.textContent=count>99?"99+":String(count||0);badge.hidden=!count;}
+  }
+  refreshBadge();
 })();
