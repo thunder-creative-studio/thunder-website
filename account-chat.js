@@ -12,7 +12,7 @@
   launcher.type = "button";
   launcher.setAttribute("aria-label", "Open chat");
   launcher.setAttribute("aria-expanded", "false");
-  launcher.innerHTML = '<span aria-hidden="true">✦</span><span>Chat</span>';
+  launcher.innerHTML = '<span aria-hidden="true">✦</span><span>Chat</span><i class="thunder-chat-unread" hidden></i>';
 
   const panel = document.createElement("section");
   panel.id = "thunder-chat-panel";
@@ -22,7 +22,7 @@
   panel.innerHTML = `
     <header class="thunder-chat-head">
       <div><b>Chat with Thunder</b><small>Send us a message</small></div>
-      <button type="button" class="thunder-chat-close" aria-label="Close chat">×</button>
+      <div class="thunder-chat-head-actions"><button type="button" class="thunder-chat-end">End chat</button><button type="button" class="thunder-chat-close" aria-label="Close chat">×</button></div>
     </header>
     <div class="thunder-chat-content">
       <div class="thunder-chat-thread" id="thunder-chat-thread">
@@ -42,6 +42,14 @@
   let session = null;
   let poll = null;
   let sending = false;
+  let chatEnded = false;
+  const unreadDot = launcher.querySelector(".thunder-chat-unread");
+  const seenKey = () => "thunder-chat-seen-" + (session?.user?.id || "guest");
+  function updateUnread(lastAdminAt) {
+    const seen = localStorage.getItem(seenKey()) || "";
+    const unread = !!lastAdminAt && (!seen || new Date(lastAdminAt).getTime() > new Date(seen).getTime());
+    unreadDot.hidden = !unread || !panel.hidden;
+  }
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -71,6 +79,15 @@
     }
     status.textContent = "";
     render(data || []);
+    const stateResult = await sb.rpc("get_contact_chat_state");
+    const state = stateResult.data?.[0] || null;
+    chatEnded = state?.status === "archived";
+    const endButton = $(".thunder-chat-end");
+    if(endButton){endButton.disabled=chatEnded;endButton.textContent=chatEnded?"Chat ended":"End chat";}
+    form.hidden = chatEnded;
+    if(chatEnded) status.textContent = "This chat has ended. Send a new message to reopen it.";
+    if(!panel.hidden && state?.last_admin_at) localStorage.setItem(seenKey(),state.last_admin_at);
+    updateUnread(state?.last_admin_at);
   }
 
   async function checkAccess() {
@@ -93,9 +110,7 @@
     }
     if (!launcher.isConnected) document.body.append(launcher, panel);
     await refresh();
-    if (!poll) poll = setInterval(() => {
-      if (session && !panel.hidden) refresh();
-    }, 10000);
+    if (!poll) poll = setInterval(() => { if (session) refresh(); }, 10000);
   }
 
   launcher.addEventListener("click", async () => {
@@ -103,12 +118,19 @@
     launcher.setAttribute("aria-expanded", String(!panel.hidden));
     if (!panel.hidden) {
       await refresh();
-      form.elements.body.focus();
+      if(!chatEnded) form.elements.body.focus();
     }
   });
   $(".thunder-chat-close").addEventListener("click", () => {
     panel.hidden = true;
     launcher.setAttribute("aria-expanded", "false");
+  });
+  $(".thunder-chat-end").addEventListener("click", async () => {
+    if(chatEnded)return;
+    if(!confirm("End this conversation? You can reopen it later by sending a new message."))return;
+    const {error}=await sb.rpc("end_contact_chat");
+    if(error){status.textContent="Couldn\'t end this chat. Please try again.";return;}
+    await refresh();
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
