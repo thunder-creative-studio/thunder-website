@@ -34,10 +34,20 @@
     const {error}=await sb.from("contact_message_replies").insert({message_id:id,sender:"admin",body});
     button.disabled=false;button.textContent="Send reply";
     if(error){alert("Reply could not be sent. Check admin access.");return;}
-    await sb.from("contact_messages").update({status:"replied",updated_at:new Date().toISOString()}).eq("id",id);
+    const sentAt=new Date().toISOString();
+    await sb.from("contact_messages").update({status:"replied",updated_at:sentAt}).eq("id",id);
     if(window.ThunderAdminLog)window.ThunderAdminLog("reply","contact_message",id,"Replied to website chat");
-    form.elements.body.value="";
-    await load(id);
+    const thread=card.querySelector(".admin-chat-thread");
+    const bubble=document.createElement("div");bubble.className="admin-chat-bubble admin";
+    const who=document.createElement("small");who.textContent="You";
+    const message=document.createElement("p");message.textContent=body;
+    const time=document.createElement("time");time.textContent=fmt(sentAt);
+    bubble.append(who,message,time);thread.appendChild(bubble);
+    const summary=card.querySelector(".message-card-summary");
+    const replyCount=summary&&summary.querySelectorAll("small")[1];
+    if(replyCount)replyCount.textContent=fmt(messages.find(m=>m.id===id)?.created_at)+" · "+(replies.filter(r=>r.message_id===id).length+1)+" replies";
+    const statusLabel=card.querySelector(".message-status");if(statusLabel){statusLabel.textContent="replied";statusLabel.className="message-status replied";}
+    card.open=true;form.elements.body.value="";message.scrollIntoView({block:"nearest",behavior:"smooth"});form.elements.body.focus();
   });
   $("#messages-list").addEventListener("click",async e=>{
     const card=e.target.closest("[data-message-id]");if(!card)return;const id=card.dataset.messageId;
