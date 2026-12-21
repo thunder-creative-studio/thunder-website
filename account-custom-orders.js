@@ -35,7 +35,7 @@
   }).join("")||'<p class="msg">No custom order requests yet.</p>';
   root.querySelector("[data-new-custom]").disabled=siteBanned;
   root.querySelector("[data-new-custom]").textContent=siteBanned?"Website access restricted":"Request a custom order";
-  if(siteBanned){root.hidden=true;note("Your website access is restricted"+(ban.expires_at?" until "+new Date(ban.expires_at).toLocaleString():" permanently")+".",true);
+  if(siteBanned){root.hidden=true;note("Your website access is restricted"+(ban.expires_at?" until "+new Date(ban.expires_at).toLocaleString():" permanently")+".",true);}
   root.querySelectorAll(".custom-order-form").forEach(form=>form.addEventListener("submit",async e=>{
    e.preventDefault();const button=form.querySelector("button"),status=form.querySelector("[data-form-status]"),values={};
    const req=requests.find(x=>x.id===form.dataset.request);
