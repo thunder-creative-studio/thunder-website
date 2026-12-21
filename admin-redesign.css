@@ -383,3 +383,11 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
  #panel .message-selected .admin-chat-reply{grid-template-columns:1fr}
  #panel .message-selected .admin-chat-reply .btn{width:100%}
 }
+
+
+/* Keep the admin workspace navigation stacked vertically on mobile. */
+@media(max-width:760px){
+ #panel.mobile-nav-open>.admin-tabs{display:flex!important;flex-direction:column!important;grid-template-columns:1fr!important;align-items:stretch;}
+ #panel>.admin-tabs .admin-nav-divider{grid-column:auto;width:auto;}
+ #panel>.admin-tabs button{width:100%;flex:0 0 auto;}
+}
