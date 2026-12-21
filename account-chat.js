@@ -47,7 +47,8 @@
   let sending = false;
   let chatEnded = false;
   let chatBanned = false;
-  let chatBanReason = "";\n  let siteBanned = false;
+  let chatBanReason = "";
+  let siteBanned = false;
   const unreadDot = launcher.querySelector(".thunder-chat-unread");
   const seenKey = () => "thunder-chat-seen-" + (session?.user?.id || "guest");
   function updateUnread(lastAdminAt) {
@@ -142,7 +143,11 @@
           clearTimeout(liveTimer);
           liveTimer=setTimeout(()=>{if(session)refresh();},80);
         })
-        .on("postgres_changes",{event:"*",schema:"public",table:"customer_access_bans",filter:"user_id=eq."+liveUserId},()=>{\n          clearTimeout(liveTimer);\n          liveTimer=setTimeout(()=>{if(session)refresh();},50);\n        })\n        .on("postgres_changes",{event:"*",schema:"public",table:"customer_chat_bans",filter:"user_id=eq."+liveUserId},()=>{
+        .on("postgres_changes",{event:"*",schema:"public",table:"customer_access_bans",filter:"user_id=eq."+liveUserId},()=>{
+          clearTimeout(liveTimer);
+          liveTimer=setTimeout(()=>{if(session)refresh();},50);
+        })
+        .on("postgres_changes",{event:"*",schema:"public",table:"customer_chat_bans",filter:"user_id=eq."+liveUserId},()=>{
           clearTimeout(liveTimer);
           liveTimer=setTimeout(()=>{if(session)refresh();},50);
         })
