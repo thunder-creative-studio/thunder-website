@@ -7,6 +7,45 @@
   const tabPermissions={"projects-panel":"projects","services-panel":"services","orders-panel":"orders","reviews-panel":"reviews","customers-panel":"customers","analytics-panel":"analytics","activity-panel":"activity","messages-panel":"messages"};
   let access=null,team=[];
   function say(el,msg,bad=false){if(el){el.textContent=msg;el.className="msg"+(bad?" err":"");}}
+  function siteDialog({title,message,confirmText="Confirm",inputPlaceholder="",danger=false}){
+    return new Promise(resolve=>{
+      let modal=$("#team-action-dialog");
+      if(!modal){
+        modal=document.createElement("div");
+        modal.id="team-action-dialog";
+        modal.className="team-action-backdrop";
+        modal.innerHTML='<section class="team-action-modal" role="dialog" aria-modal="true" aria-labelledby="team-action-title"><h3 id="team-action-title"></h3><p id="team-action-message"></p><input id="team-action-input" type="text" autocomplete="off" hidden><div class="team-action-buttons"><button type="button" class="btn ghost" data-dialog-cancel>Cancel</button><button type="button" class="btn danger" data-dialog-confirm>Confirm</button></div></section>';
+        document.body.append(modal);
+      }
+      const input=modal.querySelector("#team-action-input");
+      modal.querySelector("#team-action-title").textContent=title;
+      modal.querySelector("#team-action-message").textContent=message;
+      modal.querySelector("[data-dialog-confirm]").textContent=confirmText;
+      modal.querySelector("[data-dialog-confirm]").classList.toggle("danger",danger);
+      input.hidden=!inputPlaceholder;
+      input.value="";
+      input.placeholder=inputPlaceholder||"";
+      modal.hidden=false;
+      const finish=value=>{
+        modal.hidden=true;
+        modal.querySelector("[data-dialog-cancel]").removeEventListener("click",cancel);
+        modal.querySelector("[data-dialog-confirm]").removeEventListener("click",yes);
+        modal.removeEventListener("click",outside);
+        document.removeEventListener("keydown",escape);
+        resolve(value);
+      };
+      const cancel=()=>finish(null);
+      const yes=()=>finish(inputPlaceholder?input.value:true);
+      const outside=e=>{if(e.target===modal)cancel();};
+      const escape=e=>{if(e.key==="Escape")cancel();};
+      modal.querySelector("[data-dialog-cancel]").addEventListener("click",cancel);
+      modal.querySelector("[data-dialog-confirm]").addEventListener("click",yes);
+      modal.addEventListener("click",outside);
+      document.addEventListener("keydown",escape);
+      (inputPlaceholder?input:modal.querySelector("[data-dialog-confirm]")).focus();
+    });
+  }
+
   function setActiveTab(id){
     const nav=$('[data-tab="'+id+'"]');
     if(nav)nav.click();
@@ -81,13 +120,13 @@
     const edit=e.target.closest("[data-edit-staff]");
     if(edit){const member=team.find(x=>x.email===edit.dataset.editStaff);if(!member)return;$("#team-email").value=member.email;setPermissionForm(member.permissions||{});$("#team-save").textContent="Save permissions";$("#team-form").scrollIntoView({behavior:"smooth",block:"start"});return;}
     const remove=e.target.closest("[data-remove-staff]");
-    if(remove){const email=remove.dataset.removeStaff;if(!confirm("Remove admin access for "+email+"?"))return;const {error}=await sb.rpc("admin_remove_staff",{p_email:email});if(error){say($("#team-status"),error.message,true);return;}say($("#team-status"),"Admin access removed.");await loadTeam();}
+    if(remove){const email=remove.dataset.removeStaff;const accepted=await siteDialog({title:"Remove admin access?",message:"This will remove admin access for "+email+". They will no longer be able to use the admin panel.",confirmText:"Remove admin",danger:true});if(!accepted)return;const {error}=await sb.rpc("admin_remove_staff",{p_email:email});if(error){say($("#team-status"),error.message,true);return;}say($("#team-status"),"Admin access removed.");await loadTeam();}
   });
   $("#team-refresh")?.addEventListener("click",loadTeam);
   $("#transfer-primary")?.addEventListener("click",async()=>{
     const email=$("#transfer-target").value;
     if(!email){say($("#team-status"),"Choose an existing team admin first.",true);return;}
-    if(!confirm("First confirmation: transfer Primary Admin ownership to "+email+"? This changes who controls the team."))return;
+    const accepted=await siteDialog({title:"Transfer Primary Admin?",message:"Transfer Primary Admin ownership to "+email+"? This changes who controls the team.",confirmText:"Continue",danger:true});if(!accepted)return;
     const {error:startError}=await sb.rpc("admin_begin_primary_transfer",{p_target_email:email});
     if(startError){say($("#team-status"),startError.message,true);return;}
     const phrase=prompt("Second confirmation: type exactly TRANSFER PRIMARY ADMIN to complete the transfer.");
