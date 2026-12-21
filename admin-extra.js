@@ -7,7 +7,7 @@ const say=(el,t,kind)=>{el.textContent=t;el.className="msg"+(kind?" "+kind:"")};
 let services=[],editingService=null,orders=[],activeOrder=null;
 const tabs=[...document.querySelectorAll("[data-tab]")];
 function showTab(id){
- ["overview-panel","projects-panel","services-panel","orders-panel","reviews-panel","customers-panel","analytics-panel","activity-panel","messages-panel","team-panel"].forEach(x=>$("#"+x).hidden=x!==id);
+ ["overview-panel","projects-panel","services-panel","orders-panel","reviews-panel","customers-panel","analytics-panel","activity-panel","messages-panel","custom-orders-panel","team-panel"].forEach(x=>$("#"+x).hidden=x!==id);
  tabs.forEach(b=>b.className=b.dataset.tab===id?"btn":"btn ghost");
  if(id==="overview-panel")window.dispatchEvent(new Event("admin:dashboard"));
  if(id==="services-panel")loadServices();
