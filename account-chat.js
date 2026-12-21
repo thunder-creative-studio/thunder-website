@@ -7,8 +7,13 @@
  function customFormMarkup(r){
    const questions=Array.isArray(r.questions)?r.questions:[];
    let html='<div class="chat-custom-order"><div class="chat-custom-order-head"><span>✧ Custom order form</span><b>'+esc(r.title)+'</b></div>'+(r.instructions?'<p>'+esc(r.instructions)+'</p>':'')+'<form class="chat-custom-form" data-request="'+esc(r.id)+'">';
+   let sectionOpen=false;
    questions.forEach((q,i)=>{
-     if(q.kind==="section"){html+='<section class="chat-form-section"><h4>'+esc(q.title||"Details")+'</h4>'+(q.description?'<p>'+esc(q.description)+'</p>':'');return;}
+     if(q.kind==="section"){
+       if(sectionOpen)html+='</section>';
+       html+='<section class="chat-form-section"><h4>'+esc(q.title||"Details")+'</h4>'+(q.description?'<p>'+esc(q.description)+'</p>':'');
+       sectionOpen=true;return;
+     }
      const key=q.key||"q_"+i,required=q.required?"required":"",req=q.required?'<em>*</em>':"";
      let field="";
      if(q.type==="textarea")field='<textarea name="'+esc(key)+'" '+required+'></textarea>';
@@ -16,6 +21,7 @@
      else field='<input name="'+esc(key)+'" type="'+(["number","date"].includes(q.type)?q.type:"text")+'" '+required+'>';
      html+='<label class="chat-form-question"><span>'+esc(q.label)+' '+req+'</span>'+field+'</label>';
    });
+   if(sectionOpen)html+='</section>';
    html+='<button class="btn" type="submit">Submit answers</button><p class="chat-form-status" role="status"></p></form></div>';
    return html;
  }
