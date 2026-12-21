@@ -27,11 +27,11 @@
  }
  async function render(rows){
    if(!rows?.length){thread.innerHTML='<p class="account-chat-empty">No messages yet. Send a message below to start chatting.</p>';return;}
-   const ids=rows.map(x=>{const m=String(x.body||"").match(/^\\[\\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\\]\\]$/i);return m?m[1]:null;}).filter(Boolean);
+   const ids=rows.map(x=>{const m=String(x.body||"").match(/^\[\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\]\]$/i);return m?m[1]:null;}).filter(Boolean);
    let requests=[];
    if(ids.length){const r=await sb.from("custom_order_requests").select("id,title,instructions,questions,status,order_number").in("id",ids);if(!r.error)requests=r.data||[];}
    thread.innerHTML=rows.map(m=>{
-     const marker=String(m.body||"").match(/^\\[\\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\\]\\]$/i);
+     const marker=String(m.body||"").match(/^\[\[CUSTOM_ORDER_FORM:([0-9a-f-]+)\]\]$/i);
      if(marker){const req=requests.find(x=>x.id===marker[1]);if(!req)return '<div class="account-chat-bubble staff"><small>Our team</small><p>Custom order form is no longer available.</p><time>'+fmt(m.sent_at)+'</time></div>';
        const content=req.status==="form_ready"?customFormMarkup(req):req.status==="submitted"?'<div class="chat-custom-order"><b>✓ Answers submitted</b><p>Your answers were received. Order reference: <strong>'+esc(req.order_number||"Created")+'</strong>. You can track it in My Orders.</p></div>':'<div class="chat-custom-order"><b>'+esc(req.title)+'</b><p>Form status: '+esc(req.status.replaceAll("_"," "))+'</p></div>';
        return '<div class="account-chat-bubble staff"><small>Our team · Custom order</small>'+content+'<time>'+fmt(m.sent_at)+'</time></div>';
