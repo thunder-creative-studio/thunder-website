@@ -15,7 +15,7 @@
     const userIds=[...new Set(messages.map(m=>m.user_id).filter(Boolean))];
     customerProfiles=[];
     if(userIds.length){
-      const [profilesResult,bansResult]=await Promise.all([
+      const [profilesResult]=await Promise.all([
         sb.from("customer_profiles").select("user_id,full_name,email,phone,company,address,city,postal_code").in("user_id",userIds)
       ]);
       if(!profilesResult.error)customerProfiles=profilesResult.data||[];
