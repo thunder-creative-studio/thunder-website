@@ -36,7 +36,7 @@
       const details=[["Full name",profile.full_name||m.name],["Email",profile.email||m.email],["Phone",profile.phone],["Company",profile.company],["Address",profile.address],["City",profile.city],["Postal code",profile.postal_code],["Customer ID",m.user_id]];
       const detailHtml=details.filter(x=>x[1]).map(x=>'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join("");
       const replyUi=m.status==="archived"?'<p class="admin-chat-ended-note">This conversation has ended. The customer must start a new chat before you can reply.</p>':'<form class="admin-chat-reply"><textarea name="body" required maxlength="5000" rows="2" placeholder="Reply to '+esc(m.name)+'..."></textarea><button class="btn sm" type="submit">Send reply</button></form>';
-      return '<details class="item message-card" data-message-id="'+esc(m.id)+'" data-user-id="'+esc(m.user_id||"")+'"><summary class="message-card-summary"><span class="message-summary-main"><b>'+esc(m.subject)+'</b><small>'+esc(m.name)+' · '+esc(m.email)+'</small><small>'+fmt(m.created_at)+' · '+thread.length+' replies</small></span><span class="message-summary-side"><span class="message-status '+esc(m.status)+'">'+(m.status==="archived"?"ended":esc(m.status))+'</span>'+(m.status==="new"?'<i class="message-unread-dot" aria-label="Unread"></i>':"")+'<span class="message-open-label">Open conversation ↓</span></span></summary><div class="message-detail"><button type="button" class="btn ghost sm message-back" data-back-to-inbox>← Back to chats</button><section class="admin-customer-info"><div class="admin-customer-info-actions"><b>Customer information</b><button type="button" class="btn ghost sm" data-customer-details>View all details</button></div><div class="admin-customer-details" hidden>'+detailHtml+'</div></section><div class="admin-chat-thread"><div class="admin-chat-bubble customer"><small>Customer</small><p>'+esc(m.message)+'</p><time>'+fmt(m.created_at)+'</time></div>'+thread.map(r=>'<div class="admin-chat-bubble '+(r.sender==="admin"?"admin":"customer")+'"><small>'+(r.sender==="admin"?"You":"Customer")+'</small><p>'+(String(r.body||'').startsWith('[[CUSTOM_ORDER_FORM:')?'Custom order form sent to customer':esc(r.body))+'</p><time>'+fmt(r.created_at)+'</time></div>').join("")+'</div>'+replyUi+'<div class="message-actions">'+(m.status==="new"?'<button class="btn ghost sm" type="button" data-message-status="read">Mark read</button>':"")+(m.status!=="archived"?'<button class="btn ghost sm danger" type="button" data-end-chat>End chat</button>':'<span class="message-status message-end-status">Chat ended</span>')+'<button class="btn ghost sm" type="button" data-create-custom-order>Create Custom Order</button><button class="btn ghost sm danger" type="button" data-message-delete>Delete</button></div></div></details>';
+      return '<details class="item message-card" data-message-id="'+esc(m.id)+'" data-user-id="'+esc(m.user_id||"")+'"><summary class="message-card-summary"><span class="message-summary-main"><b>'+esc(m.subject)+'</b><small>'+esc(m.name)+' · '+esc(m.email)+'</small><small>'+fmt(m.created_at)+' · '+thread.length+' replies</small></span><span class="message-summary-side"><span class="message-status '+esc(m.status)+'">'+(m.status==="archived"?"ended":esc(m.status))+'</span>'+(m.status==="new"?'<i class="message-unread-dot" aria-label="Unread"></i>':"")+'<span class="message-open-label">Open conversation ↓</span></span></summary><div class="message-detail"><button type="button" class="btn ghost sm message-back" data-back-to-inbox>← Back to chats</button><section class="admin-customer-info"><div class="admin-customer-info-actions"><b>Customer information</b><button type="button" class="btn ghost sm" data-customer-details>View all details</button></div><div class="admin-customer-details" hidden>'+detailHtml+'</div></section><div class="admin-chat-thread"><div class="admin-chat-bubble customer"><small>Customer</small><p>'+esc(m.message)+'</p><time>'+fmt(m.created_at)+'</time></div>'+thread.map(r=>'<div class="admin-chat-bubble '+(r.sender==="admin"?"admin":"customer")+'" data-reply-id="'+esc(r.id)+'"><small>'+(r.sender==="admin"?"You":"Customer")+'</small><p>'+(String(r.body||'').startsWith('[[CUSTOM_ORDER_FORM:')?'Custom order form sent to customer':esc(r.body))+'</p><time>'+fmt(r.created_at)+'</time></div>').join("")+'</div>'+replyUi+'<div class="message-actions">'+(m.status==="new"?'<button class="btn ghost sm" type="button" data-message-status="read">Mark read</button>':"")+(m.status!=="archived"?'<button class="btn ghost sm danger" type="button" data-end-chat>End chat</button>':'<span class="message-status message-end-status">Chat ended</span>')+'<button class="btn ghost sm" type="button" data-create-custom-order>Create Custom Order</button><button class="btn ghost sm danger" type="button" data-message-delete>Delete</button></div></div></details>';
     }).join("")||'<p class="msg">No conversations found.</p>';
   }
   async function update(id,status){const {error}=await sb.from("contact_messages").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error){alert("Could not update conversation.");return;}await load();}
@@ -100,13 +100,35 @@
   function syncLive(){
     clearTimeout(liveTimer);
     liveTimer=setTimeout(async()=>{
-      const active=document.querySelector("#messages-list details[open]");
-      const id=active?.dataset.messageId||null;
-      const field=active?.querySelector('textarea[name="body"]');
-      const draft=field?.value||"";
-      const restoreFocus=!!field&&document.activeElement===field;
-      if(!root.hidden)await load(id,draft,restoreFocus);
-      else await badge();
+      if(root.hidden){await badge();return;}
+      const active=$("#messages-list details[open]");
+      if(!active){await load();return;}
+      // Never rebuild the open conversation on realtime events: that destroys
+      // the focused input and makes the chat appear to restart/blink.
+      const id=active.dataset.messageId;
+      const thread=active.querySelector(".admin-chat-thread");
+      if(!thread)return;
+      const {data,error}=await sb.from("contact_message_replies")
+        .select("id,message_id,sender,body,created_at")
+        .eq("message_id",id).order("created_at",{ascending:true});
+      if(error)return;
+      const existing=new Set([...thread.querySelectorAll("[data-reply-id]")].map(el=>el.dataset.replyId));
+      (data||[]).forEach(r=>{
+        if(existing.has(r.id))return;
+        const bubble=document.createElement("div");
+        bubble.className="admin-chat-bubble "+(r.sender==="admin"?"admin":"customer");
+        bubble.dataset.replyId=r.id;
+        const who=document.createElement("small");who.textContent=r.sender==="admin"?"You":"Customer";
+        const body=document.createElement("p");
+        body.textContent=String(r.body||"").startsWith("[[CUSTOM_ORDER_FORM:")?"Custom order form sent to customer":r.body;
+        const time=document.createElement("time");time.textContent=fmt(r.created_at);
+        bubble.append(who,body,time);thread.appendChild(bubble);
+      });
+      if((data||[]).length){thread.scrollTop=thread.scrollHeight;}
+      const summary=active.querySelector(".message-card-summary");
+      const count=summary?.querySelectorAll("small")[1];
+      if(count)count.textContent=fmt(messages.find(m=>m.id===id)?.created_at)+" · "+(data||[]).length+" replies";
+      await badge();
     },250);
   }
   badge();
