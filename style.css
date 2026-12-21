@@ -894,3 +894,17 @@ body.project-modal-open{overflow:hidden}
 /* Keep the account-only chat launcher fully hidden while signed out. */
 #thunder-chat-launcher[hidden]{display:none!important}
 .thunder-chat-empty{align-self:center;max-width:260px;margin:auto;text-align:center;color:#AAB8CB;font-size:.82rem;line-height:1.6;padding:20px}
+
+
+/* Order submission confirmation */
+.confirmation[hidden]{display:none!important}
+.confirmation{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:22px;background:rgba(3,10,22,.88);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.confirmation.open{opacity:1;visibility:visible}
+.confirmation-card{position:relative;width:min(100%,560px);padding:clamp(24px,5vw,42px);border:1px solid rgba(45,180,255,.3);border-radius:22px;background:radial-gradient(420px circle at 50% 0,rgba(45,180,255,.13),transparent 70%),linear-gradient(155deg,#10294b,#07152a);box-shadow:0 28px 90px rgba(0,0,0,.55);text-align:center}
+.confirmation-mark{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:rgba(67,205,145,.14);border:1px solid rgba(103,226,170,.5);color:#75e4ac;font-size:2rem;font-weight:900}
+.confirmation-card h2{font-size:clamp(1.7rem,5vw,2.3rem);margin:8px 0}.confirmation-card .lead{max-width:42ch}
+.confirmation-ref{display:grid;gap:5px;margin:24px auto 12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(2,10,22,.35)}
+.confirmation-ref small,.confirmation-card .note{color:var(--muted)}.confirmation-ref strong{font-size:1.25rem;letter-spacing:.08em;overflow-wrap:anywhere}
+.confirmation-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.confirmation-close{position:absolute;top:14px;right:16px;z-index:1;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.06);color:var(--text);font-size:1.5rem;cursor:pointer}
+@media(max-width:520px){.confirmation{padding:14px}.confirmation-card{padding:28px 18px}.confirmation-actions{display:grid}.confirmation-actions .btn{width:100%}}
