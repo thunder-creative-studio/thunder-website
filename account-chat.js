@@ -63,7 +63,9 @@
 
   function customFormMarkup(r){
     const questions=Array.isArray(r.questions)?r.questions:[];
-    let html='<article class="chat-custom-order"><div class="chat-custom-order-head"><small>✦ CUSTOM ORDER REQUEST</small><b>'+escapeHtml(r.title)+'</b></div>'+(r.instructions?'<p>'+escapeHtml(r.instructions)+'</p>':'')+'<form class="chat-custom-form" data-request="'+escapeHtml(r.id)+'">';
+    let html='<article class="chat-custom-order"><div class="chat-custom-order-head"><small>✦ CUSTOM ORDER REQUEST</small><b>'+escapeHtml(r.title)+'</b></div>'+(r.instructions?'<p>'+escapeHtml(r.instructions)+'</p>':'');
+    if(r.status==="submitted")return html+'<p class="chat-form-status">✓ Your answers were submitted'+(r.order_number?' · Order '+escapeHtml(r.order_number):'')+'. Our team will review them.</p></article>';
+    html+='<form class="chat-custom-form" data-request="'+escapeHtml(r.id)+'">';
     let sectionOpen=false;
     questions.forEach((q,i)=>{
       if(q.kind==="section"){if(sectionOpen)html+='</section>';html+='<section class="chat-form-section"><h4>'+escapeHtml(q.title||"Details")+'</h4>'+(q.description?'<p>'+escapeHtml(q.description)+'</p>':'');sectionOpen=true;return;}
