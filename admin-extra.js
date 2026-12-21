@@ -90,7 +90,7 @@ async function reviewOrder(id){
  $("#order-heading").textContent=(o.order_number||"Order")+" · "+(o.title||"Project request");
  const fields=[["Customer",p.full_name],["Email",p.email],["Phone",p.phone],["Business / company",p.company]];
  $("#customer-fields").innerHTML=fields.map(([k,v])=>'<div class="review-field"><small>'+k+'</small><b>'+esc(v||"Not provided")+'</b></div>').join("");
-  const excluded=new Set(["name","email","phone","brand","service","budget"]); const seenDetails=new Set(); const details=String(o.description||"").split("\n").map(line=>line.trim()).filter(line=>{if(!line)return false;const i=line.indexOf(":");if(i>0&&excluded.has(line.slice(0,i).trim().toLowerCase()))return false;const key=line.toLowerCase();if(seenDetails.has(key))return false;seenDetails.add(key);return true}).join("\n"); $("#description").textContent=details||"No additional project details provided.";
+   const excluded=new Set(["name","email","phone","brand","service","budget"]); const seenLines=new Set(),seenValues=new Set(); const details=String(o.description||"").split("\n").map(line=>line.trim()).filter(line=>{if(!line)return false;const i=line.indexOf(":");const label=i>0?line.slice(0,i).trim().toLowerCase():"";const value=(i>0?line.slice(i+1):line).trim();if(excluded.has(label)||!value)return false;const normalize=s=>s.toLowerCase().replace(/\s+/g," ").trim();const key=normalize(line),valueKey=normalize(value);if(seenLines.has(key)||seenValues.has(valueKey))return false;seenLines.add(key);seenValues.add(valueKey);return true}).join("\n"); $("#description").textContent=details||"No additional project details provided.";
 
 
  $("#budget").textContent=o.customer_budget||"Not specified";$("#created").textContent=new Date(o.created_at).toLocaleString();
