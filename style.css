@@ -933,3 +933,21 @@ body.project-modal-open{overflow:hidden}
 .chat-custom-form input,.chat-custom-form select,.chat-custom-form textarea{width:100%;min-width:0;padding:9px;border:1px solid #30445F;border-radius:8px;background:#061326;color:#F4F7FC;font:500 .78rem/1.5 var(--sans)}
 .chat-custom-form textarea{min-height:65px}.chat-custom-form button{width:100%;margin-top:7px;padding:9px}
 .chat-form-status{font-size:.72rem;color:#AAB8CB;margin:0}
+
+/* Site-wide desktop workspace sizing and project request layout refinement. */
+@media(min-width:900px){
+  .wrap{max-width:1720px}
+  #order>.wrap{width:min(calc(100% - 64px),1280px);max-width:1280px}
+  #order form#f{max-width:1180px}
+}
+@media(min-width:1400px){
+  #order>.wrap{width:min(calc(100% - 88px),1380px);max-width:1380px}
+  #order form#f{max-width:1280px;padding:44px 52px}
+}
+#order form#f #extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;min-width:0}
+#order form#f #extra>label.f,#order form#f #extra>fieldset{min-width:0}
+#order form#f #extra fieldset{padding:0;border:0;display:grid;gap:9px}
+#order form#f #extra .chips{gap:8px}
+#order form#f #extra .chip{min-width:0}
+#order form#f #extra .chip span{height:100%;display:flex;align-items:center}
+@media(max-width:700px){#order form#f #extra{grid-template-columns:1fr}}
