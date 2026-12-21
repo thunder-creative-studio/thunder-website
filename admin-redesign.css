@@ -307,3 +307,27 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
  #panel .dashboard-columns{grid-template-columns:1fr}
  .admin-global-search{width:min(260px,25vw)}
 }
+
+
+/* Admin inbox: compact conversation list, open a thread only when selected. */
+#panel details.message-card{display:block;padding:0;overflow:hidden}
+#panel .message-card-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;cursor:pointer;list-style:none}
+#panel .message-card-summary::-webkit-details-marker{display:none}
+#panel .message-summary-main{display:grid;gap:4px;min-width:0}
+#panel .message-summary-main b{font-size:.94rem;overflow-wrap:anywhere}
+#panel .message-summary-main small{color:var(--admin-muted);font-size:.78rem;overflow-wrap:anywhere}
+#panel .message-summary-side{display:grid;justify-items:end;gap:7px;flex:none}
+#panel .message-open-label{font-size:.72rem;color:#7BD2FF}
+#panel .message-detail{padding:0 16px 16px;border-top:1px solid var(--admin-line)}
+#panel details.message-card[open] .message-open-label{font-size:0}
+#panel details.message-card[open] .message-open-label:after{content:"Close conversation ↑";font-size:.72rem}
+#panel .team-card{margin-top:16px}
+#panel .team-form{max-width:none;display:grid;gap:14px;margin-top:14px}
+#panel .team-form>label{display:grid;gap:7px;max-width:560px}
+#panel .team-permissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px;background:#071326;border:1px solid var(--admin-line);border-radius:12px}
+#panel .team-permissions label{display:flex;align-items:center;gap:9px;font-size:.86rem;color:var(--admin-text)}
+#panel .team-permissions input{width:17px;height:17px;accent-color:var(--admin-pink)}
+#panel .team-primary{font-size:.7rem;letter-spacing:.08em;color:#7BD2FF;font-weight:800}
+#panel .team-transfer{border-color:rgba(255,120,120,.35)}
+#panel #transfer-target{display:block;width:100%;max-width:560px;margin:10px 0 14px}
+@media(max-width:600px){#panel .message-card-summary{align-items:flex-start;padding:13px;gap:8px}#panel .message-summary-side{max-width:100px}#panel .message-open-label{font-size:.66rem;text-align:right}#panel .team-permissions{grid-template-columns:1fr}}
