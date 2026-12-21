@@ -4,7 +4,7 @@
   const $=s=>root.querySelector(s),esc=window.Thunder.escapeHtml;
   let messages=[],replies=[];
   const fmt=v=>v?new Date(v).toLocaleString():"—";
-  async function load(openId=null){
+  async function load(openId=null,draft="",restoreFocus=false){
     $("#messages-list").innerHTML='<p class="msg">Loading conversations...</p>';
     const {data,error}=await sb.from("contact_messages").select("id,name,email,subject,message,status,created_at").order("created_at",{ascending:false}).limit(500);
     if(error){$("#messages-list").innerHTML='<p class="msg err">Could not load conversations.</p>';return;}
@@ -16,7 +16,7 @@
     if(count){count.textContent=unread>99?"99+":String(unread);count.hidden=!unread;}
     if(nav)nav.classList.toggle("admin-nav-has-unread",unread>0);
     render();
-    if(openId){const card=[...$("#messages-list").querySelectorAll("[data-message-id]")].find(el=>el.dataset.messageId===openId);if(card){card.open=true;const replyBox=card.querySelector('textarea[name="body"]');if(replyBox)replyBox.focus({preventScroll:true});}}
+    if(openId){const card=[...$("#messages-list").querySelectorAll("[data-message-id]")].find(el=>el.dataset.messageId===openId);if(card){card.open=true;const replyBox=card.querySelector('textarea[name="body"]');if(replyBox){replyBox.value=draft;if(restoreFocus)replyBox.focus({preventScroll:true});}}}
   }
   function render(){
     const term=($("#messages-search").value||"").trim().toLowerCase(),filter=$("#messages-filter").value;
@@ -72,5 +72,23 @@
   $("#messages-search").addEventListener("input",render);$("#messages-filter").addEventListener("change",render);$("#messages-refresh").addEventListener("click",load);
   window.addEventListener("admin:messages",load);
   async function badge(){const {data:{session}}=await sb.auth.getSession();if(!session)return;const {data:ok}=await sb.rpc("is_admin");if(ok!==true)return;const {count}=await sb.from("contact_messages").select("id",{count:"exact",head:true}).eq("status","new");const el=document.querySelector("#admin-message-count"),nav=document.querySelector('[data-tab="messages-panel"]');if(el){el.textContent=count>99?"99+":String(count||0);el.hidden=!count;}if(nav)nav.classList.toggle("admin-nav-has-unread",!!count);const list=$("#messages-list");if(!root.hidden&&list&&!list.querySelector("details[open]")){const search=$("#messages-search").value||"",filter=$("#messages-filter").value;if(!search&&filter==="all")await load();}}
-  badge();setInterval(badge,10000);
+  let liveTimer=null;
+  const live=sb.channel("admin-chat-live")
+    .on("postgres_changes",{event:"*",schema:"public",table:"contact_messages"},()=>syncLive())
+    .on("postgres_changes",{event:"*",schema:"public",table:"contact_message_replies"},()=>syncLive())
+    .subscribe();
+  function syncLive(){
+    clearTimeout(liveTimer);
+    liveTimer=setTimeout(async()=>{
+      const active=document.querySelector("#messages-list details[open]");
+      const id=active?.dataset.messageId||null;
+      const field=active?.querySelector('textarea[name="body"]');
+      const draft=field?.value||"";
+      const restoreFocus=!!field&&document.activeElement===field;
+      if(!root.hidden)await load(id,draft,restoreFocus);
+      else await badge();
+    },250);
+  }
+  badge();
+  setInterval(badge,30000);
 })();
