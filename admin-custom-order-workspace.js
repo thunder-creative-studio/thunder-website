@@ -26,7 +26,7 @@ const qs=items.filter(x=>x.kind!=="section");if(!qs.length||qs.some(x=>!x.label)
 const btn=modal.querySelector("[data-send]");btn.disabled=true;btn.textContent="Sending…";modal.querySelector("[data-status]").textContent="Creating form…";
 const {data:req,error}=await sb.from("custom_order_requests").insert({customer_id:target.userId,title,instructions,questions:items,status:"form_ready"}).select("id").single();
 if(error){btn.disabled=false;btn.textContent="Send to customer";modal.querySelector("[data-status]").textContent="Could not create form: "+error.message;return;}
-const {error:replyError}=await sb.from("contact_message_replies").insert({message_id:target.messageId,sender:"admin",body:"[[CUSTOM_ORDER_FORM:"+req.id+"]]"});
+const {data:latestChat}=await sb.from("contact_messages").select("id").eq("user_id",target.userId).order("created_at",{ascending:false}).limit(1).maybeSingle();const deliveryMessageId=latestChat?.id||target.messageId;const {error:replyError}=await sb.from("contact_message_replies").insert({message_id:deliveryMessageId,sender:"admin",body:"[[CUSTOM_ORDER_FORM:"+req.id+"]]"});
 if(replyError){await sb.from("custom_order_requests").delete().eq("id",req.id);btn.disabled=false;btn.textContent="Send to customer";modal.querySelector("[data-status]").textContent="Could not deliver the form: "+replyError.message;return;}
 window.ThunderAdminLog?.("create","custom_order_request",req.id,"Sent custom order form to "+(target.email||"customer"));close();window.dispatchEvent(new Event("admin:custom-orders-refresh"));window.dispatchEvent(new Event("admin:messages"));
 };
