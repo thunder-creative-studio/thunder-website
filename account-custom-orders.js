@@ -18,7 +18,7 @@
  async function load(){
   if(!uid||loading)return;loading=true;
   const [r,b]=await Promise.all([
-   sb.from("custom_order_requests").select("id,title,instructions,questions,status,answers,order_id,created_at").eq("customer_id",uid).order("created_at",{ascending:false}),
+   sb.from("custom_order_requests").select("id,title,instructions,questions,status,answers,order_id,order_number,created_at").eq("customer_id",uid).order("created_at",{ascending:false}),
    sb.rpc("get_my_customer_access_ban")
   ]);loading=false;
   if(r.error){note("Could not load custom order requests.",true);return;}
@@ -30,12 +30,12 @@
     const key=q.key||("q_"+i),required=q.required?"required":"";
     let input=q.type==="textarea"?'<textarea name="'+esc(key)+'" '+required+'></textarea>':q.type==="select"?'<select name="'+esc(key)+'" '+required+'><option value="">Choose an option</option>'+(q.options||[]).map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join("")+'</select>':'<input name="'+esc(key)+'" type="'+(["number","date"].includes(q.type)?q.type:"text")+'" '+required+'>';
     return '<label class="'+(q.type==="textarea"?"full":"")+'"><span>'+esc(q.label)+(q.required?' <em>*</em>':'')+'</span>'+input+'</label>';
-   }).join("")+'</div><div class="form-actions"><button class="btn" type="submit">Submit custom order</button></div><p class="msg" data-form-status></p></form>':x.status==="submitted"?'<p class="msg">Submitted successfully. Order reference: <b>'+esc(x.order_id||"Created")+'</b>. You can track it in My Orders.</p>':x.status==="awaiting_admin"?'<p class="msg">Your request was sent. Our team is preparing the details we need from you.</p>':'<p class="msg">'+esc(x.status.replaceAll("_"," "))+'</p>';
+   }).join("")+'</div><div class="form-actions"><button class="btn" type="submit">Submit custom order</button></div><p class="msg" data-form-status></p></form>':x.status==="submitted"?'<p class="msg">Submitted successfully. Order reference: <b>'+esc(x.order_number||"Created")+'</b>. You can track it in My Orders.</p>':x.status==="awaiting_admin"?'<p class="msg">Your request was sent. Our team is preparing the details we need from you.</p>':'<p class="msg">'+esc(x.status.replaceAll("_"," "))+'</p>';
    return '<article class="custom-order-card"><div class="order-row"><span><b>'+esc(x.title)+'</b><small>'+new Date(x.created_at).toLocaleDateString()+'</small></span><span class="status">'+esc(x.status.replaceAll("_"," "))+'</span></div><p>'+esc(x.instructions||"")+'</p>'+form+'</article>';
   }).join("")||'<p class="msg">No custom order requests yet.</p>';
   root.querySelector("[data-new-custom]").disabled=siteBanned;
   root.querySelector("[data-new-custom]").textContent=siteBanned?"Website access restricted":"Request a custom order";
-  if(siteBanned)note("Your website access is restricted"+(ban.expires_at?" until "+new Date(ban.expires_at).toLocaleString():" permanently")+".",true);
+  if(siteBanned){root.hidden=true;note("Your website access is restricted"+(ban.expires_at?" until "+new Date(ban.expires_at).toLocaleString():" permanently")+".",true);
   root.querySelectorAll(".custom-order-form").forEach(form=>form.addEventListener("submit",async e=>{
    e.preventDefault();const button=form.querySelector("button"),status=form.querySelector("[data-form-status]"),values={};
    const req=requests.find(x=>x.id===form.dataset.request);
