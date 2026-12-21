@@ -40,34 +40,40 @@
 
   function adminConfirm(message, options = {}) {
     return new Promise(resolve => {
-      const oldDialog = document.getElementById("admin-confirm-dialog");
-      if (oldDialog) oldDialog.remove();
-      const dialog = document.createElement("dialog");
-      dialog.id = "admin-confirm-dialog";
-      dialog.className = "admin-confirm-dialog";
-      dialog.setAttribute("aria-labelledby", "admin-confirm-title");
-      dialog.innerHTML = '<div class="admin-confirm-mark" aria-hidden="true">!</div><div class="admin-confirm-copy"><h2 id="admin-confirm-title"></h2><p class="admin-confirm-message"></p></div><div class="admin-confirm-actions"><button type="button" class="btn ghost admin-confirm-cancel"></button><button type="button" class="btn admin-confirm-accept"></button></div>';
-      dialog.querySelector("#admin-confirm-title").textContent = options.title || "Are you sure?";
-      dialog.querySelector(".admin-confirm-message").textContent = String(message || "");
-      const cancel = dialog.querySelector(".admin-confirm-cancel");
-      const accept = dialog.querySelector(".admin-confirm-accept");
+      document.getElementById("admin-confirm-overlay")?.remove();
+      const overlay = document.createElement("div");
+      overlay.id = "admin-confirm-overlay";
+      overlay.className = "admin-confirm-overlay";
+      overlay.innerHTML = '<section class="admin-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="admin-confirm-title" aria-describedby="admin-confirm-message"><div class="admin-confirm-mark" aria-hidden="true">!</div><div class="admin-confirm-copy"><h2 id="admin-confirm-title"></h2><p id="admin-confirm-message" class="admin-confirm-message"></p></div><div class="admin-confirm-actions"><button type="button" class="btn ghost admin-confirm-cancel"></button><button type="button" class="btn admin-confirm-accept"></button></div></section>';
+      overlay.querySelector("#admin-confirm-title").textContent = options.title || "Are you sure?";
+      overlay.querySelector("#admin-confirm-message").textContent = String(message || "");
+      const cancel = overlay.querySelector(".admin-confirm-cancel");
+      const accept = overlay.querySelector(".admin-confirm-accept");
       cancel.textContent = options.cancelText || "Cancel";
       accept.textContent = options.confirmText || "Confirm";
       if (options.danger !== false) accept.classList.add("danger");
-      document.body.appendChild(dialog);
+      document.body.appendChild(overlay);
+      document.body.classList.add("admin-confirm-open");
       let settled = false;
       const finish = value => {
         if (settled) return;
         settled = true;
-        dialog.close();
-        dialog.remove();
+        document.removeEventListener("keydown", onKeyDown);
+        overlay.remove();
+        document.body.classList.remove("admin-confirm-open");
         resolve(value);
+      };
+      const onKeyDown = event => {
+        if (event.key === "Escape") { event.preventDefault(); finish(false); }
+        if (event.key === "Tab") {
+          event.preventDefault();
+          (document.activeElement === cancel ? accept : cancel).focus();
+        }
       };
       cancel.addEventListener("click", () => finish(false));
       accept.addEventListener("click", () => finish(true));
-      dialog.addEventListener("cancel", event => { event.preventDefault(); finish(false); });
-      dialog.addEventListener("click", event => { if (event.target === dialog) finish(false); });
-      dialog.showModal();
+      overlay.addEventListener("click", event => { if (event.target === overlay) finish(false); });
+      document.addEventListener("keydown", onKeyDown);
       cancel.focus();
     });
   }
