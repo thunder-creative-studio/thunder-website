@@ -19,7 +19,7 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 #panel>.admin-tabs button{width:100%;min-width:0;text-align:left;justify-content:flex-start;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--admin-muted);font:650 .9rem var(--sans);box-shadow:none}
 #panel>.admin-tabs button:hover{background:var(--admin-panel-2);color:var(--admin-text)}
 #panel>.admin-tabs button.btn:not(.ghost){background:var(--admin-pink-soft);border-color:rgba(45,180,255,.28);color:#7BD2FF}
-#panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel{grid-area:content;min-width:0;width:100%;padding:0}
+#panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#team-panel{grid-area:content;min-width:0;width:100%;padding:0}
 #panel h3{font:750 1.1rem/1.35 var(--sans);letter-spacing:-.02em;text-transform:none;margin:0}
 #panel .tag{color:#7BD2FF;font-size:.7rem;letter-spacing:.12em}
 #panel .msg,#panel .dashboard-muted{color:var(--admin-muted);font-size:.84rem;line-height:1.5}
@@ -84,7 +84,7 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
   #panel>.top{width:100%;padding-bottom:13px}
   #panel>.admin-tabs{position:static;width:100%;display:flex;flex-direction:row;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;padding:6px;gap:5px;scrollbar-width:thin}
   #panel>.admin-tabs button{width:auto;flex:0 0 auto;min-height:40px;padding:9px 12px;text-align:center}
-  #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel{width:100%}
+  #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#team-panel{width:100%}
   #panel .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   #panel .dashboard-stat{padding:13px;min-height:104px}
   #panel .dashboard-stat strong{font-size:1.45rem;overflow-wrap:anywhere}
@@ -302,7 +302,7 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 @media(min-width:761px) and (max-width:1100px){
  #panel>.admin-tabs{width:220px}
  #panel>.top.admin-topbar{margin-left:244px;margin-right:20px}
- #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#messages-panel{margin-left:244px;margin-right:20px}
+ #panel>#overview-panel,#panel>#projects-panel,#panel>#services-panel,#panel>#orders-panel,#panel>#reviews-panel,#panel>#customers-panel,#panel>#analytics-panel,#panel>#activity-panel,#panel>#messages-panel,#panel>#team-panel{margin-left:244px;margin-right:20px}
  #panel .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  #panel .dashboard-columns{grid-template-columns:1fr}
  .admin-global-search{width:min(260px,25vw)}
