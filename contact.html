@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Thunder Creative Studio</title>
-<meta name="description" content="Connect with Thunder Creative Studio on Instagram, TikTok or email.">
+<meta name="description" content="Contact us through Instagram, TikTok, email or our direct message form.">
 <meta name="theme-color" content="#08162E">
 <meta property="og:title" content="Contact | Thunder Creative Studio">
 <meta property="og:description" content="Connect with Thunder Creative Studio on Instagram, TikTok or email.">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261220-clean8">
+<link rel="stylesheet" href="style.css?v=20261221-contact-messages">
 </head>
 <body>
 <div class="prog" id="prog"></div><div class="flash" id="flash"></div><div class="lb" id="lb"><img alt=""></div>
@@ -53,6 +53,19 @@
         <span class="contact-arrow">Write to us ↗</span>
       </a>
     </div>
+    <section class="contact-message-section" aria-labelledby="contact-message-title">
+      <div class="contact-message-heading"><p class="tag">SEND A MESSAGE</p><h3 id="contact-message-title">Have a question?</h3><p>Send us a message directly. We'll get back to you by email.</p></div>
+      <form id="contact-message-form" class="contact-message-form">
+        <div class="contact-message-fields">
+          <label>Your name<input name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required placeholder="Your name"></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+        </div>
+        <label>Subject<input name="subject" type="text" minlength="2" maxlength="120" required placeholder="What would you like to ask?"></label>
+        <label>Your message<textarea name="message" minlength="10" maxlength="5000" rows="6" required placeholder="Write your message here..."></textarea></label>
+        <label class="contact-honeypot" aria-hidden="true">Leave this field empty<input name="company_website" type="text" tabindex="-1" autocomplete="off"></label>
+        <div class="contact-message-submit"><button class="btn" type="submit">Send message</button><p id="contact-message-status" class="contact-message-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </section>
     <div class="contact-order">
       <span>Ready to start a project?</span>
       <a class="btn" href="order/">Start a project</a>
@@ -73,5 +86,6 @@
 <script src="auth-guard.js?v=20261220-clean8" defer></script>
 <script src="app.js?v=20261220-clean8" defer></script>
 <script src="site-ui.js?v=20261220-clean8" defer></script>
+<script src="contact-messages.js?v=20261221-contact-messages" defer></script>
 </body>
 </html>
