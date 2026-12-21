@@ -4,7 +4,7 @@
   const $=s=>root.querySelector(s),esc=window.Thunder.escapeHtml;
   let messages=[],replies=[];
   const fmt=v=>v?new Date(v).toLocaleString():"—";
-  async function load(){
+  async function load(openId=null){
     $("#messages-list").innerHTML='<p class="msg">Loading conversations...</p>';
     const {data,error}=await sb.from("contact_messages").select("id,name,email,subject,message,status,created_at").order("created_at",{ascending:false}).limit(500);
     if(error){$("#messages-list").innerHTML='<p class="msg err">Could not load conversations.</p>';return;}
@@ -15,6 +15,7 @@
     const unread=messages.filter(m=>m.status==="new").length,count=document.querySelector("#admin-message-count");
     if(count){count.textContent=unread>99?"99+":String(unread);count.hidden=!unread;}
     render();
+    if(openId){const card=$("#messages-list").querySelector('[data-message-id="'+CSS.escape(openId)+'"]');if(card){card.open=true;const replyBox=card.querySelector('textarea[name="body"]');if(replyBox)replyBox.focus({preventScroll:true});}}
   }
   function render(){
     const term=($("#messages-search").value||"").trim().toLowerCase(),filter=$("#messages-filter").value;
@@ -35,7 +36,8 @@
     if(error){alert("Reply could not be sent. Check admin access.");return;}
     await sb.from("contact_messages").update({status:"replied",updated_at:new Date().toISOString()}).eq("id",id);
     if(window.ThunderAdminLog)window.ThunderAdminLog("reply","contact_message",id,"Replied to website chat");
-    await load();
+    form.elements.body.value="";
+    await load(id);
   });
   $("#messages-list").addEventListener("click",async e=>{
     const card=e.target.closest("[data-message-id]");if(!card)return;const id=card.dataset.messageId;
