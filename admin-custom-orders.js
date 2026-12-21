@@ -40,7 +40,7 @@
   panel.querySelector("[data-ban]").addEventListener("click",async()=>{
    const scope=panel.querySelector("[data-scope]").value,d=duration.value;let expires=null;
    if(d==="custom"){const raw=panel.querySelector("[data-expiry]").value;if(!raw){alert("Choose an end date and time.");return;}expires=new Date(raw).toISOString();if(new Date(expires)<=new Date()){alert("The end time must be in the future.");return;}}
-   else if(d!=="permanent"){const ms={1h:3600000,24h:86400000,7d:604800000,30d:2592000000}[d];expires=new Date(Date.now()+ms).toISOString();}
+   else if(d!=="permanent"){const ms={"1h":3600000,"24h":86400000,"7d":604800000,"30d":2592000000}[d];expires=new Date(Date.now()+ms).toISOString();}
    const {data:{session}}=await sb.auth.getSession();
    const {error}=await sb.from("customer_access_bans").upsert({user_id:uid,scope,reason:panel.querySelector("[data-reason]").value.trim(),expires_at:expires,banned_by:session?.user?.id||null,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(error){alert("Could not apply restriction: "+error.message);return;}
