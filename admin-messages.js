@@ -43,7 +43,7 @@
     const who=document.createElement("small");who.textContent="You";
     const message=document.createElement("p");message.textContent=body;
     const time=document.createElement("time");time.textContent=fmt(sentAt);
-    bubble.append(who,message,time);thread.appendChild(bubble);
+    bubble.append(who,message,time);thread.appendChild(bubble);thread.scrollTop=thread.scrollHeight;
     const summary=card.querySelector(".message-card-summary");
     const replyCount=summary&&summary.querySelectorAll("small")[1];
     if(replyCount)replyCount.textContent=fmt(messages.find(m=>m.id===id)?.created_at)+" · "+(replies.filter(r=>r.message_id===id).length+1)+" replies";
