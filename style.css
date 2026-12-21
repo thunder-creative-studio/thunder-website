@@ -843,3 +843,31 @@ body.project-modal-open{overflow:hidden}
 .contact-message-status{margin:0;color:var(--muted);font-size:.84rem;line-height:1.5}.contact-message-status.success{color:#78dda2}.contact-message-status.error{color:#ff9696}
 .contact-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:720px){.contact-message-section{grid-template-columns:1fr;gap:22px;margin:42px 0 30px;padding:22px;border-radius:17px}.contact-message-heading>p:last-child{max-width:none}.contact-message-fields{grid-template-columns:1fr}.contact-message-submit{align-items:flex-start;flex-direction:column}.contact-message-submit .btn{width:100%}}
+
+/* Floating two-way chat */
+#thunder-chat-launcher{position:fixed;right:22px;bottom:22px;z-index:120;display:flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid rgba(45,180,255,.55);border-radius:999px;background:linear-gradient(135deg,#2DB4FF,#1687D0);color:#04101F;font:800 .9rem var(--sans);box-shadow:0 10px 34px rgba(0,0,0,.38),0 0 24px rgba(45,180,255,.2);cursor:pointer;transition:transform .2s,box-shadow .2s}
+#thunder-chat-launcher:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(0,0,0,.42),0 0 28px rgba(45,180,255,.3)}
+.thunder-chat-launch-icon{font-size:1.15rem}
+.thunder-chat-panel{position:fixed;right:22px;bottom:84px;z-index:121;width:min(380px,calc(100vw - 28px));height:min(590px,calc(100dvh - 120px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #304966;border-radius:19px;background:#0A192D;box-shadow:0 22px 70px rgba(0,0,0,.55)}
+.thunder-chat-panel[hidden]{display:none}
+.thunder-chat-head{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;background:linear-gradient(120deg,#102A48,#0B1B31);border-bottom:1px solid #263D58}
+.thunder-chat-head>div{display:grid;gap:3px}.thunder-chat-head b{font:800 1.02rem var(--sans);color:#F4F7FC}.thunder-chat-head small{font-size:.73rem;color:#AAB8CB}
+.thunder-chat-close{width:32px;height:32px;border:1px solid #38516C;border-radius:50%;background:transparent;color:#fff;font-size:1.35rem;cursor:pointer}
+.thunder-chat-content{display:flex;flex:1;min-height:0;flex-direction:column;padding:14px;gap:10px}
+.thunder-chat-intro{color:#AAB8CB;font-size:.78rem;line-height:1.55}
+.thunder-chat-thread{display:flex;flex:1;min-height:70px;flex-direction:column;gap:10px;overflow:auto;padding:2px 2px 8px}
+.thunder-chat-bubble{max-width:88%;padding:10px 12px;border-radius:13px;overflow-wrap:anywhere}
+.thunder-chat-bubble.visitor{align-self:flex-end;background:#173D5D;border:1px solid #28577B}
+.thunder-chat-bubble.staff{align-self:flex-start;background:#17283C;border:1px solid #34465B}
+.thunder-chat-bubble small{display:block;color:#73C9FF;font-size:.68rem;font-weight:800;margin-bottom:4px}
+.thunder-chat-bubble p{margin:0;color:#F4F7FC;font-size:.84rem;line-height:1.6;white-space:pre-wrap}
+.thunder-chat-bubble time{display:block;margin-top:6px;color:#9BAEC3;font-size:.63rem}
+.thunder-chat-form,.thunder-chat-reply{display:grid;gap:9px}
+.thunder-chat-form label{display:grid;gap:4px;color:#DCE7F4;font-size:.75rem;font-weight:700}
+.thunder-chat-form input,.thunder-chat-form textarea,.thunder-chat-reply textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #30445F;border-radius:9px;background:#061326;color:#F4F7FC;font:500 .82rem/1.5 var(--sans);resize:vertical}
+.thunder-chat-form input{min-height:40px}.thunder-chat-form textarea,.thunder-chat-reply textarea{min-height:62px}
+.thunder-chat-form .btn{width:100%;padding:10px}
+.thunder-chat-reply{grid-template-columns:1fr 44px;align-items:end}
+.thunder-chat-reply .btn{width:44px;height:44px;padding:0;border-radius:11px}
+.thunder-chat-status{margin:0;color:#ffaaaa;font-size:.73rem;line-height:1.45}
+@media(max-width:520px){#thunder-chat-launcher{right:14px;bottom:14px;padding:12px 15px}.thunder-chat-panel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(620px,calc(100dvh - 100px));border-radius:16px}}
