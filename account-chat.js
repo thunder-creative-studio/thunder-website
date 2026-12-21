@@ -1,0 +1,137 @@
+(function () {
+  const sb = window.sb;
+  if (!sb || !sb.auth) return;
+  if (location.pathname.includes("/admin")) return;
+
+  // Remove any previous chat UI so only the message-only chat remains.
+  document.getElementById("thunder-chat-launcher")?.remove();
+  document.getElementById("thunder-chat-panel")?.remove();
+
+  const launcher = document.createElement("button");
+  launcher.id = "thunder-chat-launcher";
+  launcher.type = "button";
+  launcher.setAttribute("aria-label", "Open chat");
+  launcher.setAttribute("aria-expanded", "false");
+  launcher.innerHTML = '<span aria-hidden="true">✦</span><span>Chat</span>';
+
+  const panel = document.createElement("section");
+  panel.id = "thunder-chat-panel";
+  panel.className = "thunder-chat-panel";
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "Chat with Thunder");
+  panel.innerHTML = `
+    <header class="thunder-chat-head">
+      <div><b>Chat with Thunder</b><small>Send us a message</small></div>
+      <button type="button" class="thunder-chat-close" aria-label="Close chat">×</button>
+    </header>
+    <div class="thunder-chat-content">
+      <div class="thunder-chat-thread" id="thunder-chat-thread">
+        <p class="thunder-chat-empty">Loading conversation…</p>
+      </div>
+      <form id="thunder-chat-reply" class="thunder-chat-reply">
+        <textarea name="body" required maxlength="5000" rows="2" placeholder="Write a message…" aria-label="Message"></textarea>
+        <button class="btn" type="submit" aria-label="Send message">➤</button>
+      </form>
+      <p class="thunder-chat-status" role="status" aria-live="polite"></p>
+    </div>`;
+
+  const $ = (selector) => panel.querySelector(selector);
+  const thread = $("#thunder-chat-thread");
+  const form = $("#thunder-chat-reply");
+  const status = $(".thunder-chat-status");
+  let session = null;
+  let poll = null;
+  let sending = false;
+
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  function render(messages) {
+    if (!messages || !messages.length) {
+      thread.innerHTML = '<p class="thunder-chat-empty">No messages yet. Send us a message to start chatting.</p>';
+      return;
+    }
+    thread.innerHTML = messages.map((m) => `
+      <div class="thunder-chat-bubble ${m.sender === "admin" ? "staff" : "visitor"}">
+        <small>${m.sender === "admin" ? "Thunder team" : "You"}</small>
+        <p>${escapeHtml(m.body)}</p>
+        <time>${new Date(m.created_at).toLocaleString()}</time>
+      </div>`).join("");
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  async function refresh() {
+    if (!session) return;
+    const { data, error } = await sb.rpc("get_contact_chat");
+    if (error) {
+      console.error("Chat load error:", error);
+      status.textContent = "Couldn't load messages. Please try again.";
+      return;
+    }
+    status.textContent = "";
+    render(data || []);
+  }
+
+  async function checkAccess() {
+    const { data: { session: current } } = await sb.auth.getSession();
+    session = current;
+    if (!session) {
+      clearInterval(poll);
+      poll = null;
+      launcher.remove();
+      panel.remove();
+      return;
+    }
+    const { data: isAdmin, error } = await sb.rpc("is_admin");
+    if (!error && isAdmin === true) {
+      clearInterval(poll);
+      poll = null;
+      launcher.remove();
+      panel.remove();
+      return;
+    }
+    if (!launcher.isConnected) document.body.append(launcher, panel);
+    await refresh();
+    if (!poll) poll = setInterval(() => {
+      if (session && !panel.hidden) refresh();
+    }, 10000);
+  }
+
+  launcher.addEventListener("click", async () => {
+    panel.hidden = !panel.hidden;
+    launcher.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) {
+      await refresh();
+      form.elements.body.focus();
+    }
+  });
+  $(".thunder-chat-close").addEventListener("click", () => {
+    panel.hidden = true;
+    launcher.setAttribute("aria-expanded", "false");
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!session || sending) return;
+    const field = form.elements.body;
+    const body = field.value.trim();
+    if (!body) return;
+    sending = true;
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    const { error } = await sb.rpc("send_contact_chat_message", { p_body: body });
+    sending = false;
+    button.disabled = false;
+    if (error) {
+      console.error("Chat send error:", error);
+      status.textContent = "Message wasn't sent. Please try again.";
+      return;
+    }
+    field.value = "";
+    status.textContent = "";
+    await refresh();
+  });
+
+  checkAccess();
+  sb.auth.onAuthStateChange(() => setTimeout(checkAccess, 0));
+})();
