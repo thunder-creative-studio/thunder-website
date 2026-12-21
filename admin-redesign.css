@@ -391,3 +391,34 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
  #panel>.admin-tabs .admin-nav-divider{grid-column:auto;width:auto;}
  #panel>.admin-tabs button{width:100%;flex:0 0 auto;}
 }
+
+
+/* WhatsApp-style full-screen conversation: hide the entire admin workspace. */
+#panel.admin-chat-fullscreen>.admin-topbar,
+#panel.admin-chat-fullscreen>.admin-tabs,
+#panel.admin-chat-fullscreen>div:not(#messages-panel){display:none!important}
+#panel.admin-chat-fullscreen{display:block!important;min-height:100dvh}
+#panel.admin-chat-fullscreen>#messages-panel{
+  display:block!important;position:fixed;inset:0;z-index:1000;
+  width:100vw;height:100dvh;max-width:none;margin:0;padding:18px 22px 22px;
+  overflow:auto;box-sizing:border-box;background:var(--admin-bg,#071426);
+}
+#panel.admin-chat-fullscreen #messages-list.chat-open{display:block;min-height:calc(100dvh - 26px);margin:0}
+#panel.admin-chat-fullscreen #messages-list.chat-open .message-card.message-selected{
+  display:block!important;min-height:calc(100dvh - 26px);height:auto;border-radius:16px;
+  background:var(--admin-panel,#0d1b31);
+}
+#panel.admin-chat-fullscreen #messages-list.chat-open .message-card.message-selected>.message-detail{
+  display:flex;flex-direction:column;gap:16px;min-height:calc(100dvh - 64px);
+  padding:16px;border-top:0;box-sizing:border-box;
+}
+#panel.admin-chat-fullscreen .message-back{align-self:flex-start;min-height:42px}
+#panel.admin-chat-fullscreen .admin-chat-thread{
+  flex:1;min-height:220px;max-height:none;overflow:auto;
+}
+#panel.admin-chat-fullscreen .admin-chat-reply{margin-top:auto}
+@media(max-width:650px){
+  #panel.admin-chat-fullscreen>#messages-panel{padding:8px}
+  #panel.admin-chat-fullscreen #messages-list.chat-open .message-card.message-selected{min-height:calc(100dvh - 16px);border-radius:12px}
+  #panel.admin-chat-fullscreen #messages-list.chat-open .message-card.message-selected>.message-detail{min-height:calc(100dvh - 32px);padding:10px;gap:12px}
+}
