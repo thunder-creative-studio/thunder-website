@@ -40,7 +40,7 @@
   const form = $("#thunder-chat-reply");
   const status = $(".thunder-chat-status");
   let session = null;
-  let poll = null;
+  let poll = null;\n  let liveChannel = null;\n  let liveUserId = null;\n  let liveTimer = null;
   let sending = false;
   let chatEnded = false;
   const unreadDot = launcher.querySelector(".thunder-chat-unread");
