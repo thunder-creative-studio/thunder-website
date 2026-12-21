@@ -889,3 +889,8 @@ body.project-modal-open{overflow:hidden}
 .message-card-head b{font-size:.95rem;overflow-wrap:anywhere}
 .message-card-head small{color:var(--muted);font-size:.76rem;overflow-wrap:anywhere}
 @media(max-width:620px){.admin-chat-reply{grid-template-columns:1fr}.admin-chat-reply button{width:100%}.admin-chat-bubble{max-width:96%}}
+
+
+/* Keep the account-only chat launcher fully hidden while signed out. */
+#thunder-chat-launcher[hidden]{display:none!important}
+.thunder-chat-empty{align-self:center;max-width:260px;margin:auto;text-align:center;color:#AAB8CB;font-size:.82rem;line-height:1.6;padding:20px}
