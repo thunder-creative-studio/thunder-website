@@ -361,3 +361,24 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 .team-action-buttons{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .team-action-buttons .btn{min-width:100px}
 @media(max-width:480px){.team-action-modal{padding:19px}.team-action-buttons .btn{flex:1}}
+
+
+/* WhatsApp-style inbox: select one conversation, return to the inbox with Back. */
+#panel #messages-list.chat-open{display:block;min-height:calc(100vh - 250px)}
+#panel #messages-list.chat-open .message-card:not(.message-selected){display:none!important}
+#panel #messages-list.chat-open .message-card.message-selected{display:block!important;min-height:540px;border-radius:16px}
+#panel #messages-list.chat-open .message-card.message-selected>.message-card-summary{display:none}
+#panel #messages-list.chat-open .message-card.message-selected>.message-detail{display:block;padding:18px;border-top:0}
+#panel .message-back{margin:0 0 16px;min-height:40px}
+#panel .message-selected .admin-chat-thread{min-height:300px;max-height:calc(100vh - 500px);overflow:auto;padding:18px}
+#panel .message-selected .admin-chat-reply{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+#panel .message-selected .admin-chat-reply textarea{min-height:54px;resize:vertical}
+#panel .message-selected .admin-chat-reply .btn{min-height:48px}
+@media(max-width:760px){
+ #panel #messages-list.chat-open{min-height:calc(100dvh - 220px)}
+ #panel #messages-list.chat-open .message-card.message-selected{min-height:calc(100dvh - 230px);border-radius:0}
+ #panel #messages-list.chat-open .message-card.message-selected>.message-detail{padding:12px}
+ #panel .message-selected .admin-chat-thread{min-height:250px;max-height:calc(100dvh - 470px);padding:12px}
+ #panel .message-selected .admin-chat-reply{grid-template-columns:1fr}
+ #panel .message-selected .admin-chat-reply .btn{width:100%}
+}
