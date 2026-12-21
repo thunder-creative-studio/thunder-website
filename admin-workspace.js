@@ -40,7 +40,7 @@
   async function loadCustomers() {
     $("#customers-list").innerHTML='<p class="msg">Loading customers...</p>';
     const [p,o] = await Promise.all([
-      sb.from("customer_profiles").select("user_id,email,full_name,phone,company,created_at").order("created_at",{ascending:false}).limit(5000),
+      sb.from("customer_profiles").select("user_id,email,full_name,phone,company,address,city,postal_code,created_at").order("created_at",{ascending:false}).limit(5000),
       sb.from("orders").select("id,customer_id,order_number,title,status,total_amount,payment_status,created_at").order("created_at",{ascending:false}).limit(5000)
     ]);
     if(p.error || o.error) { $("#customers-list").innerHTML='<p class="msg err">Could not load customers. Check admin permissions.</p>'; return; }
