@@ -19,7 +19,7 @@
 
   // Floating website chat
   (function(){
-    if(document.getElementById("thunder-chat-launcher"))return;
+    if(location.pathname.startsWith("/admin/")||document.getElementById("thunder-chat-launcher"))return;
     const styleVersion="20261221-livechat";
     const launcher=document.createElement("button");
     launcher.id="thunder-chat-launcher";launcher.type="button";launcher.setAttribute("aria-label","Open chat");launcher.innerHTML='<span class="thunder-chat-launch-icon">✦</span><span>Chat with us</span>';
