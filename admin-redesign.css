@@ -453,3 +453,32 @@ body:has(#panel:not([hidden])) .logo small{color:var(--admin-pink)}
 @media(min-width:761px){
   #panel>#custom-orders-panel{grid-column:2;grid-row:2}
 }
+
+/* Custom Orders: match the full desktop workspace content column exactly. */
+@media(min-width:761px){
+  body:has(#panel:not([hidden])) main>section>.wrap{width:100%!important;max-width:none!important;padding:0!important}
+  #panel>#custom-orders-panel{
+    grid-area:content!important;
+    display:block;
+    min-width:0!important;
+    width:calc(100% - 312px)!important;
+    max-width:none!important;
+    margin:0 0 0 282px!important;
+    padding:0 0 48px!important;
+    box-sizing:border-box;
+  }
+  #panel>#custom-orders-panel .panel-intro,
+  #panel>#custom-orders-panel .toolbar,
+  #panel>#custom-orders-panel>.list{width:100%;max-width:none;box-sizing:border-box}
+  #panel>#custom-orders-panel .toolbar{display:flex;gap:12px;padding:16px;margin:20px 0}
+  #panel>#custom-orders-panel .toolbar input[type=search]{flex:1 1 auto;min-width:260px}
+  #panel>#custom-orders-panel .toolbar select{flex:0 0 240px}
+  #panel>#custom-orders-panel .co-row{width:100%;box-sizing:border-box;padding:20px}
+}
+@media(min-width:1500px){
+  #panel>#custom-orders-panel{width:calc(100% - 312px)!important}
+  #panel>#custom-orders-panel .co-row{padding:22px 24px}
+}
+@media(max-width:760px){
+  #panel>#custom-orders-panel{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+}
