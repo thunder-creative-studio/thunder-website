@@ -4,7 +4,7 @@
   const $=s=>document.querySelector(s);
   const esc=window.Thunder?.escapeHtml||((v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
   const permissionLabels={messages:"Customer messages",orders:"Orders",projects:"Projects",services:"Services",reviews:"Reviews",customers:"Customers",analytics:"Analytics",activity:"Activity log"};
-  const tabPermissions={"projects-panel":"projects","services-panel":"services","orders-panel":"orders","reviews-panel":"reviews","customers-panel":"customers","analytics-panel":"analytics","activity-panel":"activity","messages-panel":"messages"};
+  const tabPermissions={"projects-panel":"projects","services-panel":"services","orders-panel":"orders","reviews-panel":"reviews","customers-panel":"customers","analytics-panel":"analytics","activity-panel":"activity","messages-panel":"messages","custom-orders-panel":"orders"};
   let access=null,team=[];
   function say(el,msg,bad=false){if(el){el.textContent=msg;el.className="msg"+(bad?" err":"");}}
   function siteDialog({title,message,confirmText="Confirm",inputPlaceholder="",danger=false}){
