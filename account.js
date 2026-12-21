@@ -24,7 +24,7 @@ async function loadOrders(){
  const requestedOrder=new URLSearchParams(location.search).get("order");
  if(requestedOrder){const match=orders.find(o=>o.id===requestedOrder);if(match)openCustomerOrder(match.id);}
 }
-function openCustomerOrder(id){
+window.addEventListener("customer:orders-refresh",loadOrders);\nfunction openCustomerOrder(id){
  const o=orders.find(x=>x.id===id);if(!o)return;
  $("#customer-orders-list").hidden=true;$("#customer-order-detail").hidden=false;
  $("#customer-order-title").textContent=o.title||"Project request";$("#customer-order-title").dataset.id=o.id;
